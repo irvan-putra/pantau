@@ -8,6 +8,9 @@ name: Pantau APK
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 env:
   NDK_VERSION: '28.2.13676358'
   JAVA_VERSION: '17'
