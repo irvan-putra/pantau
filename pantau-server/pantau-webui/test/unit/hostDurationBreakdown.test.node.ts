@@ -34,8 +34,8 @@ test('period chunks sum per-host durations element-wise', () => {
 
 test('multideviceQuery returns cumulative and raw per-host durations', () => {
   const q = multideviceQuery({
-    bid_window: 'aw-watcher-window_a',
-    bid_afk: 'aw-watcher-afk_a',
+    bid_window: 'pantau-watcher-window_a',
+    bid_afk: 'pantau-watcher-afk_a',
     classes: [],
     filter_classes: [],
     filter_afk: true,

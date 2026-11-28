@@ -34,7 +34,7 @@ function searchVm(query) {
       stop: '2026-10-17',
       filter_afk: true,
     },
-    $aw: { query },
+    $pantau: { query },
   };
 }
 
@@ -42,10 +42,10 @@ describe('Search query failure isolation', () => {
   beforeEach(() => {
     mockBuckets.ensureLoaded.mockResolvedValue(undefined);
     mockBuckets.desktopBucketIds.mockReturnValue({
-      bid_window: 'aw-watcher-window_browser-only',
-      bid_afk: 'aw-watcher-afk_browser-only',
+      bid_window: 'pantau-watcher-window_browser-only',
+      bid_afk: 'pantau-watcher-afk_browser-only',
     });
-    mockBuckets.bucketsBrowser.mockReturnValue(['aw-watcher-web-firefox_browser-only']);
+    mockBuckets.bucketsBrowser.mockReturnValue(['pantau-watcher-web-firefox_browser-only']);
     jest.spyOn(console, 'error').mockReturnValue(undefined);
   });
 

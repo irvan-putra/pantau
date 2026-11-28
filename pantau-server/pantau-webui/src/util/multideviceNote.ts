@@ -1,6 +1,6 @@
 // The multi-device note shows on every multi-device Activity view; once
 // dismissed it stays dismissed (localStorage, like the supporter nudge on Home).
-const DISMISSED_KEY = 'aw-multidevice-note-dismissed';
+const DISMISSED_KEY = 'pantau-multidevice-note-dismissed';
 
 export function isMultideviceNoteDismissed(): boolean {
   try {

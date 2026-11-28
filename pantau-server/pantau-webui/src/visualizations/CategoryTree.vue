@@ -82,7 +82,7 @@ function _flatten_hierarchy(c) {
 }
 
 export default {
-  name: 'aw-categorytree',
+  name: 'pantau-categorytree',
   props: {
     events: { type: Array },
   },

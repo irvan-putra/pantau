@@ -1,10 +1,10 @@
-// Bridge to native-only actions in the ActivityWatch Android app.
+// Bridge to native-only actions in the pantau Android app.
 //
 // The app injects `window.awNativeBridge` (an AndroidX WebKit WebMessageListener
 // object) only into the main frame of the embedded server's origin, so ordinary
 // browsers and older app builds simply have no bridge. The page asks for the
 // available actions with a hello/capabilities handshake and shows only those.
-// Protocol: aw-android `mobile/src/main/java/net/activitywatch/android/fragments/NativeBridge.kt`.
+// Protocol: pantau `mobile/src/main/java/com/vanipy/pantau/fragments/NativeBridge.kt`.
 
 export const NATIVE_BRIDGE_VERSION = 1;
 

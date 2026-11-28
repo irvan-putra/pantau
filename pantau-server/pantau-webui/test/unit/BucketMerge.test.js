@@ -1,7 +1,7 @@
 const mockGetBuckets = jest.fn();
 const mockGetEvents = jest.fn();
 
-jest.mock('~/util/awclient', () => ({
+jest.mock('~/util/pantauclient', () => ({
   getClient: () => ({
     getBuckets: mockGetBuckets,
     getEvents: mockGetEvents,

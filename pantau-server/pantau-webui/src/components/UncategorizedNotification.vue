@@ -23,7 +23,7 @@ import { useSettingsStore } from '~/stores/settings';
 import { seconds_to_duration } from '~/util/time';
 
 export default {
-  name: 'aw-uncategorized-notification',
+  name: 'pantau-uncategorized-notification',
   props: {
     periodLength: {
       type: String,

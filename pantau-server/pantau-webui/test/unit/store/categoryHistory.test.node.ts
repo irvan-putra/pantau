@@ -3,7 +3,7 @@ import moment from 'moment';
 import { useActivityStore } from '~/stores/activity';
 import { useSettingsStore } from '~/stores/settings';
 import { useBucketsStore } from '~/stores/buckets';
-import { createClient } from '~/util/awclient';
+import { createClient } from '~/util/pantauclient';
 
 function setup() {
   setActivePinia(createPinia());

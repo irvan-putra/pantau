@@ -8,7 +8,7 @@ import sys
 ABIS = ["arm64-v8a", "armeabi-v7a", "x86", "x86_64"]
 # Libs the Makefile always packages; MISSING is an error for these. Any other
 # *.so found in an ABI dir is validated too (ELF sanity + alignment).
-REQUIRED_LIBS = ["libaw_server.so", "libaw_sync.so"]
+REQUIRED_LIBS = ["libpantau_server.so", "libpantau_sync.so"]
 
 # Google Play requires 16 KB page-size support for 64-bit native libs
 # (enforced for updates since Nov 2025). NDK r28+ links with 16 KB

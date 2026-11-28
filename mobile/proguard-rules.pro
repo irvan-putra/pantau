@@ -22,11 +22,11 @@
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,Exceptions
 
 # ---------------------------------------------------------------------------
-# JNI: pantau-server (libaw_server.so)
+# JNI: pantau-server (libpantau_server.so)
 # ---------------------------------------------------------------------------
-# The native symbols are Java_net_activitywatch_android_RustInterface_<method>
-# and Java_net_activitywatch_android_SyncInterface_<method> (pantau-server:
-# aw-server/src/android/mod.rs, aw-sync/src/android.rs). Both the *class* name
+# The native symbols are Java_com_vanipy_pantau_RustInterface_<method>
+# and Java_com_vanipy_pantau_SyncInterface_<method> (pantau-server:
+# pantau-server/src/android/mod.rs, pantau-sync/src/android.rs). Both the *class* name
 # and the *method* name are encoded in the symbol, so neither may be renamed —
 # the `-keep class ... { native <methods>; }` form pins both.
 #
@@ -35,10 +35,10 @@
 # names only for classes R8 decides to retain; being explicit here means a
 # refactor that stops referencing one of these from Kotlin can't silently
 # break the JNI binding.
--keep class net.activitywatch.android.RustInterface {
+-keep class com.vanipy.pantau.RustInterface {
     native <methods>;
 }
--keep class net.activitywatch.android.SyncInterface {
+-keep class com.vanipy.pantau.SyncInterface {
     native <methods>;
 }
 # Catch-all for any future class declaring native methods.

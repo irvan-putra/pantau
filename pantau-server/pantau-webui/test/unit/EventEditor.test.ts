@@ -45,7 +45,7 @@ function makeEvent(id = 1) {
 // Mounts the editor with a stubbed client. getEvent resolves immediately with a
 // copy, mirroring the real flow where the editor re-fetches the event.
 function mountEditor({ event = makeEvent(), replaceEvent, deleteEvent }: any = {}) {
-  const $aw = {
+  const $pantau = {
     getEvent: jest.fn().mockImplementation(async () => JSON.parse(JSON.stringify(event))),
     replaceEvent: replaceEvent || jest.fn().mockResolvedValue(undefined),
     deleteEvent: deleteEvent || jest.fn().mockResolvedValue(undefined),
@@ -54,12 +54,12 @@ function mountEditor({ event = makeEvent(), replaceEvent, deleteEvent }: any = {
   const wrapper: any = mount(EventEditor, {
     localVue,
     propsData: { event, bucket_id: 'test-bucket' },
-    mocks: { $aw },
+    mocks: { $pantau },
     stubs: { datetime: true, icon: true },
     attachTo: document.body,
   });
 
-  return { wrapper, $aw };
+  return { wrapper, $pantau };
 }
 
 describe('EventEditor save', () => {
@@ -92,7 +92,7 @@ describe('EventEditor save', () => {
   });
 
   test('emits save once with the edited event, then closes', async () => {
-    const { wrapper, $aw } = mountEditor();
+    const { wrapper, $pantau } = mountEditor();
     await flush();
     const hide = jest.spyOn(wrapper.vm.$refs.eventEditModal, 'hide');
 
@@ -100,8 +100,8 @@ describe('EventEditor save', () => {
     await wrapper.vm.save();
     await flush();
 
-    expect($aw.replaceEvent).toHaveBeenCalledTimes(1);
-    expect($aw.replaceEvent).toHaveBeenCalledWith('test-bucket', wrapper.vm.editedEvent);
+    expect($pantau.replaceEvent).toHaveBeenCalledTimes(1);
+    expect($pantau.replaceEvent).toHaveBeenCalledWith('test-bucket', wrapper.vm.editedEvent);
     expect(wrapper.emitted('save')).toHaveLength(1);
     // Payload compatibility: save emits the edited event.
     expect(wrapper.emitted('save')[0][0].data.title).toBe('edited');
@@ -111,7 +111,7 @@ describe('EventEditor save', () => {
 
   test('emits the submitted snapshot even if the editable event changes during Save', async () => {
     const inFlight = deferred();
-    const { wrapper, $aw } = mountEditor({
+    const { wrapper, $pantau } = mountEditor({
       replaceEvent: jest.fn().mockReturnValue(inFlight.promise),
     });
     await flush();
@@ -124,7 +124,7 @@ describe('EventEditor save', () => {
     const payload = wrapper.emitted('save')[0][0];
     expect(payload.data.title).toBe('submitted');
     expect(payload.duration).toBe(60);
-    expect($aw.replaceEvent.mock.calls[0][1]).toEqual(payload);
+    expect($pantau.replaceEvent.mock.calls[0][1]).toEqual(payload);
     wrapper.destroy();
   });
 
@@ -271,14 +271,14 @@ describe('EventEditor delete', () => {
 
   test('emits delete once with the original event, then closes', async () => {
     const event = makeEvent();
-    const { wrapper, $aw } = mountEditor({ event });
+    const { wrapper, $pantau } = mountEditor({ event });
     await flush();
     const hide = jest.spyOn(wrapper.vm.$refs.eventEditModal, 'hide');
 
     await wrapper.vm.delete_();
     await flush();
 
-    expect($aw.deleteEvent).toHaveBeenCalledWith('test-bucket', event.id);
+    expect($pantau.deleteEvent).toHaveBeenCalledWith('test-bucket', event.id);
     expect(wrapper.emitted('delete')).toHaveLength(1);
     // Payload compatibility: delete emits the original event.
     expect(wrapper.emitted('delete')[0][0]).toBe(event);
@@ -315,7 +315,7 @@ describe('EventEditor delete', () => {
 
 describe('EventEditor cancel', () => {
   test('closes without sending a mutation request when idle', async () => {
-    const { wrapper, $aw } = mountEditor();
+    const { wrapper, $pantau } = mountEditor();
     await flush();
     const hide = jest.spyOn(wrapper.vm.$refs.eventEditModal, 'hide');
 
@@ -324,8 +324,8 @@ describe('EventEditor cancel', () => {
 
     expect(hide).toHaveBeenCalledTimes(1);
     expect(wrapper.emitted('close')).toHaveLength(1);
-    expect($aw.replaceEvent).not.toHaveBeenCalled();
-    expect($aw.deleteEvent).not.toHaveBeenCalled();
+    expect($pantau.replaceEvent).not.toHaveBeenCalled();
+    expect($pantau.deleteEvent).not.toHaveBeenCalled();
   });
 
   test('does not close while a request is pending', async () => {
@@ -383,7 +383,7 @@ describe('EventEditor inside a parent that reacts to success', () => {
   // Mirrors VisTimeline/EventList: the editor is rendered behind a v-if on the
   // event being edited, so a parent clearing it on save destroys the editor.
   function mountParent({ replaceEvent }: any = {}) {
-    const $aw = {
+    const $pantau = {
       getEvent: jest.fn().mockImplementation(async () => makeEvent()),
       replaceEvent: replaceEvent || jest.fn().mockResolvedValue(undefined),
       deleteEvent: jest.fn().mockResolvedValue(undefined),
@@ -419,11 +419,11 @@ describe('EventEditor inside a parent that reacts to success', () => {
 
     const wrapper: any = mount(Parent, {
       localVue,
-      mocks: { $aw },
+      mocks: { $pantau },
       stubs: { datetime: true, icon: true },
       attachTo: document.body,
     });
-    return { wrapper, $aw, saved };
+    return { wrapper, $pantau, saved };
   }
 
   test('a parent destroying the editor on save does not throw', async () => {

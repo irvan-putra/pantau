@@ -27,7 +27,7 @@ describe('ActivityView isVisLarge', () => {
 describe('ActivityView custom visualization modal', () => {
   test('stays open when a required field is blank', async () => {
     const event = { preventDefault: jest.fn() };
-    const vm = { customVisWatcherName: 'aw-watcher-window', customVisTitle: '   ' };
+    const vm = { customVisWatcherName: 'pantau-watcher-window', customVisTitle: '   ' };
 
     await ActivityView.methods.onCustomVisConfirm.call(vm, event);
 
@@ -44,12 +44,12 @@ describe('ActivityView custom visualization modal', () => {
 describe('ActivityView view switching', () => {
   const passthroughStub = { template: '<div><slot /></div>' };
 
-  // Records a line per aw-selectable-vis instance created, so we can tell a
+  // Records a line per pantau-selectable-vis instance created, so we can tell a
   // reused instance (no new record) from a fresh one.
   let created;
 
   const visStub = {
-    name: 'aw-selectable-vis',
+    name: 'pantau-selectable-vis',
     props: ['id', 'type', 'props', 'viewId', 'editable'],
     created() {
       created.push(`${this.viewId}:${this.id}:${this.type}`);
@@ -63,7 +63,7 @@ describe('ActivityView view switching', () => {
       mocks: { $route: { params: {}, path: '/activity/view/default' }, $t: key => key },
       stubs: {
         draggable: { template: '<div><slot /></div>' },
-        'aw-selectable-vis': visStub,
+        'pantau-selectable-vis': visStub,
         // Globally registered in main.js, so not resolvable from a bare mount
         'b-button': passthroughStub,
         'b-modal': passthroughStub,

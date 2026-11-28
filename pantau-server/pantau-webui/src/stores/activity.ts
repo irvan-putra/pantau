@@ -23,7 +23,7 @@ import { activeHistoryCacheKey, selectPeriodsToQuery } from '~/util/activeHistor
 import { useBucketsStore } from '~/stores/buckets';
 import { useCategoryStore } from '~/stores/categories';
 
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 import {
   buildMultideviceHostParams,
   eligibleMultideviceHosts,
@@ -484,11 +484,11 @@ export const useActivityStore = defineStore('activity', {
       if (this.window.available) {
         await this.query_desktop_full(query_options);
       } else if (this.android.available) {
-        // Browser enrichment (when aw-watcher-web is present) is handled
+        // Browser enrichment (when pantau-watcher-web is present) is handled
         // inside query_android via androidBrowserQuery.
         await this.query_android(query_options);
       } else if (this.browser.available) {
-        // Browser-only mode: device with aw-watcher-web but no window/afk/android watcher.
+        // Browser-only mode: device with pantau-watcher-web but no window/afk/android watcher.
         await this.query_browser_only(query_options);
         this.query_window_completed();
         this.query_category_time_by_period_completed();
@@ -652,7 +652,7 @@ export const useActivityStore = defineStore('activity', {
       // Pass each host's actual bucket IDs (see buildMultideviceHostParams),
       // so that buckets synced from another host — whose IDs carry an
       // "-synced-from-<host>" suffix — are queried instead of the
-      // reconstructed "aw-watcher-window_<host>" IDs which don't exist in
+      // reconstructed "pantau-watcher-window_<host>" IDs which don't exist in
       // the local datastore. Hosts with only an android/ScreenTime bucket
       // (no afkstatus bucket, e.g. a synced phone) are included via the
       // android query path instead of being dropped.
@@ -682,7 +682,7 @@ export const useActivityStore = defineStore('activity', {
       // exist for the same host (hybrid case). Without this, android[0] is the Android
       // watcher bucket, isIos is false, and ScreenTime data is never processed.
       const iosBucket = this.buckets.android.find((id: string) =>
-        id.startsWith('aw-import-screentime')
+        id.startsWith('pantau-import-screentime')
       );
       const selectedBucket = iosBucket || this.buckets.android[0];
 
@@ -745,7 +745,7 @@ export const useActivityStore = defineStore('activity', {
 
       this.query_window_completed(data[0]);
 
-      // Blend browser URL data when aw-watcher-web buckets are also present.
+      // Blend browser URL data when pantau-watcher-web buckets are also present.
       // androidBrowserQuery intersects URL events with the periods when a
       // browser app was in the foreground, mirroring fullDesktopQuery's
       // window+browser blending on desktop.
@@ -1110,11 +1110,11 @@ export const useActivityStore = defineStore('activity', {
 
         // Prefer ScreenTime bucket over Android watcher for consistency with query_android
         const iosBucketForCategory = this.buckets.android.find((id: string) =>
-          id.startsWith('aw-import-screentime')
+          id.startsWith('pantau-import-screentime')
         );
         const iosOrAndroidBucket = iosBucketForCategory || this.buckets.android[0];
         const isAndroid = iosOrAndroidBucket !== undefined;
-        // ScreenTime (iOS) buckets carry a "title" key; aw-watcher-android buckets do not.
+        // ScreenTime (iOS) buckets carry a "title" key; pantau-watcher-android buckets do not.
         // Pass isIos so canonicalEvents uses the correct merge keys and titles are preserved.
         const isIosForCategory = !!iosBucketForCategory;
         const categories = useCategoryStore().classes_for_query;
@@ -1218,7 +1218,7 @@ export const useActivityStore = defineStore('activity', {
       const settingsStore = useSettingsStore();
       // Prefer ScreenTime bucket over Android watcher for consistency with query_android
       const iosOrAndroidBucket =
-        this.buckets.android.find((id: string) => id.startsWith('aw-import-screentime')) ||
+        this.buckets.android.find((id: string) => id.startsWith('pantau-import-screentime')) ||
         this.buckets.android[0];
 
       const generation = this.invalidate_active_history({
@@ -1263,7 +1263,7 @@ export const useActivityStore = defineStore('activity', {
       this.active.available = this.buckets.afk.length > 0;
       this.editor.available = this.buckets.editor.length > 0;
       this.android.available = this.buckets.android.length > 0;
-      this.ios.available = this.buckets.android.some(id => id.startsWith('aw-import-screentime'));
+      this.ios.available = this.buckets.android.some(id => id.startsWith('pantau-import-screentime'));
       this.category.available = this.window.available || this.android.available;
       this.stopwatch.available = this.buckets.stopwatch.length > 0;
     },
@@ -1328,7 +1328,7 @@ export const useActivityStore = defineStore('activity', {
         ],
       });
 
-      this.buckets.browser = ['aw-watcher-firefox'];
+      this.buckets.browser = ['pantau-watcher-firefox'];
       this.query_browser_completed({
         duration: _.sumBy(url_events, 'duration'),
         domains: domain_events,
@@ -1336,12 +1336,12 @@ export const useActivityStore = defineStore('activity', {
         titles: browser_title_events,
       });
 
-      this.buckets.editor = ['aw-watcher-vim'];
+      this.buckets.editor = ['pantau-watcher-vim'];
       this.query_editor_completed({
         duration: 30,
         files: [{ duration: 10, data: { file: 'test.py' } }],
         languages: [{ duration: 10, data: { language: 'python' } }],
-        projects: [{ duration: 10, data: { project: 'aw-core' } }],
+        projects: [{ duration: 10, data: { project: 'pantau-core' } }],
       });
 
       this.buckets.loaded = true;

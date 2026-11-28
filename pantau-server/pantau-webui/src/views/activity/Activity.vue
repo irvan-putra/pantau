@@ -281,10 +281,10 @@ div
     span(:title="$t('activity.allTimeSlowHint')") 🐌 {{ $t('activity.allTimeSlowHint') }}
   // Neighbouring periods of a custom range aren't meaningful, and 31 of
   // them can span decades of AFK data for long ranges.
-  aw-periodusage(v-else-if="periodLength !== 'range' && periodLength !== 'interval'", :periodusage_arr="periodusage", @update="setUsagePeriod")
+  pantau-periodusage(v-else-if="periodLength !== 'range' && periodLength !== 'interval'", :periodusage_arr="periodusage", @update="setUsagePeriod")
 
-  aw-watcher-liveness-banner(v-if="host" :host="host")
-  aw-uncategorized-notification(:periodLength="periodLength")
+  pantau-watcher-liveness-banner(v-if="host" :host="host")
+  pantau-uncategorized-notification(:periodLength="periodLength")
 
   ul.row.nav.nav-tabs.mt-4
     li.nav-item(v-for="view in views")
@@ -308,7 +308,7 @@ div
   div
     router-view
 
-    aw-devonly
+    pantau-devonly
       b-btn(id="load-demo", @click="load_demo")
         | {{ $t('activity.loadDemo') }}
 </template>
@@ -483,7 +483,7 @@ import {
 } from '~/util/multidevice';
 import type { HostDuration } from '~/util/multidevice';
 import { schemeTableau10 } from 'd3';
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 import { nextEarliestDate } from '~/util/earliestEvent';
 import {
   isMultideviceNoteDismissed,
@@ -497,8 +497,8 @@ import {
 export default {
   name: 'Activity',
   components: {
-    'aw-uncategorized-notification': () => import('~/components/UncategorizedNotification.vue'),
-    'aw-watcher-liveness-banner': () => import('~/components/WatcherLivenessBanner.vue'),
+    'pantau-uncategorized-notification': () => import('~/components/UncategorizedNotification.vue'),
+    'pantau-watcher-liveness-banner': () => import('~/components/WatcherLivenessBanner.vue'),
   },
   props: {
     host: String,

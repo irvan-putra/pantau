@@ -66,7 +66,7 @@ export default {
     requestFailed: 'La solicitud ha fallado.',
     all: 'Todo',
     uncategorized: 'Sin categoría',
-    requiresAfk: 'requiere aw-watcher-afk',
+    requiresAfk: 'requiere pantau-watcher-afk',
     unknown: 'desconocido',
     durationHours: 'h',
     durationMinutes: 'min',
@@ -130,10 +130,6 @@ export default {
     language: {
       title: 'Idioma',
       help: 'Idioma de la interfaz web.',
-    },
-    releaseNotification: {
-      title: 'Buscar nuevas versiones',
-      help: 'Si está activado, la interfaz web comprueba una vez al día si hay una nueva versión de ActivityWatch y muestra un aviso si la hay.',
     },
     color: {
       title: 'Usar colores alternativos',
@@ -228,13 +224,13 @@ export default {
     },
     notifications: {
       title: 'Notificaciones',
-      help: 'Configure los umbrales de alerta compartidos de aw-notify para Android y escritorio.',
+      help: 'Configure los umbrales de alerta compartidos de pantau-notify para Android y escritorio.',
       activityTitle: 'Notificaciones de actividad',
-      activityHelp: 'Configure las alertas de aw-notify para Android y escritorio',
+      activityHelp: 'Configure las alertas de pantau-notify para Android y escritorio',
       saving: 'Guardando…',
       saved: 'Configuración guardada.',
       alertsHelp:
-        'aw-notify comprueba las alertas periódicamente. Cada alerta envía una notificación cuando el tiempo acumulado supera un umbral. La misma configuración funciona en Android y en aw-tauri.',
+        'pantau-notify comprueba las alertas periódicamente. Cada alerta envía una notificación cuando el tiempo acumulado supera un umbral. La misma configuración funciona en Android y en aw-tauri.',
       noAlerts: 'No hay alertas configuradas.',
       label: 'Etiqueta',
       labelPlaceholder: 'p. ej., Trabajo',
@@ -251,7 +247,7 @@ export default {
       addAlert: 'Añadir alerta',
       goalWarning: 'Advertencia (límite superado)',
       goalReached: 'Objetivo (meta alcanzada)',
-      unsupportedFormat: 'La configuración guardada de aw-notify tiene un formato no compatible.',
+      unsupportedFormat: 'La configuración guardada de pantau-notify tiene un formato no compatible.',
       loadFailed: 'No se pudo cargar la configuración: {error}',
       saveFailed: 'No se pudo guardar la configuración: {error}',
       thresholdsInvalid: 'Los umbrales deben ser minutos enteros positivos separados por comas.',
@@ -283,44 +279,11 @@ export default {
     intro3:
       'Si es desarrollador, esperamos que pueda contribuir escribiendo un watcher, una visualización u otra cosa, ¡y compartirlo con nosotros en el foro!',
     thanks: '¡Gracias por usar ActivityWatch!',
-    surveyFill: 'Responda a nuestra encuesta de usuarios',
-    surveySuffix: 'para ayudar a definir lo que viene.',
-    surveyOr: 'o',
-    voteForum: 'vote funciones en el foro',
-    spreadTitle: 'Corra la voz',
-    spread1:
-      'Nada motiva tanto como hacer llegar ActivityWatch a los usuarios. ¡Al compartirlo, nos impulsa a mejorar ActivityWatch aún más!',
-    spreadReview: 'Denos un me gusta y una reseña en',
-    spreadVote: 'Vote por nosotros en',
-    spreadFollow: 'Síganos y corra la voz en',
-    spreadStar: 'Denos una estrella en',
-    supportTitle: '¡Apóyenos!',
-    subscribeIntro:
-      'La mejor forma de mantener ActivityWatch es una suscripción: desde $5/mes, todas las funciones siguen siendo gratuitas y puede cancelarla cuando quiera.',
-    subscribeCta: 'Apoyar a ActivityWatch →',
-    support1:
-      '¿Le gusta ActivityWatch? ¿Le ha resultado útil? ¡Ayúdenos a ayudarle con una donación! Puede donar a través de:',
-    support2: 'Para más información, visite la',
-    donationPage: 'página de donaciones del sitio web',
-    otherDonationMethods: 'Otros métodos (incl. criptomonedas)',
     resourcesTitle: 'Recursos',
-    website: 'Sitio web',
+    repository: 'Repositorio',
     documentation: 'Documentación',
-    forum: 'Foro',
-    discord: 'Discord',
-    reddit: 'Reddit',
     apiBrowser: 'Explorador de la API',
-    workingOnTitle: 'En qué estamos trabajando',
-    workingOnPrefix: 'Manténgase al día con las',
-    devUpdates: 'novedades de desarrollo',
-    workingOnMiddle: 'y siga el proyecto en',
-    workingOnSuffix: 'para ver las notas de versión.',
     landingHint: 'Puede cambiar qué página se abre al abrir ActivityWatch (en lugar de esta) en la',
-    supporterNudge: {
-      message: 'ActivityWatch le está resultando muy útil. ¿Consideraría apoyar su desarrollo?',
-      support: 'Apoyar a ActivityWatch →',
-      notNow: 'Ahora no',
-    },
   },
   buckets: {
     title: 'Buckets',
@@ -439,15 +402,15 @@ export default {
     intervalTooLong: 'An exact interval can be at most 92 days; use a date range for longer spans.',
     intervalEndAfterStart: 'The end time must be after the start time.',
     diagnosticMissingWindow:
-      'No hay ningún bucket de ventanas para {host}. Inicie aw-watcher-window y después actualice esta página.',
+      'No hay ningún bucket de ventanas para {host}. Inicie pantau-watcher-window y después actualice esta página.',
     diagnosticMissingAfk:
-      'No hay ningún bucket de inactividad para {host}. Inicie aw-watcher-afk y después actualice esta página.',
+      'No hay ningún bucket de inactividad para {host}. Inicie pantau-watcher-afk y después actualice esta página.',
     diagnosticAmbiguousWindow:
       'Varios buckets de ventanas pueden describir {host}: {buckets}. Elija el dispositivo correcto arriba o consulte Datos sin procesar.',
     diagnosticMismatchedHostnames:
-      'aw-watcher-window informa de {host} como {windowHosts}, pero aw-watcher-afk lo informa como {afkHosts}. La actividad necesita ambos con el mismo nombre de host: reinicie los dos watchers y después actualice esta página.',
+      'pantau-watcher-window informa de {host} como {windowHosts}, pero pantau-watcher-afk lo informa como {afkHosts}. La actividad necesita ambos con el mismo nombre de host: reinicie los dos watchers y después actualice esta página.',
     diagnosticNoWindowEvents:
-      'No se encontró actividad de ventanas en este periodo. Compruebe que aw-watcher-window esté en ejecución. En Wayland, pruebe awatcher.',
+      'No se encontró actividad de ventanas en este periodo. Compruebe que pantau-watcher-window esté en ejecución. En Wayland, pruebe awatcher.',
     diagnosticOpenRawData: 'Abrir datos sin procesar.',
   },
   activityView: {
@@ -740,9 +703,9 @@ export default {
       selectCategory: 'Seleccione una categoría…',
       addCategory: 'Añadir categoría…',
       unsupportedHosts:
-        'A los hosts seleccionados les faltan buckets de aw-watcher-afk y no se pueden incluir en el informe de trabajo: {hosts}',
+        'A los hosts seleccionados les faltan buckets de pantau-watcher-afk y no se pueden incluir en el informe de trabajo: {hosts}',
       skippingHosts:
-        'Se omiten los hosts sin buckets de aw-watcher-afk: {unsupported}. El informe de trabajo usará: {supported}',
+        'Se omiten los hosts sin buckets de pantau-watcher-afk: {unsupported}. El informe de trabajo usará: {supported}',
       loadError: 'Error al cargar los datos. Consulte la consola para más detalles.',
     },
     billing: {
@@ -762,7 +725,7 @@ export default {
       hours: 'Horas',
       rate: 'Tarifa ($/h)',
       amount: 'Importe',
-      noSupportedHosts: 'No hay hosts compatibles (requieren aw-watcher-afk): {hosts}',
+      noSupportedHosts: 'No hay hosts compatibles (requieren pantau-watcher-afk): {hosts}',
       loadError: 'Error al cargar los datos: {error}',
     },
     aiSummary: {
@@ -931,15 +894,6 @@ export default {
       bucketTools: 'Esta sección aún está en desarrollo',
       timelineExperiment: 'No está listo para producción, todavía en fase experimental',
     },
-    release: {
-      newAvailable: 'Hay una nueva versión, v{version}, disponible para',
-      download: 'descargar',
-      disablePrefix: 'también puede',
-      disable: 'desactivar',
-      disableSuffix: 'los recordatorios futuros y la búsqueda de actualizaciones.',
-      disabled: 'La búsqueda de nuevas versiones está desactivada; puede volver a activarla en la',
-      settingsPage: 'página de configuración',
-    },
     dev: {
       title: 'Zona de desarrollo',
       intro: 'Algunas herramientas para ayudar en el desarrollo y la depuración.',
@@ -978,27 +932,6 @@ export default {
       editSavedTitle: 'Aviso',
     },
     buckets: { id: 'ID' },
-    userPoll: {
-      question:
-        '¡Hola! Lleva un tiempo usando ActivityWatch. En una escala del 1 al 10, ¿qué probabilidad hay de que lo recomiende a un amigo o colega? (siendo 10 la máxima probabilidad)',
-      dontShowAgain: 'No volver a mostrar',
-      submit: 'Enviar',
-      positiveIntro:
-        'Nos alegra saber que disfruta usando ActivityWatch, ¡pero podemos hacerlo mejor!',
-      positiveHelp: 'Para ayudarnos a ayudarle, esto es lo que puede hacer:',
-      support: 'Apóyenos en',
-      tellFriends: '¡Cuénteselo a sus amigos y colegas!',
-      social: 'Publique sobre nosotros en redes sociales; estamos en',
-      rate: 'Califíquenos en',
-      join: 'Únase a nuestro',
-      newsletter: 'Suscríbase al',
-      negativeIntro:
-        'Lamentamos que ActivityWatch no le haya gustado, ¡pero queremos mejorar! Le agradeceríamos mucho que nos ayudara:',
-      feedback: 'Complete el',
-      vote: 'Vote por nuevas funciones en el',
-      feedbackPrefix: 'Complete el',
-      feedbackForm: 'formulario de comentarios',
-    },
   },
   extraViews: {
     bucket: {
@@ -1041,7 +974,7 @@ export default {
     notifications: {
       enabled: 'Activar las notificaciones',
       enabledHelp:
-        'aw-notify solo se ejecuta mientras está activado. El interruptor del menú del área de notificación sigue este ajuste.',
+        'pantau-notify solo se ejecuta mientras está activado. El interruptor del menú del área de notificación sigue este ajuste.',
     },
   },
 };

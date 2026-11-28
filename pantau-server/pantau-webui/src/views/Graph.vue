@@ -34,7 +34,7 @@ div
 
   div(v-show="show_options")
     h4 {{ $t('report.options') }}
-    aw-query-options(v-model="queryOptions")
+    pantau-query-options(v-model="queryOptions")
 
   div(v-if="status == 'searching'")
     div #[icon(name="spinner" pulse)] {{ $t('ui.search.searching') }}
@@ -46,7 +46,7 @@ div
     div
         | {{ $t('report.foundEvents', { count: events.length, seconds: queryTime / 1000 }) }}
 
-    aw-force-graph(:data="graphdata")
+    pantau-force-graph(:data="graphdata")
 
     hr
 
@@ -72,12 +72,12 @@ import { useBucketsStore } from '~/stores/buckets';
 
 import { useCategoryStore } from '~/stores/categories';
 
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 
 export default {
   name: 'Graph',
   components: {
-    'aw-force-graph': () => import('~/visualizations/ForceGraph.vue'),
+    'pantau-force-graph': () => import('~/visualizations/ForceGraph.vue'),
   },
   data() {
     return {

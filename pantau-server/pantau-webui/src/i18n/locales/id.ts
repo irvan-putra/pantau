@@ -69,7 +69,7 @@ export default {
     requestFailed: 'Permintaan gagal.',
     all: 'Semua',
     uncategorized: 'Tanpa kategori',
-    requiresAfk: 'membutuhkan aw-watcher-afk',
+    requiresAfk: 'membutuhkan pantau-watcher-afk',
     unknown: 'tidak diketahui',
   },
   notFound: {
@@ -131,10 +131,7 @@ export default {
       title: 'Bahasa',
       help: 'Bahasa antarmuka untuk UI web.',
     },
-    releaseNotification: {
-      title: 'Periksa rilis baru',
-      help: 'Jika diaktifkan, UI web memeriksa sekali sehari apakah ada rilis ActivityWatch baru dan menampilkan petunjuk jika tersedia.',
-    },
+
     color: {
       title: 'Gunakan warna cadangan',
       help: 'Menggunakan gaya pewarnaan lama pada beberapa visualisasi saat tidak ada kategori atau warna kategori.',
@@ -224,13 +221,13 @@ export default {
     },
     notifications: {
       title: 'Notifikasi',
-      help: 'Atur ambang peringatan aw-notify bersama untuk Android dan desktop.',
+      help: 'Atur ambang peringatan pantau-notify bersama untuk Android dan desktop.',
       activityTitle: 'Notifikasi Aktivitas',
-      activityHelp: 'Atur peringatan aw-notify untuk Android dan desktop',
+      activityHelp: 'Atur peringatan pantau-notify untuk Android dan desktop',
       saving: 'Menyimpan…',
       saved: 'Pengaturan disimpan.',
       alertsHelp:
-        'Peringatan diperiksa secara berkala oleh aw-notify. Setiap peringatan memunculkan notifikasi saat waktu terkumpul melewati ambang. Konfigurasi yang sama berlaku di Android dan aw-tauri.',
+        'Peringatan diperiksa secara berkala oleh pantau-notify. Setiap peringatan memunculkan notifikasi saat waktu terkumpul melewati ambang. Konfigurasi yang sama berlaku di Android dan aw-tauri.',
       noAlerts: 'Belum ada peringatan yang diatur.',
       label: 'Label',
       labelPlaceholder: 'mis. Kerja',
@@ -247,7 +244,7 @@ export default {
       addAlert: 'Tambah peringatan',
       goalWarning: 'Peringatan (batas terlampaui)',
       goalReached: 'Target (target tercapai)',
-      unsupportedFormat: 'Pengaturan aw-notify yang tersimpan memiliki format yang tidak didukung.',
+      unsupportedFormat: 'Pengaturan pantau-notify yang tersimpan memiliki format yang tidak didukung.',
       loadFailed: 'Gagal memuat pengaturan: {error}',
       saveFailed: 'Gagal menyimpan pengaturan: {error}',
       thresholdsInvalid: 'Ambang batas harus berupa menit bulat positif dipisahkan koma.',
@@ -270,55 +267,20 @@ export default {
   },
   home: {
     note: 'Catatan:',
-    androidNote:
-      'ActivityWatch di Android masih dalam tahap awal pengembangan. Akan ada bug, tetapi kami berharap Anda bersabar selagi kami menyempurnakannya hingga setara dengan versi desktop ActivityWatch (yang sebaiknya Anda coba!).',
-    greeting: 'Selamat datang di ActivityWatch',
+    androidNote: 'pantau masih dalam tahap awal pengembangan. Akan ada bug.',
+    greeting: 'Selamat datang di pantau',
     intro1:
-      'Kami sudah berkembang jauh{android} tetapi kami masih membutuhkan pengguna (seperti Anda!) untuk memberikan masukan dan membantu kami menjadikan ActivityWatch proyek yang sukses. Kami senang mendengar setiap ide Anda untuk perbaikan.',
-    introAndroid: ' (terutama di Android!)',
+      'pantau adalah fork pribadi dari ActivityWatch untuk Android{android}. Aplikasi ini merekam aktivitas di perangkat ini dan menyimpan datanya secara lokal.',
+    introAndroid: ' (build ini berjalan di Android)',
     intro3:
-      'Jika Anda seorang pengembang, kami berharap Anda dapat berkontribusi dengan menulis watcher, visualisasi, atau hal lain, dan membagikannya kepada kami di forum!',
-    thanks: 'Terima kasih telah menggunakan ActivityWatch!',
-    surveyFill: 'Isi survei pengguna kami',
-    surveySuffix: 'untuk membantu menentukan langkah kami selanjutnya.',
-    surveyOr: 'atau',
-    voteForum: 'pilih fitur di forum',
-    spreadTitle: 'Sebarkan kabar',
-    spread1:
-      'Tidak ada yang lebih memotivasi daripada ActivityWatch sampai ke tangan pengguna. Dengan membagikannya, Anda membuat kami menjadikan ActivityWatch lebih baik lagi!',
-    spreadReview: 'Beri kami suka dan ulasan di',
-    spreadVote: 'Pilih kami di',
-    spreadFollow: 'Ikuti kami dan sebarkan kabar di',
-    spreadStar: 'Beri kami bintang di',
-    supportTitle: 'Dukung kami!',
-    subscribeIntro:
-      'Cara terbaik menjaga ActivityWatch tetap terpelihara adalah berlangganan — mulai $5/bulan, semua fitur tetap gratis, batalkan kapan saja.',
-    subscribeCta: 'Dukung ActivityWatch →',
-    support1:
-      'Suka ActivityWatch? Apakah ini membantu Anda? Bantu kami membantu Anda dengan berdonasi! Anda dapat berdonasi kepada kami melalui:',
-    support2: 'Untuk info lebih lanjut, kunjungi',
-    donationPage: 'halaman donasi di situs web',
-    otherDonationMethods: 'Metode lain (termasuk kripto)',
+      'Aplikasi ini dibangun dari proyek ActivityWatch upstream (MPL-2.0); lihat catatan fork di repositori untuk perubahannya.',
+    thanks: 'Terima kasih telah menggunakan pantau!',
     resourcesTitle: 'Sumber Daya',
-    website: 'Situs Web',
-    documentation: 'Dokumentasi',
-    forum: 'Forum',
-    discord: 'Discord',
-    reddit: 'Reddit',
+    repository: 'Repositori',
+    documentation: 'Dokumentasi upstream',
     apiBrowser: 'Peramban API',
-    workingOnTitle: 'Yang sedang kami kerjakan',
-    workingOnPrefix: 'Tetap ikuti perkembangan terbaru melalui',
-    devUpdates: 'pembaruan pengembangan',
-    workingOnMiddle: 'dan ikuti proyek ini di',
-    workingOnSuffix: 'untuk catatan rilis.',
     landingHint:
-      'Anda dapat mengubah halaman yang terbuka saat membuka ActivityWatch (selain halaman ini) di',
-    supporterNudge: {
-      message:
-        'Anda sudah banyak terbantu oleh ActivityWatch — maukah Anda mempertimbangkan untuk mendukung pengembangannya?',
-      support: 'Dukung ActivityWatch →',
-      notNow: 'Nanti saja',
-    },
+      'Anda dapat mengubah halaman yang terbuka saat membuka pantau (selain halaman ini) di',
   },
   buckets: {
     title: 'Bucket',
@@ -418,15 +380,15 @@ export default {
     intervalTooLong: 'An exact interval can be at most 92 days; use a date range for longer spans.',
     intervalEndAfterStart: 'The end time must be after the start time.',
     diagnosticMissingWindow:
-      'Tidak ada bucket jendela untuk {host}. Jalankan aw-watcher-window, lalu segarkan halaman ini.',
+      'Tidak ada bucket jendela untuk {host}. Jalankan pantau-watcher-window, lalu segarkan halaman ini.',
     diagnosticMissingAfk:
-      'Tidak ada bucket AFK untuk {host}. Jalankan aw-watcher-afk, lalu segarkan halaman ini.',
+      'Tidak ada bucket AFK untuk {host}. Jalankan pantau-watcher-afk, lalu segarkan halaman ini.',
     diagnosticAmbiguousWindow:
       'Beberapa bucket jendela mungkin menggambarkan {host}: {buckets}. Pilih perangkat yang benar di atas atau periksa Data Mentah.',
     diagnosticMismatchedHostnames:
-      'aw-watcher-window melaporkan {host} sebagai {windowHosts}, tetapi aw-watcher-afk melaporkannya sebagai {afkHosts}. Aktivitas membutuhkan keduanya dengan hostname yang sama: mulai ulang kedua watcher, lalu segarkan halaman ini.',
+      'pantau-watcher-window melaporkan {host} sebagai {windowHosts}, tetapi pantau-watcher-afk melaporkannya sebagai {afkHosts}. Aktivitas membutuhkan keduanya dengan hostname yang sama: mulai ulang kedua watcher, lalu segarkan halaman ini.',
     diagnosticNoWindowEvents:
-      'Tidak ditemukan aktivitas jendela untuk periode ini. Pastikan aw-watcher-window sedang berjalan. Di Wayland, coba awatcher.',
+      'Tidak ditemukan aktivitas jendela untuk periode ini. Pastikan pantau-watcher-window sedang berjalan. Di Wayland, coba awatcher.',
     diagnosticOpenRawData: 'Buka Data Mentah.',
     periodAllTime: 'sepanjang waktu',
     previousPeriod: '{period} sebelumnya',
@@ -733,9 +695,9 @@ export default {
       selectCategory: 'Pilih kategori…',
       addCategory: 'Tambah kategori…',
       unsupportedHosts:
-        'Host yang dipilih tidak memiliki bucket aw-watcher-afk dan tidak dapat disertakan dalam Laporan Kerja: {hosts}',
+        'Host yang dipilih tidak memiliki bucket pantau-watcher-afk dan tidak dapat disertakan dalam Laporan Kerja: {hosts}',
       skippingHosts:
-        'Melewati host tanpa bucket aw-watcher-afk: {unsupported}. Laporan Kerja akan menggunakan: {supported}',
+        'Melewati host tanpa bucket pantau-watcher-afk: {unsupported}. Laporan Kerja akan menggunakan: {supported}',
       loadError: 'Gagal memuat data. Lihat konsol untuk detailnya.',
     },
     billing: {
@@ -754,7 +716,7 @@ export default {
       hours: 'Jam',
       rate: 'Tarif ($/jam)',
       amount: 'Jumlah',
-      noSupportedHosts: 'Tidak ada host yang didukung (memerlukan aw-watcher-afk): {hosts}',
+      noSupportedHosts: 'Tidak ada host yang didukung (memerlukan pantau-watcher-afk): {hosts}',
       loadError: 'Gagal memuat data: {error}',
     },
     aiSummary: {
@@ -920,15 +882,7 @@ export default {
       bucketTools: 'Bagian ini masih dalam pengembangan',
       timelineExperiment: 'Belum siap untuk produksi, masih bereksperimen',
     },
-    release: {
-      newAvailable: 'Rilis baru, v{version}, tersedia untuk',
-      download: 'diunduh',
-      disablePrefix: 'Anda juga dapat',
-      disable: 'menonaktifkan',
-      disableSuffix: 'pengingat dan pemeriksaan pembaruan di masa mendatang.',
-      disabled: 'Pemeriksaan rilis baru kini dinonaktifkan, Anda dapat mengaktifkannya kembali di',
-      settingsPage: 'halaman pengaturan',
-    },
+
     dev: {
       title: 'Zona pengembang',
       intro: 'Beberapa alat untuk membantu pengembangan dan debugging.',
@@ -967,27 +921,7 @@ export default {
       editSavedTitle: 'Perhatian',
     },
     buckets: { id: 'ID' },
-    userPoll: {
-      question:
-        'Halo! Anda sudah cukup lama menggunakan ActivityWatch. Seberapa besar kemungkinan Anda merekomendasikannya kepada teman/kolega, dalam skala 1-10? (10 berarti sangat mungkin)',
-      dontShowAgain: 'Jangan tampilkan lagi',
-      submit: 'Kirim',
-      positiveIntro: 'Kami senang Anda menikmati ActivityWatch, tetapi kami bisa lebih baik lagi!',
-      positiveHelp:
-        'Agar kami dapat membantu Anda lebih baik, berikut beberapa hal yang bisa Anda lakukan:',
-      support: 'Dukung kami di',
-      tellFriends: 'Ceritakan kepada teman dan kolega Anda!',
-      social: 'Bagikan di media sosial; kami ada di',
-      rate: 'Beri kami nilai di',
-      join: 'Bergabunglah dengan',
-      newsletter: 'Berlangganan',
-      negativeIntro:
-        'Kami menyesal mendengar Anda kurang menyukai ActivityWatch, tetapi kami ingin menjadi lebih baik! Kami akan sangat berterima kasih jika Anda membantu kami dengan:',
-      feedback: 'Isi',
-      vote: 'Pilih fitur baru di',
-      feedbackPrefix: 'Isi',
-      feedbackForm: 'formulir masukan',
-    },
+
   },
   extraViews: {
     bucket: {
@@ -1030,7 +964,7 @@ export default {
     notifications: {
       enabled: 'Aktifkan notifikasi',
       enabledHelp:
-        'aw-notify hanya berjalan saat diaktifkan. Sakelar di menu tray mengikuti pengaturan ini.',
+        'pantau-notify hanya berjalan saat diaktifkan. Sakelar di menu tray mengikuti pengaturan ini.',
     },
   },
 };

@@ -21,7 +21,7 @@ test('accepts regex strings that rely on server-side syntax validation', () => {
     JSON.stringify([
       {
         enabled: true,
-        bucket_prefix: 'aw-watcher-window',
+        bucket_prefix: 'pantau-watcher-window',
         field: 'title',
         pattern: '(?i)private browsing',
         action: 'drop',
@@ -32,7 +32,7 @@ test('accepts regex strings that rely on server-side syntax validation', () => {
   expect(result.rules).toEqual([
     {
       enabled: true,
-      bucket_prefix: 'aw-watcher-window',
+      bucket_prefix: 'pantau-watcher-window',
       field: 'title',
       pattern: '(?i)private browsing',
       action: 'drop',
@@ -45,7 +45,7 @@ test('rejects redact rules without a replacement', () => {
     JSON.stringify([
       {
         enabled: true,
-        bucket_prefix: 'aw-watcher-window',
+        bucket_prefix: 'pantau-watcher-window',
         field: 'title',
         pattern: '(?i)banking',
         action: 'redact',
@@ -61,7 +61,7 @@ test('rejects rules without a field', () => {
     JSON.stringify([
       {
         enabled: true,
-        bucket_prefix: 'aw-watcher-window',
+        bucket_prefix: 'pantau-watcher-window',
         pattern: '(?i)private browsing',
         action: 'drop',
       },
@@ -78,7 +78,7 @@ test('rejects blank fields without also reporting them as missing', () => {
     JSON.stringify([
       {
         enabled: true,
-        bucket_prefix: 'aw-watcher-window',
+        bucket_prefix: 'pantau-watcher-window',
         field: '   ',
         pattern: '(?i)private browsing',
         action: 'drop',
@@ -94,7 +94,7 @@ test('rejects non-string fields without also reporting them as missing', () => {
     JSON.stringify([
       {
         enabled: true,
-        bucket_prefix: 'aw-watcher-window',
+        bucket_prefix: 'pantau-watcher-window',
         field: 7,
         pattern: '(?i)private browsing',
         action: 'drop',
@@ -110,7 +110,7 @@ test('rejects empty pattern strings', () => {
     JSON.stringify([
       {
         enabled: true,
-        bucket_prefix: 'aw-watcher-window',
+        bucket_prefix: 'pantau-watcher-window',
         field: 'title',
         pattern: '   ',
         action: 'drop',

@@ -5,7 +5,7 @@ export const window_events: Array<Pick<IEvent, 'duration' | 'data'>> = [
     duration: 32.1 * 60,
     data: {
       app: 'Firefox',
-      title: 'ActivityWatch/activitywatch: Track how you spend your time - Mozilla Firefox',
+      title: 'irvan-putra/pantau: personal time tracking - Mozilla Firefox',
       url: 'https://github.com/ActivityWatch/activitywatch',
       $category: ['Work', 'Programming', 'ActivityWatch'],
     },
@@ -59,7 +59,7 @@ export const window_events: Array<Pick<IEvent, 'duration' | 'data'>> = [
     duration: 48.2 * 60,
     data: {
       app: 'Terminal',
-      title: 'vim ~/code/activitywatch/aw-server/aw-webui/src',
+      title: 'vim ~/code/pantau/pantau-server/pantau-webui/src',
       $category: ['Work', 'Programming', 'ActivityWatch'],
     },
   },

@@ -73,7 +73,7 @@ export interface DesktopQueryParams extends BaseQueryParams {
 export interface AndroidQueryParams extends BaseQueryParams {
   bid_android: string;
   /** True when the bucket is an aw-import-screentime (iOS) bucket.
-   *  ScreenTime events carry a "title" key; aw-watcher-android events do not.
+   *  ScreenTime events carry a "title" key; pantau-watcher-android events do not.
    *  Keep false (the default) for regular Android watcher buckets so that
    *  merge_events_by_keys does not drop every event due to a missing key. */
   isIos?: boolean;
@@ -126,8 +126,8 @@ function get_params(params: MultiQueryParams, i: number): DesktopQueryParams | A
 
   const new_params: DesktopQueryParams = {
     ...params,
-    bid_window: 'aw-watcher-window_' + host,
-    bid_afk: 'aw-watcher-afk_' + host,
+    bid_window: 'pantau-watcher-window_' + host,
+    bid_afk: 'pantau-watcher-afk_' + host,
     bid_browsers: [],
     return_variable_suffix: hostVariableSuffix(params, i),
   };
@@ -195,7 +195,7 @@ export function canonicalEvents(params: DesktopQueryParams | AndroidQueryParams)
     // Fetch window/app events
     `events = flood(${queryBucket(bid_window)});`,
     // On Android, merge events to avoid overload of events.
-    // aw-watcher-android events carry "app"/"package"/"classname" but NOT "title";
+    // pantau-watcher-android events carry "app"/"package"/"classname" but NOT "title";
     // merge_events_by_keys drops events missing any requested key, so including
     // "title" here collapses all Android watcher events to zero duration
     // (regression introduced in bf0fc84 to support iOS ScreenTime, which DOES
@@ -319,7 +319,7 @@ export function appQuery(
     isIos,
   };
 
-  // aw-watcher-android events have no "title" key; only ScreenTime (iOS) does.
+  // pantau-watcher-android events have no "title" key; only ScreenTime (iOS) does.
   // Merging on "title" when it is absent drops every event (see canonicalEvents).
   // ScreenTime (iOS) events carry "app" and "title" but NOT "classname";
   // merging on "classname" when absent drops every event.
@@ -621,7 +621,7 @@ export function fullDesktopQuery(params: DesktopQueryParams): string[] {
 //       This is due to the 'unknown' hostname of browser buckets (will hopefully be fixed soon).
 export function multideviceQuery(params: MultiQueryParams): string[] {
   // app_events is computed from events directly, not chained off
-  // title_events: aw-watcher-android events have no "title" key, so
+  // title_events: pantau-watcher-android events have no "title" key, so
   // merge_events_by_keys(events, ["app", "title"]) drops them from
   // title_events entirely (see canonicalEvents). Chaining app_events off
   // title_events would silently exclude mobile hosts' app-level
@@ -842,7 +842,7 @@ export function categoryQuery(
 }
 
 // Query browser buckets standalone, without requiring window/afk watchers.
-// Used on Android and other platforms where only aw-watcher-web is running.
+// Used on Android and other platforms where only pantau-watcher-web is running.
 export function browserOnlyQuery(browserbuckets: string[]): string[] {
   const escaped = browserbuckets.map(escape_doublequote);
 
@@ -878,7 +878,7 @@ export function browserOnlyQuery(browserbuckets: string[]): string[] {
 }
 
 // Query that blends Android app data with browser URL data (intersection).
-// For each browser that has both an aw-watcher-web bucket AND matching Android
+// For each browser that has both an pantau-watcher-web bucket AND matching Android
 // app events, URL events are filtered to the periods when the browser was in
 // the foreground on the Android device.  This mirrors how fullDesktopQuery
 // blends window focus + browser URLs on desktop.
@@ -920,9 +920,9 @@ export function androidBrowserQuery(
       escaped_browsers
         .filter(
           bucketId =>
-            bucketId === `aw-watcher-web-${browserName}` ||
-            bucketId.startsWith(`aw-watcher-web-${browserName}_`) ||
-            bucketId.startsWith(`aw-watcher-web-${browserName}-synced-from-`)
+            bucketId === `pantau-watcher-web-${browserName}` ||
+            bucketId.startsWith(`pantau-watcher-web-${browserName}_`) ||
+            bucketId.startsWith(`pantau-watcher-web-${browserName}-synced-from-`)
         )
         .map(bucketId => [browserName, bucketId] as [string, string])
     );

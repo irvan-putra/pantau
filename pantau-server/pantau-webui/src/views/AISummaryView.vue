@@ -83,7 +83,7 @@ div
 <script lang="ts">
 import { useBucketsStore } from '~/stores/buckets';
 import { useCategoryStore } from '~/stores/categories';
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 import { analysisContextQuery } from '~/queries';
 import { loadLLMConfig, saveLLMConfig, callLLM, type LLMProvider } from '~/util/aiSummary';
 import {
@@ -129,10 +129,10 @@ export default {
       const hosts = new Set<string>();
       for (const b of buckets) {
         // This view builds a desktop query (window + AFK + browser). Exclude
-        // Android buckets so Android-only hosts are not offered: aw-watcher-android
+        // Android buckets so Android-only hosts are not offered: pantau-watcher-android
         // uses the same 'currentwindow' type but its events would be intersected
         // with a desktop AFK bucket, yielding wrong or empty results.
-        if (b.type === 'currentwindow' && !b.id.startsWith('aw-watcher-android')) {
+        if (b.type === 'currentwindow' && !b.id.startsWith('pantau-watcher-android')) {
           hosts.add(b.hostname);
         }
       }
@@ -229,7 +229,7 @@ export default {
     },
     async buildContextText(): Promise<string> {
       const buckets = this.bucketsStore.buckets || [];
-      // Use the store's bucketsWindow() filter: it excludes aw-watcher-android
+      // Use the store's bucketsWindow() filter: it excludes pantau-watcher-android
       // buckets which share the 'currentwindow' type but sort before the desktop
       // watcher, so a naive find() could silently select an Android bucket.
       const windowBucketId = this.bucketsStore.bucketsWindow(this.selectedHost)[0];

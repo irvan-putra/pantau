@@ -5,7 +5,7 @@ div(v-if="datasets && datasets.length > 0")
 div.small(v-else-if="datasets === null", style="font-size: 16pt; color: #aaa;")
   | {{ $t('visualizations.noData') }}
 div.small(v-else, style="font-size: 16pt; color: #aaa;")
-  .aw-loading {{ $t('common.loading') }}
+  .pantau-loading {{ $t('common.loading') }}
 </template>
 
 <script lang="ts">

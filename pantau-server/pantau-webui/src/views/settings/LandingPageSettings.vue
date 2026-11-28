@@ -10,7 +10,7 @@ div
         option(v-if="hostnames.length > 1" value="/activity/@all/view/") {{ $t('activity.allDevices') }}
         option(value="/timeline") {{ $t('settings.landingPage.timeline') }}
       span(v-else)
-        .aw-loading {{ $t('common.loading') }}
+        .pantau-loading {{ $t('common.loading') }}
   small.text-muted
     | {{ $t('settings.landingPage.help') }}
 </template>

@@ -17,14 +17,14 @@ export interface PrivacyFilterValidationResult {
 export const DEFAULT_PRIVACY_FILTERS: PrivacyFilterRule[] = [
   {
     enabled: true,
-    bucket_prefix: 'aw-watcher-window',
+    bucket_prefix: 'pantau-watcher-window',
     field: 'title',
     pattern: '(?i)(private browsing|incognito)',
     action: 'drop',
   },
   {
     enabled: true,
-    bucket_prefix: 'aw-watcher-window',
+    bucket_prefix: 'pantau-watcher-window',
     field: 'title',
     pattern: '(?i).*banking.*',
     action: 'redact',

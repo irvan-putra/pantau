@@ -75,13 +75,13 @@ div
 import 'vue-awesome/icons/check';
 import 'vue-awesome/icons/exclamation-triangle';
 import 'vue-awesome/icons/info-circle';
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 import { overlappingEvents } from '~/util/transforms';
 import { seconds_to_duration } from '~/util/time';
 import _ from 'lodash';
 
 export default {
-  name: 'aw-bucket-merge',
+  name: 'pantau-bucket-merge',
   data() {
     return {
       buckets: [],

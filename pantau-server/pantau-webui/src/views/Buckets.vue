@@ -152,16 +152,16 @@ div
   b-alert(show)
     | {{ $t('buckets.moreWatchers') }} #[a(href="https://docs.activitywatch.net/en/latest/watchers.html") {{ $t('buckets.docsLink') }}].
 
-  aw-devonly(:reason="$t('ui.devOnly.bucketTools')")
+  pantau-devonly(:reason="$t('ui.devOnly.bucketTools')")
     h4.p-2 {{ $t('buckets.tools') }}
 
     hr
 
-    aw-bucket-validate.p-2
+    pantau-bucket-validate.p-2
 
     hr
 
-    aw-bucket-merge.p-2
+    pantau-bucket-merge.p-2
 </template>
 
 <style lang="scss">
@@ -261,7 +261,7 @@ import moment from 'moment';
 
 import { useServerStore } from '~/stores/server';
 import { useBucketsStore } from '~/stores/buckets';
-import { getStoredApiToken } from '~/util/awclient';
+import { getStoredApiToken } from '~/util/pantauclient';
 import { androidExportFromUrl, downloadBlob } from '~/util/export';
 import { compact_relative_time } from '~/util/time';
 
@@ -281,8 +281,8 @@ async function importBuckets(aw, importFile) {
 export default {
   name: 'Buckets',
   components: {
-    'aw-bucket-merge': () => import('~/components/BucketMerge.vue'),
-    'aw-bucket-validate': () => import('~/components/BucketValidate.vue'),
+    'pantau-bucket-merge': () => import('~/components/BucketMerge.vue'),
+    'pantau-bucket-validate': () => import('~/components/BucketValidate.vue'),
   },
   data() {
     return {
@@ -322,7 +322,7 @@ export default {
         this.import_success = false;
         this.import_error = null;
         try {
-          await importBuckets(this.$aw, this.import_file);
+          await importBuckets(this.$pantau, this.import_file);
           this.import_error = null;
           this.import_success = true;
         } catch (err) {
@@ -411,15 +411,15 @@ export default {
     },
 
     async export_bucket_json(bucketId: string) {
-      await this.export_json(`/0/buckets/${bucketId}/export`, `aw-bucket-export-${bucketId}.json`);
+      await this.export_json(`/0/buckets/${bucketId}/export`, `pantau-bucket-export-${bucketId}.json`);
     },
 
     async export_all_buckets_json() {
-      await this.export_json('/0/export', 'aw-buckets-export.json');
+      await this.export_json('/0/export', 'pantau-buckets-export.json');
     },
 
     async export_json(path: string, filename: string) {
-      const url = `${this.$aw.req.defaults.baseURL || ''}${path}`;
+      const url = `${this.$pantau.req.defaults.baseURL || ''}${path}`;
       if (androidExportFromUrl(url, filename)) {
         return;
       }
@@ -429,7 +429,7 @@ export default {
         // Keep the axios client so Authorization: Bearer is sent. blob
         // skips JSON.parse/pretty-print. A 5-minute timeout beats the 30s
         // default without leaving the spinner stuck if the server stalls.
-        const response = await this.$aw.req.get(path, {
+        const response = await this.$pantau.req.get(path, {
           timeout: 300_000,
           responseType: 'blob',
         });
@@ -444,9 +444,9 @@ export default {
     },
 
     async export_csv(bucketId: string) {
-      const filename = `aw-events-export-${bucketId}.csv`;
+      const filename = `pantau-events-export-${bucketId}.csv`;
       const path = `/0/buckets/${encodeURIComponent(bucketId)}/export/csv`;
-      const url = `${this.$aw.req.defaults.baseURL || ''}${path}`;
+      const url = `${this.$pantau.req.defaults.baseURL || ''}${path}`;
       // Android WebView: native URL download so the CSV never enters JS memory.
       if (androidExportFromUrl(url, filename)) {
         return;
@@ -469,7 +469,7 @@ export default {
           document.body.removeChild(link);
           return;
         }
-        const response = await this.$aw.req.get(path, {
+        const response = await this.$pantau.req.get(path, {
           timeout: 300_000,
           responseType: 'blob',
         });

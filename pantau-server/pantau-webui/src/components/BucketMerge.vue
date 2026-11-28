@@ -39,11 +39,11 @@ div
 </template>
 
 <script lang="ts">
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 import { overlappingEvents } from '~/util/transforms';
 
 export default {
-  name: 'aw-bucket-merge',
+  name: 'pantau-bucket-merge',
   data() {
     return {
       buckets: [],

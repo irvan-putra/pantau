@@ -19,7 +19,7 @@ export interface MultideviceHostSelection {
  *
  * This is needed because buckets synced from another host (via aw-sync)
  * keep their original hostname but carry an "-synced-from-<host>" suffix in
- * their bucket ID, so the reconstructed "aw-watcher-window_<hostname>" IDs
+ * their bucket ID, so the reconstructed "pantau-watcher-window_<hostname>" IDs
  * do not exist in the local datastore.
  *
  * Hosts with both a window and an afk bucket use the desktop query path.
@@ -51,9 +51,9 @@ export function buildMultideviceHostParams(
     // pick the Android watcher bucket, set isIos to false, and the host's
     // ScreenTime data would never be processed.
     const bid_android =
-      androidBucketIds.find(id => id.startsWith('aw-import-screentime')) || androidBucketIds[0];
+      androidBucketIds.find(id => id.startsWith('pantau-import-screentime')) || androidBucketIds[0];
     if (bid_android) {
-      host_params[host] = { bid_android, isIos: bid_android.startsWith('aw-import-screentime') };
+      host_params[host] = { bid_android, isIos: bid_android.startsWith('pantau-import-screentime') };
       hosts_with_buckets.push(host);
       return;
     }

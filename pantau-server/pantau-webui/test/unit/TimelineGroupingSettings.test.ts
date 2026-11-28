@@ -1,7 +1,7 @@
 const mockGetSettings = jest.fn();
 const mockPost = jest.fn();
 
-jest.mock('~/util/awclient', () => ({
+jest.mock('~/util/pantauclient', () => ({
   getClient: () => ({
     get_settings: mockGetSettings,
     req: { defaults: { timeout: 0 }, post: mockPost },

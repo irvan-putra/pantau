@@ -18,9 +18,9 @@ describe('day-only clock mounting', () => {
     } as any);
     const wrapper = shallowMount(SelectableVisualization, {
       propsData: { type: 'sunburst_clock', editable: false },
-      stubs: ['aw-sunburst-clock', 'b-alert', 'icon'],
+      stubs: ['pantau-sunburst-clock', 'b-alert', 'icon'],
     });
-    expect(wrapper.find('aw-sunburst-clock-stub').exists()).toBe(expected);
+    expect(wrapper.find('pantau-sunburst-clock-stub').exists()).toBe(expected);
     wrapper.destroy();
   });
 });
