@@ -74,7 +74,7 @@ tag (required for F-Droid, which builds from tagged source).
 
 The workflow will:
 - Update `versionName` in `mobile/build.gradle`
-- Commit the change to master
+- Commit the change to main
 - Create and push tag `v{version}`
 - Trigger the Build workflow (requires a `RELEASE_PAT` secret — a GitHub PAT with `repo` scope)
 

@@ -97,9 +97,9 @@ jobs:
         tag_name: ${{ env.PANTAU_TAG }}
         name: Pantau 0.14.4b1 (fork test build 1)
         body: |
-          Test build of **Pantau**, a fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android) at upstream master (`versionName` 0.14.4b1). The app code is unchanged upstream code and still identifies as ActivityWatch.
+          Test build of **Pantau**, a fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android) (`versionName` 0.14.4b1) with its own identity: app name pantau, application ID `com.vanipy.pantau`, original artwork, system fonts. Upstream ActivityWatch is credited in the README and in-app text; MPL-2.0 unchanged.
 
-          Signed with the Pantau test key, **not** the official ActivityWatch key: uninstall any official ActivityWatch install first (its local data does not carry over), then install this APK.
+          Signed with the Pantau test key, **not** the official ActivityWatch key. It installs next to the official app (`com.vanipy.pantau`), with its own separate, initially empty log.
 
           Built with AI assistance (Instinct); built in CI, not yet verified on a device.
         prerelease: true
