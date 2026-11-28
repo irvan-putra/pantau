@@ -35,10 +35,10 @@
 # names only for classes R8 decides to retain; being explicit here means a
 # refactor that stops referencing one of these from Kotlin can't silently
 # break the JNI binding.
--keep class net.activitywatch.android.RustInterface {
+-keep class com.vanipy.pantau.RustInterface {
     native <methods>;
 }
--keep class net.activitywatch.android.SyncInterface {
+-keep class com.vanipy.pantau.SyncInterface {
     native <methods>;
 }
 # Catch-all for any future class declaring native methods.

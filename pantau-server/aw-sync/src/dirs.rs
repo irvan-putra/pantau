@@ -307,18 +307,18 @@ mod tests {
 
     #[test]
     fn xdg_data_home_parent_is_files_dir() {
-        let debug = Path::new("/data/user/0/net.activitywatch.android.debug/files/data");
+        let debug = Path::new("/data/user/0/com.vanipy.pantau.debug/files/data");
         assert_eq!(
             files_dir_from_xdg_data_home(debug).as_deref(),
             Some(Path::new(
-                "/data/user/0/net.activitywatch.android.debug/files"
+                "/data/user/0/com.vanipy.pantau.debug/files"
             ))
         );
 
-        let work_profile = Path::new("/data/user/10/net.activitywatch.android/files/data");
+        let work_profile = Path::new("/data/user/10/com.vanipy.pantau/files/data");
         assert_eq!(
             files_dir_from_xdg_data_home(work_profile).as_deref(),
-            Some(Path::new("/data/user/10/net.activitywatch.android/files"))
+            Some(Path::new("/data/user/10/com.vanipy.pantau/files"))
         );
     }
 

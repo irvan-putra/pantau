@@ -10,7 +10,7 @@ use std::sync::Mutex;
 #[cfg(target_os = "android")]
 lazy_static! {
     static ref ANDROID_DATA_DIR: Mutex<PathBuf> = Mutex::new(PathBuf::from(
-        "/data/user/0/net.activitywatch.android/files"
+        "/data/user/0/com.vanipy.pantau/files"
     ));
 }
 

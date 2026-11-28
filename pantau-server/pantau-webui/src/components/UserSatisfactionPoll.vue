@@ -32,7 +32,7 @@
         //li
           | {{ $t('ui.userPoll.feedbackPrefix') }} #[a(href="https://forms.gle/q2N9K5RoERBV8kqPA") {{ $t('ui.userPoll.feedbackForm') }}].
         li
-          | {{ $t('ui.userPoll.rate') }} #[a(href="https://alternativeto.net/software/activitywatch/about/") AlternativeTo] / #[a(href="https://play.google.com/store/apps/details?id=net.activitywatch.android") Google Play Store]
+          | {{ $t('ui.userPoll.rate') }} #[a(href="https://alternativeto.net/software/activitywatch/about/") AlternativeTo] / #[a(href="https://play.google.com/store/apps/details?id=com.vanipy.pantau") Google Play Store]
         li
           | {{ $t('ui.userPoll.join') }} #[a(href="https://discord.gg/vDskV9q") Discord]
         li
