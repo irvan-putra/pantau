@@ -29,13 +29,13 @@
   <li>Open the file. Android asks you to allow installs from your browser or file manager ("install unknown apps") — allow it for that app and install.</li>
 </ol>
 <div class="note">
-  <strong>Signature note:</strong> this APK is signed with the Pantau test key, not the official ActivityWatch key. If the official ActivityWatch app (from Play Store or F-Droid) is installed, uninstall it first — Android refuses to install one over the other, and local data does not carry over.
+  <strong>Side by side is fine:</strong> pantau has its own application ID (<code>com.vanipy.pantau</code>) and is signed with the Pantau test key, so it installs next to the official ActivityWatch app without conflict. The two apps keep separate logs: pantau starts with an empty history, and data from the official app does not migrate.
 </div>
 
 <h2>First run</h2>
 <ol>
-  <li>The app appears in your launcher as <strong>ActivityWatch</strong> — the fork keeps the upstream code unchanged.</li>
-  <li>On first launch it asks for <strong>Usage access</strong>. This is the permission that lets it see which apps are in use. Tap through to the system settings screen ("Apps with usage access") and allow it for ActivityWatch.</li>
+  <li>The app appears in your launcher as <strong>pantau</strong>.</li>
+  <li>On first launch it asks for <strong>Usage access</strong>. This is the permission that lets it see which apps are in use. Tap through to the system settings screen ("Apps with usage access") and allow it for pantau.</li>
   <li>Once granted, tracking starts automatically and continues in the background, including after reboot.</li>
 </ol>
 
@@ -46,7 +46,7 @@
   <li><strong>Run at startup / exact alarms / foreground service</strong>: keeps logging reliable across reboots.</li>
   <li><strong>Accessibility</strong> (optional, off unless you grant it): lets the app record which URLs you visit in supported browsers. Upstream describes this in its own listing.</li>
 </ul>
-<p>For uninterrupted tracking, exclude the app from battery optimization (Settings → Apps → ActivityWatch → Battery → Unrestricted). Aggressive battery savers can otherwise pause background logging.</p>
+<p>For uninterrupted tracking, exclude the app from battery optimization (Settings → Apps → pantau → Battery → Unrestricted). Aggressive battery savers can otherwise pause background logging.</p>
 
 <h2>Reading your data</h2>
 <ul>
@@ -57,7 +57,7 @@
 <p>General ActivityWatch documentation (concepts, categories, syncing with desktop): <a href="https://docs.activitywatch.net/">docs.activitywatch.net</a>.</p>
 
 <h2>Status</h2>
-<p>Built in CI and signed, not yet verified on a real device. Known limits of the fork: app name and package ID are still upstream's (<code>net.activitywatch.android</code>), so it cannot sit next to the official app.</p>
+<p>Built in CI and signed, not yet verified on a real device. The fork is upstream's code with two changes: the app name (pantau) and the application ID (<code>com.vanipy.pantau</code>). Some screens inside the app still say ActivityWatch — that is upstream's text, kept as attribution.</p>
 
 <footer>
   <p>Pantau is a fork of <a href="https://github.com/ActivityWatch/aw-android">ActivityWatch/aw-android</a> by the ActivityWatch contributors, under the Mozilla Public License 2.0 (see the repo's LICENSE). Upstream project: <a href="https://activitywatch.net/">activitywatch.net</a>.</p>
