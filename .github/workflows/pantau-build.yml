@@ -20,7 +20,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
-      with:
     - name: Set up Node (aw-webui build)
       uses: actions/setup-node@v4
       with:
@@ -63,7 +62,6 @@ jobs:
     needs: [build-rust]
     steps:
     - uses: actions/checkout@v4
-      with:
     - name: Set up JDK
       uses: actions/setup-java@v4
       with:
