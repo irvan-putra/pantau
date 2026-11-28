@@ -1,4 +1,4 @@
-.PHONY: all aw-server aw-webui build install package set-version test test-coverage test-coverage-tarpaulin test-coverage-grcov coverage coverage-html coverage-lcov
+.PHONY: all aw-server pantau-webui build install package set-version test test-coverage test-coverage-tarpaulin test-coverage-grcov coverage coverage-html coverage-lcov
 
 all: build
 build: aw-server aw-sync
@@ -20,17 +20,17 @@ else
 	targetdir := release
 endif
 
-aw-server: set-version aw-webui
+aw-server: set-version pantau-webui
 	cargo build $(cargoflag) --bin aw-server
 
 aw-sync: set-version
 	cargo build $(cargoflag) --bin aw-sync
 
-aw-webui:
+pantau-webui:
 ifeq ($(SKIP_WEBUI),true) # Skip building webui if SKIP_WEBUI is true
 	@echo "Skipping building webui"
 else
-	make -C ./aw-webui build
+	make -C ./pantau-webui build
 endif
 
 android:

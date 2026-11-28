@@ -26,9 +26,9 @@ It's available [on SideQuest](https://sidequestvr.com/#/app/201).
 
 ## Building
 
-To build this app you first need to build pantau-server (`./pantau-server`) and aw-webui (`./pantau-server/aw-webui`).
+To build this app you first need to build pantau-server (`./pantau-server`) and pantau-webui (`./pantau-server/pantau-webui`).
 
-pantau-server and aw-webui are vendored as plain files in this repository, so there are no submodules to initialize.
+pantau-server and pantau-webui are vendored as plain files in this repository, so there are no submodules to initialize.
 
 ### Building pantau-server
 
@@ -46,13 +46,13 @@ env RELEASE=false make pantau-server             # Set RELEASE=true to build in 
 > **Note**
 > The Android NDK will be downloaded by `install-ndk.sh` to `pantau-server/NDK` if `ANDROID_NDK_HOME` not set. You can create a symlink pointing to the real location if you already have it elsewhere (such as /opt/android-ndk/ on Arch Linux).
 
-### Building aw-webui
+### Building pantau-webui
 
-To build aw-webui you need a recent version of node/npm installed. You can then build it with `make aw-webui`.
+To build pantau-webui you need a recent version of node/npm installed. You can then build it with `make aw-webui`.
 
 ### Putting it all together
 
-Once both pantau-server and aw-webui is built, you can build the Android app as any other Android app using Android Studio.
+Once both pantau-server and pantau-webui are built, you can build the Android app as any other Android app using Android Studio.
 
 ### Making a release
 

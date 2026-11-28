@@ -12,7 +12,7 @@ env:
   NDK_VERSION: '28.2.13676358'
   JAVA_VERSION: '17'
   RELEASE: true
-  PANTAU_TAG: v0.14.4b1-pantau.1
+  PANTAU_TAG: v0.14.4
 
 jobs:
   build-rust:
@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
-    - name: Set up Node (aw-webui build)
+    - name: Set up Node (pantau-webui build)
       uses: actions/setup-node@v4
       with:
         node-version: '20'
@@ -97,7 +97,7 @@ jobs:
         tag_name: ${{ env.PANTAU_TAG }}
         name: Pantau 0.14.4b1 (fork test build 1)
         body: |
-          Test build of **Pantau**, a fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android) (`versionName` 0.14.4b1) with its own identity: app name pantau, application ID `com.vanipy.pantau`, original artwork, system fonts. Upstream ActivityWatch is credited in the README and in-app text; MPL-2.0 unchanged.
+          Test build of **Pantau**, a fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android) (`versionName` 0.14.4) with its own identity: app name pantau, application ID `com.vanipy.pantau`, original artwork, system fonts. Upstream ActivityWatch is credited in the README and in-app text; MPL-2.0 unchanged.
 
           Signed with the Pantau test key, **not** the official ActivityWatch key. It installs next to the official app (`com.vanipy.pantau`), with its own separate, initially empty log.
 

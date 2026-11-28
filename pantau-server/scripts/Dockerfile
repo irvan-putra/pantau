@@ -1,4 +1,4 @@
-# Build stage: aw-webui (node) + aw-server (rust, with the webui embedded via rust-embed)
+# Build stage: pantau-webui (node) + aw-server (rust, with the webui embedded via rust-embed)
 # Node is taken from the official image instead of the NodeSource install script,
 # so no remotely fetched script is executed as root in the stage that produces
 # the artifacts shipped in the final image.
@@ -19,7 +19,7 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && \
 WORKDIR /app/aw-server-rust
 COPY . .
 
-# `make aw-server` builds the webui (aw-webui/dist) before cargo, so that
+# `make aw-server` builds the webui (pantau-webui/dist) before cargo, so that
 # aw-server's build.rs can embed the assets into the binary.
 # We avoid the `build` target, which also builds aw-sync: that binary pulls in
 # openssl with the "vendored" feature (builds OpenSSL from source) and is not
@@ -40,7 +40,7 @@ RUN groupadd --gid 10001 aw && \
     chown -R aw:aw /home/aw
 
 COPY --from=builder /app/aw-server-rust/target/release/aw-server /usr/local/bin/aw-server-rust
-COPY --from=builder /app/aw-server-rust/aw-webui/dist /usr/local/share/aw-webui
+COPY --from=builder /app/aw-server-rust/pantau-webui/dist /usr/local/share/aw-webui
 
 USER aw
 # Set explicitly so the datastore path does not depend on the runtime resolving

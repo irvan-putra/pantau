@@ -12,7 +12,7 @@ HAS_SECRETS = $(shell test -n "$$JKS_KEYPASS" && echo 'true' || echo 'false')
 APKDIR = mobile/build/outputs/apk
 AABDIR = mobile/build/outputs/bundle
 
-WEBUI_SRCDIR := pantau-server/aw-webui
+WEBUI_SRCDIR := pantau-server/pantau-webui
 WEBUI_DISTDIR := $(WEBUI_SRCDIR)/dist
 
 # NOTE: you have to download bundletool manually and set this path
@@ -276,16 +276,16 @@ $(RS_SRCDIR)/target/%/$(RELEASE_TYPE)/libaw_sync.so: $(RS_SOURCES)
 		env RUSTFLAGS=$(RUSTFLAGS_ANDROID) make -C pantau-server android; \
 	fi
 
-# aw-webui
+# pantau-webui
 .PHONY: $(WEBUI_DISTDIR)
 $(WEBUI_DISTDIR):
 	# Ideally this sub-Makefile should not rebuild unless files have changed
 	# Don't run if SKIP_WEBUI is set
 	if [ "$$SKIP_WEBUI" == "true" ]; then \
-		echo "Skipping aw-webui build, as SKIP_WEBUI is set"; \
+		echo "Skipping pantau-webui build, as SKIP_WEBUI is set"; \
 	else \
-		echo "Building aw-webui"; \
-		make --directory=pantau-server/aw-webui build; \
+		echo "Building pantau-webui"; \
+		make --directory=pantau-server/pantau-webui build; \
 	fi
 
 clean:
