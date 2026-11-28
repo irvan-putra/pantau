@@ -23,7 +23,7 @@ jobs:
       with:
         submodules: 'recursive'
     - name: Free disk space (keep Android SDK and tool cache)
-      uses: jlumbroso/free-disk-space@v1
+      uses: jlumbroso/free-disk-space@v1.3.2
       with:
         android: true
         tool-cache: false
