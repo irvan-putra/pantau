@@ -22,16 +22,6 @@ jobs:
     - uses: actions/checkout@v4
       with:
         submodules: 'recursive'
-    - name: Free disk space (keep Android SDK and tool cache)
-      uses: jlumbroso/free-disk-space@v1.3.2
-      with:
-        android: true
-        tool-cache: false
-        dotnet: false
-        haskell: false
-        large-packages: false
-        docker-images: false
-        swap-storage: false
     - name: Set up Node (aw-webui build)
       uses: actions/setup-node@v4
       with:
