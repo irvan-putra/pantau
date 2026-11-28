@@ -1,6 +1,6 @@
-# Vendored copy of aw-server-rust
+# pantau-server — vendored copy of aw-server-rust
 
-This directory is a plain-file copy of the upstream repository
+This directory (renamed `pantau-server/` in the fork) is a plain-file copy of the upstream repository
 [ActivityWatch/aw-server-rust](https://github.com/ActivityWatch/aw-server-rust),
 vendored into the pantau fork on 2026-11-28 (no longer a git submodule).
 

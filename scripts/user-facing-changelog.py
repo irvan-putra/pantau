@@ -131,7 +131,7 @@ def self_test() -> int:
     expect("drop", "chore: bump versionName to 0.14.2b1, versionCode to 43")
     expect("drop", "build(release): enable R8 minification and publish the mapping file (#270)")
     expect("drop", "ci(release): device gate, diff summary, and staged production rollout (#265)")
-    expect("drop", "ci: switched to using rust-android-gradle for building aw-server-rust")
+    expect("drop", "ci: switched to using rust-android-gradle for building pantau-server")
     expect("drop", "test(e2e): wait for the rotated layout before post-rotation inset assertion (#282)")
     expect("drop", "tests: add a unit test for the migration")
     expect("drop", "docs: add CITATION.cff pointing to ActivityWatch DOI (#279)")

@@ -34,7 +34,7 @@ allprojects {
 apply plugin: 'idea'
 idea {
     module {
-        excludeDirs += file('aw-server-rust')
+        excludeDirs += file('pantau-server')
         excludeDirs += file('vendor')
         excludeDirs += file('NDK')
     }

@@ -172,7 +172,7 @@ dependencies {
 apply plugin: 'org.mozilla.rust-android-gradle.rust-android'
 
 cargo {
-    module  = "../aw-server-rust"       // Or whatever directory contains your Cargo.toml
+    module  = "../pantau-server"       // Or whatever directory contains your Cargo.toml
     libname = "aw_server"          // Or whatever matches Cargo.toml's [package] name.
     targets = ["arm", "arm64", "x86", "x86_64"]  // See bellow for a longer list of options
     profile = 'release'  // Selects the Cargo release profile (defaults to 'debug')
