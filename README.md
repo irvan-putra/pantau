@@ -1,4 +1,4 @@
-> **Fork note — Pantau:** this repository is a fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android), kept under this account as Pantau. The upstream license (MPL-2.0) and attribution are unchanged; see LICENSE and the upstream project for authorship. This fork and any changes beyond upstream were made with AI assistance (Instinct), and not everything here has been reviewed by Irvan.
+> **Fork note — Pantau:** this repository is a fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android), kept under this account as Pantau. The upstream license (MPL-2.0) and attribution are unchanged; see LICENSE and the upstream project for authorship. This fork and any changes beyond upstream were made with AI assistance (Instinct), and not everything here has been reviewed by Irvan. `aw-server-rust/` is vendored as plain files (no submodule) from [ActivityWatch/aw-server-rust](https://github.com/ActivityWatch/aw-server-rust) — see `aw-server-rust/VENDORED.md` for the exact upstream commits.
 
 aw-android
 ==========
