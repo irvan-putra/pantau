@@ -127,7 +127,7 @@ class RustInterface(context: Context? = null) {
             configureNativeTempDirs(context)
         }
 
-        System.loadLibrary("aw_server")
+        System.loadLibrary("pantau_server")
 
         initialize()
         if (context != null) {

@@ -50,7 +50,7 @@ class BackgroundService : Service() {
 
 
     private lateinit var syncScheduler: SyncScheduler
-    // RustInterface construction loads libaw_server.so and calls the JNI initialize,
+    // RustInterface construction loads libpantau_server.so and calls the JNI initialize,
     // which can take seconds; doing it in onCreate blocked the main thread (the class of
     // hang fixed for the watchers in #262). Every use is already on an IO coroutine.
     private lateinit var rustInterface: OffThreadInit<RustInterface>
@@ -77,7 +77,7 @@ class BackgroundService : Service() {
         Log.i(TAG, "BackgroundService created")
         // Promote to foreground BEFORE slow native init so the OS 5-second
         // startForegroundService() countdown can't expire.  RustInterface loads
-        // libaw_server.so + calls initialize() which can take several seconds on
+        // libpantau_server.so + calls initialize() which can take several seconds on
         // slow/no-KVM emulators (CI).
         createNotificationChannel()
         val notification = createNotification()
