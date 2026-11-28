@@ -13,8 +13,6 @@ import { Datetime } from 'vue-datetime';
 import 'vue-datetime/dist/vue-datetime.css';
 Vue.component('datetime', Datetime);
 
-// Load the Varela Round font
-import 'typeface-varela-round';
 
 // Load the main style
 import './style/style.scss';

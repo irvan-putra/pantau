@@ -24,7 +24,6 @@
             android:layout_height="wrap_content"
             android:text="Welcome to ActivityWatch!"
             android:textSize="24sp"
-            android:fontFamily="@font/varela_round"
             android:layout_marginTop="16dp"/>
 
         <TextView

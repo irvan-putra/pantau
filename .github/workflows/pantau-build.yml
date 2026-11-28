@@ -21,7 +21,6 @@ jobs:
     steps:
     - uses: actions/checkout@v4
       with:
-        submodules: 'recursive'
     - name: Set up Node (aw-webui build)
       uses: actions/setup-node@v4
       with:
@@ -65,7 +64,6 @@ jobs:
     steps:
     - uses: actions/checkout@v4
       with:
-        submodules: 'recursive'
     - name: Set up JDK
       uses: actions/setup-java@v4
       with:

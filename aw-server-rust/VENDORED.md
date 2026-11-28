@@ -10,3 +10,11 @@ vendored into the pantau fork on 2026-11-28 (no longer a git submodule).
 License: Mozilla Public License 2.0 (see `LICENSE` in this directory).
 Copyright belongs to the ActivityWatch contributors. Local changes, if any,
 are listed in the pantau commit history.
+
+## Local changes in the pantau fork
+
+- `aw-webui/media/`: upstream brand assets (ActivityWatch logo PNG/SVG/ICO/ICNS,
+  banners, bundled fonts, png2icns.sh) removed per ActivityWatch's forking policy
+  (https://docs.activitywatch.net/en/latest/forking.html) and replaced with
+  original pantau artwork (`media/logo/logo.png`, `media/logo/logo.svg`).
+- `aw-webui`: Varela Round webfont import dropped; headings use the system font stack.
