@@ -1,6 +1,6 @@
 #!/bin/bash
 # Based on https://mozilla.github.io/firefox-browser-architecture/experiments/2017-09-21-rust-on-android.html
-# Depended on by aw-android/scripts/setup-rust-with-ndk.sh
+# Used by CI and local builds to install the Android NDK.
 
 set -e;
 

@@ -1,11 +1,10 @@
-aw-server-rust
-==============
+pantau-server
+=============
 
-[![Build Status](https://github.com/ActivityWatch/aw-server-rust/workflows/Build/badge.svg?branch=master)](https://github.com/ActivityWatch/aw-server-rust/actions?query=workflow%3ABuild+branch%3Amaster)
-[![Coverage Status](https://codecov.io/gh/ActivityWatch/aw-server-rust/branch/master/graph/badge.svg)](https://codecov.io/gh/ActivityWatch/aw-server-rust)
-[![Dependency Status](https://deps.rs/repo/github/activitywatch/aw-server-rust/status.svg)](https://deps.rs/repo/github/activitywatch/aw-server-rust)
-
-A reimplementation of aw-server in Rust.
+The Rust server backend of pantau, vendored as plain files from upstream
+[ActivityWatch/aw-server-rust](https://github.com/ActivityWatch/aw-server-rust)
+- see VENDORED.md for the exact upstream commits. In upstream's words: a
+reimplementation of aw-server in Rust.
 
 Features missing compared to the Python implementation of aw-server:
 
