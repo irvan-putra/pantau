@@ -1,14 +1,9 @@
 cff-version: 1.2.0
-message: "If you use or refer to this software in your research, please cite ActivityWatch."
+message: "Pantau is a fork of ActivityWatch aw-android. If you use or refer to it, please cite the upstream ActivityWatch project (doi 10.5281/zenodo.4957165); you may cite this fork as below."
 authors:
-- family-names: "Bjäreholt"
-  given-names: "Erik"
-  orcid: "https://orcid.org/0000-0003-1350-9677"
-- family-names: "Bjäreholt"
-  given-names: "Johan"
-  orcid: "https://orcid.org/0000-0003-4789-3160"
-title: "aw-android"
-version: 0.14.1
-doi: 10.5281/zenodo.4957165
-date-released: 2026-09-14
-url: "https://github.com/ActivityWatch/aw-android"
+- family-names: "Putra"
+  given-names: "Irvan"
+title: "Pantau"
+version: 0.14.4b1-pantau.1
+date-released: 2026-11-28
+url: "https://github.com/irvan-putra/pantau"
