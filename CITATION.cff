@@ -4,6 +4,6 @@ authors:
 - family-names: "Putra"
   given-names: "Irvan"
 title: "Pantau"
-version: 0.14.4b1-pantau.1
+version: 0.1.0
 date-released: 2026-11-28
 url: "https://github.com/irvan-putra/pantau"

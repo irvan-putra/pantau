@@ -3,6 +3,7 @@
 This directory (renamed `pantau-server/` in the fork) is a plain-file copy of the upstream repository
 [ActivityWatch/aw-server-rust](https://github.com/ActivityWatch/aw-server-rust),
 vendored into the pantau fork on 2026-11-28 (no longer a git submodule).
+The enclosing pantau app forked from ActivityWatch/aw-android at upstream version 0.14.4b1; pantau's own version line starts at 0.1.0.
 
 - aw-server-rust commit: `67432e664dfc89c6b5a94899995db54511b3fd0a`
 - nested `pantau-webui/` (upstream [ActivityWatch/aw-webui](https://github.com/ActivityWatch/aw-webui), renamed folder) commit: `0b73e83452390bfe60bdbdbd70a888ef255024d5`
