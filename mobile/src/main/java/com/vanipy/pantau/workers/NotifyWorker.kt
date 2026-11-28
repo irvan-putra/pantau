@@ -110,7 +110,7 @@ internal fun alertsFromSetting(json: String): List<CategoryAlert> {
 }
 
 /**
- * The `aw-notify` setting to store once for the opt-in migration
+ * The `pantau-notify` setting to store once for the opt-in migration
  * (ActivityWatch/activitywatch#1435), or null when nothing should be written.
  *
  * A missing setting becomes an explicit flag: upgraded installs keep their
@@ -274,7 +274,7 @@ class NotifyWorker internal constructor(
         }
 
         return try {
-            val alerts = alertsFromSetting(backend.getSetting("aw-notify"))
+            val alerts = alertsFromSetting(backend.getSetting("pantau-notify"))
             // Keep the periodic worker scheduled so enabling later takes effect,
             // but never query activity or create notifications when disabled.
             if (alerts.isEmpty()) return Result.success()

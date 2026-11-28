@@ -38,7 +38,7 @@ class NotifyWorkerExecutionTest {
 
         override fun getSetting(key: String): String {
             calls += key
-            return if (key == "aw-notify") setting else "4"
+            return if (key == "pantau-notify") setting else "4"
         }
 
         override fun androidQuery(timeperiod: String): String {
@@ -93,7 +93,7 @@ class NotifyWorkerExecutionTest {
         AWPreferences(context).setNotifyOptInMigrated()
         val disabled = FakeBackend("""{"enabled":false}""")
         assertEquals(ListenableWorker.Result.success(), runWorker(disabled))
-        assertEquals(listOf("server", "aw-notify"), disabled.calls)
+        assertEquals(listOf("server", "pantau-notify"), disabled.calls)
         assertEquals(0, notificationCount())
     }
 
@@ -103,7 +103,7 @@ class NotifyWorkerExecutionTest {
             """{"enabled":false,"alerts":[{"category":"Work","thresholds_minutes":[1]}]}"""
         )
         assertEquals(ListenableWorker.Result.success(), runWorker(backend))
-        assertEquals(listOf("server", "aw-notify"), backend.calls)
+        assertEquals(listOf("server", "pantau-notify"), backend.calls)
         assertEquals(0, notificationCount())
     }
 
@@ -116,7 +116,7 @@ class NotifyWorkerExecutionTest {
         )) {
             val backend = FakeBackend(setting)
             assertEquals(setting, ListenableWorker.Result.success(), runWorker(backend))
-            assertEquals(setting, listOf("server", "aw-notify"), backend.calls)
+            assertEquals(setting, listOf("server", "pantau-notify"), backend.calls)
             assertEquals(setting, 0, notificationCount())
         }
     }
@@ -127,7 +127,7 @@ class NotifyWorkerExecutionTest {
             """{"enabled":true,"alerts":[{"category":"Work","thresholds_minutes":[1]}]}"""
         )
         assertEquals(ListenableWorker.Result.success(), runWorker(backend))
-        assertEquals(listOf("server", "aw-notify", "ingest", "startOfDay", "query"), backend.calls)
+        assertEquals(listOf("server", "pantau-notify", "ingest", "startOfDay", "query"), backend.calls)
         assertEquals(1, notificationCount())
     }
 
@@ -138,7 +138,7 @@ class NotifyWorkerExecutionTest {
             failIngest = true,
         )
         assertEquals(ListenableWorker.Result.success(), runWorker(backend))
-        assertEquals(listOf("server", "aw-notify", "ingest", "startOfDay", "query"), backend.calls)
+        assertEquals(listOf("server", "pantau-notify", "ingest", "startOfDay", "query"), backend.calls)
         assertEquals(1, notificationCount())
     }
 }

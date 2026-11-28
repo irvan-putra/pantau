@@ -22,14 +22,14 @@ import org.threeten.bp.Instant
  *
  * Requires the user to grant "Notification Access" in system settings.
  *
- * Bucket: aw-watcher-android-media
+ * Bucket: pantau-watcher-android-media
  * Event data: app, title, artist, album, state (playing/paused/stopped)
  */
 class MediaWatcher : NotificationListenerService() {
 
     companion object {
         private const val TAG = "MediaWatcher"
-        private const val BUCKET_ID = "aw-watcher-android-media"
+        private const val BUCKET_ID = "pantau-watcher-android-media"
         private const val BUCKET_TYPE = "media.playback"
         // How often to poll active media sessions (also bounds how late a segment is written)
         private const val POLL_INTERVAL_MS = 15000L

@@ -13,8 +13,8 @@ import org.threeten.bp.DateTimeUtils
 import org.threeten.bp.Instant
 import kotlinx.coroutines.*
 
-const val SESSION_BUCKET_ID = "aw-watcher-android"
-const val UNLOCK_BUCKET_ID = "aw-watcher-android-unlock"
+const val SESSION_BUCKET_ID = "pantau-watcher-android"
+const val UNLOCK_BUCKET_ID = "pantau-watcher-android-unlock"
 
 class SessionEventWatcher(val context: Context) {
     // Lazy so constructing SessionEventWatcher on the main thread (e.g. from the

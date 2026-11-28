@@ -51,7 +51,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                     }
                 }
             } catch (e: UnsatisfiedLinkError) {
-                Log.e(TAG, "aw-sync native library unavailable; skipping sync", e)
+                Log.e(TAG, "pantau-sync native library unavailable; skipping sync", e)
                 continuation.resume(Result.failure())
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to perform sync", e)

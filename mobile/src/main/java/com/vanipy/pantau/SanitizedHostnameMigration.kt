@@ -287,9 +287,9 @@ object SanitizedHostnameMigration {
                     // legacy hostname candidates (device name, model, "Unknown")
                     // can collide with a synced peer's hostname, and rewriting a
                     // peer's bucket rows would corrupt its identity on the next
-                    // sync. `-synced-from-` is a reserved token in aw-sync's ID
+                    // sync. `-synced-from-` is a reserved token in pantau-sync.s ID
                     // grammar and marks remote-origin buckets (aw-server-rust
-                    // aw-sync `is_synced_bucket` / `get_or_create_sync_bucket`).
+                    // pantau-sync `is_synced_bucket` / `get_or_create_sync_bucket`).
                     val stmt =
                         db.compileStatement(
                             "UPDATE buckets SET hostname = ? " +

@@ -311,7 +311,7 @@ class SyncSettingsActivity : AppCompatActivity() {
         }
     }
 
-    // Resolve a content:// tree URI to a human-readable path like "Downloads" or "Documents/aw-sync"
+    // Resolve a content:// tree URI to a human-readable path like "Downloads" or "Documents/pantau-sync"
     private fun resolveDisplayName(uri: Uri): String? {
         return try {
             val docUri = DocumentsContract.buildDocumentUriUsingTree(uri, DocumentsContract.getTreeDocumentId(uri))

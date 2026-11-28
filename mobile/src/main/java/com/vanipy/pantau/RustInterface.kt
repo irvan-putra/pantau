@@ -253,12 +253,12 @@ class RustInterface(context: Context? = null) {
         Log.w(TAG, "Server started")
     }
 
-    fun createBucketHelper(bucket_id: String, type: String, client: String = "aw-android") {
+    fun createBucketHelper(bucket_id: String, type: String, client: String = "pantau-android") {
         createBucketsHelper(mapOf(bucket_id to type), client)
     }
 
     /** Creates any of [buckets] (id to type) that don't exist yet, listing buckets once. */
-    fun createBucketsHelper(buckets: Map<String, String>, client: String = "aw-android") {
+    fun createBucketsHelper(buckets: Map<String, String>, client: String = "pantau-android") {
         val context =
             appContext
                 ?: throw IllegalStateException(

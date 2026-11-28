@@ -243,7 +243,7 @@ class SyncInterface(context: Context) {
         // only updates libpantau_server.so. Point this copy at filesDir so sync reads
         // the same config.toml as the embedded server (ActivityWatch/aw-server-rust#666).
         setDataDir(filesDir)
-        Log.i(TAG, "aw-sync initialized with sync dir: $syncDir")
+        Log.i(TAG, "pantau-sync initialized with sync dir: $syncDir")
     }
 
     private fun resolveSyncDirectory(context: Context): File {
@@ -473,12 +473,12 @@ class SyncInterface(context: Context) {
      * After each successful sync, mirror the contents of the internal sync directory to the
      * user-chosen SAF directory (if one has been configured via SyncSettingsActivity).
      *
-     * aw-sync writes to the app-private [syncDir] which is invisible to Syncthing and other
+     * pantau-sync writes to the app-private [syncDir] which is invisible to Syncthing and other
      * file-sync tools on Android 11+. This method mirrors [syncDir] to the SAF-granted tree
      * URI so that external sync tools can reach the data.
      *
      * The mirror is recursive and structure-preserving, which is required for the copy to
-     * contain anything at all and for the result to be usable. aw-sync never writes a regular
+     * contain anything at all and for the result to be usable. pantau-sync never writes a regular
      * file at the root of the sync directory: `setup_local_remote` in aw-server-rust
      * (`aw-sync/src/sync.rs`) does `path.join(device_id)` and writes `sync.db` inside it
      * (it was `test.db` before ActivityWatch/aw-server-rust#800, and that legacy name is
