@@ -58,7 +58,7 @@ fn build_client(api_key: Option<String>) -> Result<reqwest::Client, Box<dyn Erro
 /// Build the name used for the single-instance lock.
 ///
 /// `localhost` is normalized to `127.0.0.1` so that a client given either spelling
-/// takes the same lock, and so the name matches aw-client-python, which defaults
+/// takes the same lock, and so the name matches pantau-client-python, which defaults
 /// its server hostname to `127.0.0.1`.
 fn single_instance_name(name: &str, host: &str, port: u16) -> String {
     let host = if host.eq_ignore_ascii_case("localhost") {
@@ -92,7 +92,7 @@ impl AwClient {
         Self::new_with_api_key(host, port, name, None)
     }
 
-    /// Connect to the server set in `aw-client.toml` (see [`config`]), the file the Python
+    /// Connect to the server set in `pantau-client.toml` (see [`config`]), the file the Python
     /// client reads. `testing` selects the `[server-testing]` section, whose default port
     /// is 5666.
     pub fn from_config(
@@ -795,20 +795,20 @@ mod tests {
         // Both spellings must take the same lock, otherwise two instances of the
         // same watcher can run against the same server.
         assert_eq!(
-            single_instance_name("aw-watcher-afk", "localhost", 5600),
-            single_instance_name("aw-watcher-afk", "127.0.0.1", 5600),
+            single_instance_name("pantau-watcher-afk", "localhost", 5600),
+            single_instance_name("pantau-watcher-afk", "127.0.0.1", 5600),
         );
         assert_eq!(
-            single_instance_name("aw-watcher-afk", "localhost", 5600),
-            "aw-watcher-afk-at-127.0.0.1-on-5600",
+            single_instance_name("pantau-watcher-afk", "localhost", 5600),
+            "pantau-watcher-afk-at-127.0.0.1-on-5600",
         );
 
         // Hostnames are case-insensitive, so case variants must take the same
         // lock rather than each getting one of their own.
         for variant in ["LOCALHOST", "LocalHost", "localHost"] {
             assert_eq!(
-                single_instance_name("aw-watcher-afk", variant, 5600),
-                "aw-watcher-afk-at-127.0.0.1-on-5600",
+                single_instance_name("pantau-watcher-afk", variant, 5600),
+                "pantau-watcher-afk-at-127.0.0.1-on-5600",
                 "host spelling {variant:?} should normalize"
             );
         }
@@ -817,8 +817,8 @@ mod tests {
     #[test]
     fn test_single_instance_name_keeps_other_hosts() {
         assert_eq!(
-            single_instance_name("aw-watcher-afk", "192.168.1.2", 5600),
-            "aw-watcher-afk-at-192.168.1.2-on-5600",
+            single_instance_name("pantau-watcher-afk", "192.168.1.2", 5600),
+            "pantau-watcher-afk-at-192.168.1.2-on-5600",
         );
     }
 

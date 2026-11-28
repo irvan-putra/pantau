@@ -18,7 +18,7 @@ pub fn cors(config: &AWConfig) -> rocket_cors::Cors {
         // Every version of a mozilla extension has its own ID to avoid fingerprinting, so we
         // unfortunately have to allow all extensions to have access to pantau-server.
         // The endpoints this wildcard actually reaches are narrowed to the ones
-        // aw-watcher-web needs by the ExtensionCorsScope fairing — see
+        // pantau-watcher-web needs by the ExtensionCorsScope fairing — see
         // endpoints/extension_cors.rs.
         "moz-extension://.*".to_string(),
     ];

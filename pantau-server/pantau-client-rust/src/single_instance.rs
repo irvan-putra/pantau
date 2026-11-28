@@ -25,7 +25,7 @@ pub enum SingleInstanceError {
 impl SingleInstance {
     pub fn new(client_name: &str) -> Result<SingleInstance, SingleInstanceError> {
         let cache_dir = cache_dir().ok_or(SingleInstanceError::LockDirCreation)?;
-        let lock_dir = cache_dir.join("activitywatch").join("client_locks");
+        let lock_dir = cache_dir.join("pantau").join("client_locks");
         std::fs::create_dir_all(&lock_dir).map_err(|_| SingleInstanceError::LockDirCreation)?;
 
         let lockfile = lock_dir.join(client_name);

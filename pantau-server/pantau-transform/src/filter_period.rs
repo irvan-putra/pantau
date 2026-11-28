@@ -9,8 +9,8 @@ use crate::sort_by_timestamp;
 ///
 /// Usually used to filter buckets unaware if the user is making any activity with an bucket which
 /// is aware if the user is at the computer or not.
-/// For example the events from aw-watcher-window should be called with filter_period_intersect
-/// with the "not-afk" events from aw-watcher-afk to give events with durations of only when the
+/// For example the events from pantau-watcher-window should be called with filter_period_intersect
+/// with the "not-afk" events from pantau-watcher-afk to give events with durations of only when the
 /// user is at the computer.
 ///
 /// # Example

@@ -1,4 +1,4 @@
-//! End-to-end tests for the `aw-client` binary against an in-process pantau-server.
+//! End-to-end tests for the `pantau-client` binary against an in-process pantau-server.
 #![cfg(feature = "cli")]
 
 use std::net::TcpListener;
@@ -48,14 +48,14 @@ fn event(minutes_ago: i64, seconds: i64, data: serde_json::Value) -> Event {
 }
 
 fn pantau_client(port: u16, args: &[&str]) -> String {
-    let output = Command::new(env!("CARGO_BIN_EXE_aw-client"))
+    let output = Command::new(env!("CARGO_BIN_EXE_pantau-client"))
         .args(["--host", "127.0.0.1", "--port", &port.to_string()])
         .args(args)
         .output()
         .unwrap();
     assert!(
         output.status.success(),
-        "aw-client {args:?} failed: {}",
+        "pantau-client {args:?} failed: {}",
         String::from_utf8_lossy(&output.stderr)
     );
     String::from_utf8(output.stdout).unwrap()
@@ -70,8 +70,8 @@ fn cli_commands_against_a_server() {
         .expect("pantau-server didn't start; see stderr for a launch error");
 
     let host = "clihost";
-    let window = format!("aw-watcher-window_{host}");
-    let afk = format!("aw-watcher-afk_{host}");
+    let window = format!("pantau-watcher-window_{host}");
+    let afk = format!("pantau-watcher-afk_{host}");
     client
         .create_bucket_simple(&window, "currentwindow")
         .unwrap();
@@ -115,7 +115,7 @@ fn cli_commands_against_a_server() {
 
     // query, table and JSON
     let query_file =
-        std::env::temp_dir().join(format!("aw-client-cli-{}.query", std::process::id()));
+        std::env::temp_dir().join(format!("pantau-client-cli-{}.query", std::process::id()));
     std::fs::write(&query_file, format!("RETURN = query_bucket(\"{window}\");")).unwrap();
     let query_path = query_file.to_str().unwrap();
     let out = pantau_client(port, &["query", query_path]);
@@ -140,7 +140,7 @@ fn cli_commands_against_a_server() {
     let _ = std::fs::remove_file(&query_file);
 
     // --limit is capped at the query's own limit
-    let output = Command::new(env!("CARGO_BIN_EXE_aw-client"))
+    let output = Command::new(env!("CARGO_BIN_EXE_pantau-client"))
         .args([
             "--port",
             &port.to_string(),
@@ -178,7 +178,7 @@ fn cli_reports_errors_with_a_non_zero_exit() {
         .local_addr()
         .unwrap()
         .port();
-    let output = Command::new(env!("CARGO_BIN_EXE_aw-client"))
+    let output = Command::new(env!("CARGO_BIN_EXE_pantau-client"))
         .args(["--port", &port.to_string(), "buckets"])
         .output()
         .unwrap();

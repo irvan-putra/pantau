@@ -1607,9 +1607,9 @@ impl DatastoreInstance {
         Ok(updated)
     }
 
-    /// Migrates all buckets whose name starts with `aw-watcher-android-test` to use
-    /// `aw-watcher-android` instead. This covers the old production bucket naming
-    /// convention (e.g. `aw-watcher-android-test_phone` → `aw-watcher-android_phone`).
+    /// Migrates all buckets whose name starts with `pantau-watcher-android-test` to use
+    /// `pantau-watcher-android` instead. This covers the old production bucket naming
+    /// convention (e.g. `pantau-watcher-android-test_phone` → `pantau-watcher-android_phone`).
     ///
     /// If the destination already exists, disjoint legacy events are moved into it.
     /// Events that overlap a destination or another legacy event stay in the legacy
@@ -1620,8 +1620,8 @@ impl DatastoreInstance {
         &mut self,
         conn: &Connection,
     ) -> Result<usize, DatastoreError> {
-        const OLD_PREFIX: &str = "aw-watcher-android-test";
-        const NEW_PREFIX: &str = "aw-watcher-android";
+        const OLD_PREFIX: &str = "pantau-watcher-android-test";
+        const NEW_PREFIX: &str = "pantau-watcher-android";
 
         info!("Migrating '{OLD_PREFIX}' bucket names to '{NEW_PREFIX}'");
         let legacy_ids: Vec<String> = self
@@ -1785,7 +1785,7 @@ mod tests {
         .unwrap();
         conn.execute(
             "INSERT INTO bucketmodel (id, type, client, hostname, created) \
-             VALUES ('aw-watcher-afk_testhost', 'afkstatus', 'aw-watcher-afk', 'testhost', '2026-01-01T00:00:00+00:00')",
+             VALUES ('pantau-watcher-afk_testhost', 'afkstatus', 'pantau-watcher-afk', 'testhost', '2026-01-01T00:00:00+00:00')",
             [],
         )
         .unwrap();

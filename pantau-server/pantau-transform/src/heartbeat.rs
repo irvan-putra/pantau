@@ -108,7 +108,7 @@ mod tests {
         };
         let long_pulse_event = Event {
             id: None,
-            // note that no duration is sent, which is how aw-client works
+            // note that no duration is sent, which is how pantau-client works
             duration: Duration::seconds(0),
             timestamp: now + Duration::seconds(120),
             data: json_map! {"test": json!(1)},

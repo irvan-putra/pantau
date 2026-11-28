@@ -5,10 +5,10 @@ use std::sync::mpsc;
 fn update_enabled(ds: &Datastore, ready: mpsc::Sender<()>, resume: mpsc::Receiver<()>) {
     // Capture the old value as the previous tray implementation did. The
     // replacement operation must not use this stale snapshot.
-    let _old = ds.get_key_value("settings.aw-notify").unwrap();
+    let _old = ds.get_key_value("settings.pantau-notify").unwrap();
     ready.send(()).unwrap();
     resume.recv().unwrap();
-    ds.set_json_field_and_commit("settings.aw-notify", "enabled", json!(true))
+    ds.set_json_field_and_commit("settings.pantau-notify", "enabled", json!(true))
         .unwrap();
 }
 
@@ -17,7 +17,7 @@ fn json_field_update_preserves_interleaved_settings_write() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("settings.db");
     let ds = Datastore::new(path.to_str().unwrap().to_owned(), false);
-    ds.set_key_value_and_commit("settings.aw-notify", r#"{"enabled":false,"interval":60}"#)
+    ds.set_key_value_and_commit("settings.pantau-notify", r#"{"enabled":false,"interval":60}"#)
         .unwrap();
     let (ready_tx, ready_rx) = mpsc::channel();
     let (resume_tx, resume_rx) = mpsc::channel();
@@ -28,7 +28,7 @@ fn json_field_update_preserves_interleaved_settings_write() {
     // deliberately uncommitted: the atomic operation must read the current
     // transaction, not a second connection or an earlier caller snapshot.
     ds.set_key_value(
-        "settings.aw-notify",
+        "settings.pantau-notify",
         r#"{"enabled":false,"interval":120,"sound":"quiet"}"#,
     )
     .unwrap();
@@ -39,7 +39,7 @@ fn json_field_update_preserves_interleaved_settings_write() {
     let conn = rusqlite::Connection::open(&path).unwrap();
     let stored: String = conn
         .query_row(
-            "SELECT value FROM key_value WHERE key = 'settings.aw-notify'",
+            "SELECT value FROM key_value WHERE key = 'settings.pantau-notify'",
             [],
             |row| row.get(0),
         )
@@ -65,12 +65,12 @@ fn json_field_update_normalizes_missing_malformed_and_non_object_settings() {
         Some(r#""text""#),
     ] {
         if let Some(value) = original {
-            ds.set_key_value("settings.aw-notify", value).unwrap();
+            ds.set_key_value("settings.pantau-notify", value).unwrap();
         }
-        ds.set_json_field_and_commit("settings.aw-notify", "enabled", json!(true))
+        ds.set_json_field_and_commit("settings.pantau-notify", "enabled", json!(true))
             .unwrap();
         assert_eq!(
-            serde_json::from_str::<Value>(&ds.get_key_value("settings.aw-notify").unwrap())
+            serde_json::from_str::<Value>(&ds.get_key_value("settings.pantau-notify").unwrap())
                 .unwrap(),
             json!({"enabled":true}),
             "original: {original:?}"
@@ -108,14 +108,14 @@ fn json_field_update_survives_reopen_and_can_disable_notifications() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("settings.db").to_str().unwrap().to_owned();
     let ds = Datastore::new(path.clone(), false);
-    ds.set_key_value("settings.aw-notify", r#"{"enabled":true,"interval":120}"#)
+    ds.set_key_value("settings.pantau-notify", r#"{"enabled":true,"interval":120}"#)
         .unwrap();
-    ds.set_json_field_and_commit("settings.aw-notify", "enabled", json!(false))
+    ds.set_json_field_and_commit("settings.pantau-notify", "enabled", json!(false))
         .unwrap();
     ds.close();
     let reopened = Datastore::new(path, false);
     assert_eq!(
-        serde_json::from_str::<Value>(&reopened.get_key_value("settings.aw-notify").unwrap())
+        serde_json::from_str::<Value>(&reopened.get_key_value("settings.pantau-notify").unwrap())
             .unwrap(),
         json!({"enabled":false,"interval":120})
     );
@@ -157,17 +157,17 @@ fn json_field_update_propagates_database_write_errors() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("settings.db");
     let ds = Datastore::new(path.to_str().unwrap().to_owned(), false);
-    ds.set_key_value_and_commit("settings.aw-notify", r#"{"enabled":false}"#)
+    ds.set_key_value_and_commit("settings.pantau-notify", r#"{"enabled":false}"#)
         .unwrap();
     ds.close();
     let conn = rusqlite::Connection::open(&path).unwrap();
     conn.execute_batch("CREATE TRIGGER reject_settings BEFORE INSERT ON key_value BEGIN SELECT RAISE(ABORT, 'injected settings failure'); END;").unwrap();
     let ds = Datastore::new(path.to_str().unwrap().to_owned(), false);
     assert!(ds
-        .set_json_field_and_commit("settings.aw-notify", "enabled", json!(true))
+        .set_json_field_and_commit("settings.pantau-notify", "enabled", json!(true))
         .is_err());
     assert_eq!(
-        ds.get_key_value("settings.aw-notify").unwrap(),
+        ds.get_key_value("settings.pantau-notify").unwrap(),
         r#"{"enabled":false}"#
     );
     ds.close();
@@ -178,7 +178,7 @@ fn json_field_update_propagates_commit_failure_and_rolls_back() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("settings.db");
     let ds = Datastore::new(path.to_str().unwrap().to_owned(), false);
-    ds.set_key_value_and_commit("settings.aw-notify", r#"{"enabled":false}"#)
+    ds.set_key_value_and_commit("settings.pantau-notify", r#"{"enabled":false}"#)
         .unwrap();
     ds.close();
     let conn = rusqlite::Connection::open(&path).unwrap();
@@ -192,19 +192,19 @@ fn json_field_update_propagates_commit_failure_and_rolls_back() {
     .unwrap();
     let ds = Datastore::new(path.to_str().unwrap().to_owned(), false);
     let error = ds
-        .set_json_field_and_commit("settings.aw-notify", "enabled", json!(true))
+        .set_json_field_and_commit("settings.pantau-notify", "enabled", json!(true))
         .unwrap_err();
     assert!(
         matches!(error, pantau_datastore::DatastoreError::InternalError(ref message) if message.contains("Failed to commit")),
         "{error:?}"
     );
     assert_eq!(
-        ds.get_key_value("settings.aw-notify").unwrap(),
+        ds.get_key_value("settings.pantau-notify").unwrap(),
         r#"{"enabled":false}"#
     );
     let stored: String = conn
         .query_row(
-            "SELECT value FROM key_value WHERE key = 'settings.aw-notify'",
+            "SELECT value FROM key_value WHERE key = 'settings.pantau-notify'",
             [],
             |row| row.get(0),
         )

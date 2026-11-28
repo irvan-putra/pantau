@@ -426,7 +426,7 @@ mod tests {
             "laptop".into(),
             PathBuf::from("/sync/laptop/dev-a/test.db"),
             vec![BucketReport {
-                bucket_id: "aw-watcher-window".into(),
+                bucket_id: "pantau-watcher-window".into(),
                 events_new: 10,
                 resumed_at: None,
             }],
@@ -441,7 +441,7 @@ mod tests {
             buckets: vec![],
         });
         report.pushed.push(BucketReport {
-            bucket_id: "aw-watcher-afk".into(),
+            bucket_id: "pantau-watcher-afk".into(),
             events_new: 3,
             resumed_at: None,
         });
@@ -623,7 +623,7 @@ mod tests {
             "host-a".into(),
             PathBuf::from("/sync/host-a/dev-a/test.db"),
             vec![BucketReport {
-                bucket_id: "aw-watcher-window".into(),
+                bucket_id: "pantau-watcher-window".into(),
                 events_new: 7,
                 resumed_at: None,
             }],

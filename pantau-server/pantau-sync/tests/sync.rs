@@ -150,10 +150,10 @@ mod sync_tests {
         // devices that were named before aw-android added hostname sanitization
         // (ActivityWatch/aw-android#272).
         let bucket: Bucket = serde_json::from_value(serde_json::json!({
-            "id": "aw-watcher-android",
+            "id": "pantau-watcher-android",
             "type": "currentwindow",
             "hostname": "POCO F8 Ultra",
-            "client": "aw-android"
+            "client": "pantau-android"
         }))
         .unwrap();
         state.ds_src.create_bucket(&bucket).unwrap();
@@ -173,20 +173,20 @@ mod sync_tests {
 
         // Must match aw-android's sanitizeDeviceHostname, not a whitespace-only
         // replace ("POCO_F8_Ultra" would fork when Android migrates).
-        let sanitized_id = "aw-watcher-android-synced-from-poco_f8_ultra";
+        let sanitized_id = "pantau-watcher-android-synced-from-poco_f8_ultra";
         assert!(
             dest_buckets.contains_key(sanitized_id),
             "expected sanitized bucket id '{sanitized_id}', got: {:?}",
             dest_buckets.keys().collect::<Vec<_>>()
         );
         // No whitespace bucket must have been created.
-        let whitespace_id = "aw-watcher-android-synced-from-POCO F8 Ultra";
+        let whitespace_id = "pantau-watcher-android-synced-from-POCO F8 Ultra";
         assert!(
             !dest_buckets.contains_key(whitespace_id),
             "whitespace bucket id '{whitespace_id}' must not be created"
         );
         assert!(
-            !dest_buckets.contains_key("aw-watcher-android-synced-from-POCO_F8_Ultra"),
+            !dest_buckets.contains_key("pantau-watcher-android-synced-from-POCO_F8_Ultra"),
             "whitespace-only replace must not be used; got: {:?}",
             dest_buckets.keys().collect::<Vec<_>>()
         );
@@ -217,21 +217,21 @@ mod sync_tests {
         let state = init_teststate();
 
         let bucket: Bucket = serde_json::from_value(serde_json::json!({
-            "id": "aw-watcher-android",
+            "id": "pantau-watcher-android",
             "type": "currentwindow",
             "hostname": "POCO F8 Ultra",
-            "client": "aw-android"
+            "client": "pantau-android"
         }))
         .unwrap();
         state.ds_src.create_bucket(&bucket).unwrap();
 
         // Simulate a pre-existing legacy destination bucket with unsanitized ID.
-        let legacy_id = "aw-watcher-android-synced-from-POCO F8 Ultra";
+        let legacy_id = "pantau-watcher-android-synced-from-POCO F8 Ultra";
         let legacy_bucket: Bucket = serde_json::from_value(serde_json::json!({
             "id": legacy_id,
             "type": "currentwindow",
             "hostname": "POCO F8 Ultra",
-            "client": "aw-android"
+            "client": "pantau-android"
         }))
         .unwrap();
         state.ds_dest.create_bucket(&legacy_bucket).unwrap();
@@ -253,7 +253,7 @@ mod sync_tests {
             "legacy unsanitized bucket must be preserved"
         );
         // No new sanitized duplicate must have been created.
-        let sanitized_id = "aw-watcher-android-synced-from-poco_f8_ultra";
+        let sanitized_id = "pantau-watcher-android-synced-from-poco_f8_ultra";
         assert!(
             !dest_buckets.contains_key(sanitized_id),
             "a sanitized fork must not be created when legacy bucket exists, got: {:?}",
@@ -274,21 +274,21 @@ mod sync_tests {
 
         // Post-migration phone bucket: sanitized hostname, no $aw.sync.origin.
         let src_bucket: Bucket = serde_json::from_value(serde_json::json!({
-            "id": "aw-watcher-android",
+            "id": "pantau-watcher-android",
             "type": "currentwindow",
             "hostname": "poco_f8_ultra",
-            "client": "aw-android"
+            "client": "pantau-android"
         }))
         .unwrap();
         state.ds_src.create_bucket(&src_bucket).unwrap();
 
         // Pre-#697 destination bucket: raw ID + $aw.sync.origin stamped by #697.
-        let legacy_id = "aw-watcher-android-synced-from-POCO F8 Ultra";
+        let legacy_id = "pantau-watcher-android-synced-from-POCO F8 Ultra";
         let legacy_bucket: Bucket = serde_json::from_value(serde_json::json!({
             "id": legacy_id,
             "type": "currentwindow",
             "hostname": "POCO F8 Ultra",
-            "client": "aw-android",
+            "client": "pantau-android",
             "data": {"$aw.sync.origin": "POCO F8 Ultra"}
         }))
         .unwrap();
@@ -326,7 +326,7 @@ mod sync_tests {
         .unwrap();
         state
             .ds_src
-            .insert_events("aw-watcher-android", &[before_t0, after_t0])
+            .insert_events("pantau-watcher-android", &[before_t0, after_t0])
             .unwrap();
         state.ds_src.force_commit().unwrap();
 
@@ -347,7 +347,7 @@ mod sync_tests {
             "legacy bucket must be preserved"
         );
         // No new sanitized fork must appear.
-        let forked_id = "aw-watcher-android-synced-from-poco_f8_ultra";
+        let forked_id = "pantau-watcher-android-synced-from-poco_f8_ultra";
         assert!(
             !dest_buckets.contains_key(forked_id),
             "a sanitized fork must not be created; got: {:?}",
@@ -376,10 +376,10 @@ mod sync_tests {
         // Ambiguous source bucket: two pre-#697 destination buckets share the same
         // sanitized origin — sync_one must skip this bucket with a warning, not abort.
         let src_bucket: Bucket = serde_json::from_value(serde_json::json!({
-            "id": "aw-watcher-android",
+            "id": "pantau-watcher-android",
             "type": "currentwindow",
             "hostname": "poco_f8_ultra",
-            "client": "aw-android"
+            "client": "pantau-android"
         }))
         .unwrap();
         state.ds_src.create_bucket(&src_bucket).unwrap();
@@ -387,12 +387,12 @@ mod sync_tests {
         // A second, healthy source bucket that must sync successfully even while the
         // ambiguous bucket is being skipped — one unresolvable bucket must not abort
         // the whole peer sync.
-        let healthy_id = "aw-watcher-window";
+        let healthy_id = "pantau-watcher-window";
         let healthy_bucket: Bucket = serde_json::from_value(serde_json::json!({
             "id": healthy_id,
             "type": "currentwindow",
             "hostname": "poco_f8_ultra",
-            "client": "aw-qt"
+            "client": "pantau-qt"
         }))
         .unwrap();
         state.ds_src.create_bucket(&healthy_bucket).unwrap();
@@ -437,11 +437,11 @@ mod sync_tests {
         // Two legacy destination buckets whose origins both sanitize to "poco_f8_ultra".
         for (legacy_id, raw_origin) in [
             (
-                "aw-watcher-android-synced-from-POCO F8 Ultra",
+                "pantau-watcher-android-synced-from-POCO F8 Ultra",
                 "POCO F8 Ultra",
             ),
             (
-                "aw-watcher-android-synced-from-Poco F8 Ultra",
+                "pantau-watcher-android-synced-from-Poco F8 Ultra",
                 "Poco F8 Ultra",
             ),
         ] {
@@ -449,7 +449,7 @@ mod sync_tests {
                 "id": legacy_id,
                 "type": "currentwindow",
                 "hostname": raw_origin,
-                "client": "aw-android",
+                "client": "pantau-android",
                 "data": {"$aw.sync.origin": raw_origin}
             }))
             .unwrap();
@@ -470,7 +470,7 @@ mod sync_tests {
         let dest_buckets = state.ds_dest.get_buckets().unwrap();
 
         // The healthy bucket was synced — it has a destination and received events.
-        let healthy_dest_id = "aw-watcher-window-synced-from-poco_f8_ultra";
+        let healthy_dest_id = "pantau-watcher-window-synced-from-poco_f8_ultra";
         assert!(
             dest_buckets.contains_key(healthy_dest_id),
             "healthy bucket must be synced even when another bucket is ambiguous; got: {:?}",
@@ -487,8 +487,8 @@ mod sync_tests {
         // above), so a silent pick-one-candidate regression would make one of these
         // counts 1 and fail here.
         for legacy_id in [
-            "aw-watcher-android-synced-from-POCO F8 Ultra",
-            "aw-watcher-android-synced-from-Poco F8 Ultra",
+            "pantau-watcher-android-synced-from-POCO F8 Ultra",
+            "pantau-watcher-android-synced-from-Poco F8 Ultra",
         ] {
             let count = state
                 .ds_dest
@@ -509,10 +509,10 @@ mod sync_tests {
         let state = init_teststate();
 
         let bucket: Bucket = serde_json::from_value(serde_json::json!({
-            "id": "aw-watcher-android",
+            "id": "pantau-watcher-android",
             "type": "currentwindow",
             "hostname": "PIXEL8",
-            "client": "aw-android"
+            "client": "pantau-android"
         }))
         .unwrap();
         state.ds_src.create_bucket(&bucket).unwrap();
@@ -527,14 +527,14 @@ mod sync_tests {
         .unwrap();
 
         let dest_buckets = state.ds_dest.get_buckets().unwrap();
-        let sanitized_id = "aw-watcher-android-synced-from-pixel8";
+        let sanitized_id = "pantau-watcher-android-synced-from-pixel8";
         assert!(
             dest_buckets.contains_key(sanitized_id),
             "expected sanitized bucket id '{sanitized_id}', got: {:?}",
             dest_buckets.keys().collect::<Vec<_>>()
         );
         assert!(
-            !dest_buckets.contains_key("aw-watcher-android-synced-from-PIXEL8"),
+            !dest_buckets.contains_key("pantau-watcher-android-synced-from-PIXEL8"),
             "case-only fork must not be created, got: {:?}",
             dest_buckets.keys().collect::<Vec<_>>()
         );
@@ -548,10 +548,10 @@ mod sync_tests {
         let state = init_teststate();
 
         let bucket: Bucket = serde_json::from_value(serde_json::json!({
-            "id": "aw-watcher-window",
+            "id": "pantau-watcher-window",
             "type": "currentwindow",
             "hostname": "erb-m2.localdomain",
-            "client": "aw-watcher-window"
+            "client": "pantau-watcher-window"
         }))
         .unwrap();
         state.ds_src.create_bucket(&bucket).unwrap();
@@ -566,14 +566,14 @@ mod sync_tests {
         .unwrap();
 
         let dest_buckets = state.ds_dest.get_buckets().unwrap();
-        let sanitized_id = "aw-watcher-window-synced-from-erb-m2_localdomain";
+        let sanitized_id = "pantau-watcher-window-synced-from-erb-m2_localdomain";
         assert!(
             dest_buckets.contains_key(sanitized_id),
             "expected sanitized bucket id '{sanitized_id}', got: {:?}",
             dest_buckets.keys().collect::<Vec<_>>()
         );
         assert!(
-            !dest_buckets.contains_key("aw-watcher-window-synced-from-erb-m2.localdomain"),
+            !dest_buckets.contains_key("pantau-watcher-window-synced-from-erb-m2.localdomain"),
             "dotted raw id must not be created for new imports, got: {:?}",
             dest_buckets.keys().collect::<Vec<_>>()
         );
@@ -586,20 +586,20 @@ mod sync_tests {
         let state = init_teststate();
 
         let bucket: Bucket = serde_json::from_value(serde_json::json!({
-            "id": "aw-watcher-android",
+            "id": "pantau-watcher-android",
             "type": "currentwindow",
             "hostname": "PIXEL8",
-            "client": "aw-android"
+            "client": "pantau-android"
         }))
         .unwrap();
         state.ds_src.create_bucket(&bucket).unwrap();
 
-        let legacy_id = "aw-watcher-android-synced-from-PIXEL8";
+        let legacy_id = "pantau-watcher-android-synced-from-PIXEL8";
         let legacy_bucket: Bucket = serde_json::from_value(serde_json::json!({
             "id": legacy_id,
             "type": "currentwindow",
             "hostname": "PIXEL8",
-            "client": "aw-android"
+            "client": "pantau-android"
         }))
         .unwrap();
         state.ds_dest.create_bucket(&legacy_bucket).unwrap();
@@ -619,7 +619,7 @@ mod sync_tests {
             "legacy case-only bucket must be preserved"
         );
         assert!(
-            !dest_buckets.contains_key("aw-watcher-android-synced-from-pixel8"),
+            !dest_buckets.contains_key("pantau-watcher-android-synced-from-pixel8"),
             "a sanitized fork must not be created when legacy bucket exists, got: {:?}",
             dest_buckets.keys().collect::<Vec<_>>()
         );
@@ -633,10 +633,10 @@ mod sync_tests {
         let state = init_teststate();
 
         let bucket: Bucket = serde_json::from_value(serde_json::json!({
-            "id": "aw-watcher-android",
+            "id": "pantau-watcher-android",
             "type": "currentwindow",
             "hostname": "POCO F8 Ultra",
-            "client": "aw-android",
+            "client": "pantau-android",
             "data": {"$aw.sync.origin": "poco_f8_ultra"}
         }))
         .unwrap();
@@ -652,7 +652,7 @@ mod sync_tests {
         .unwrap();
 
         let dest_buckets = state.ds_dest.get_buckets().unwrap();
-        let sanitized_id = "aw-watcher-android-synced-from-poco_f8_ultra";
+        let sanitized_id = "pantau-watcher-android-synced-from-poco_f8_ultra";
         let dest_bucket = dest_buckets.get(sanitized_id).unwrap_or_else(|| {
             panic!(
                 "expected sanitized bucket id '{sanitized_id}', got: {:?}",

@@ -14,9 +14,9 @@ lazy_static! {
     ));
 }
 
-const DEFAULT_APPNAME: &str = "activitywatch";
+const DEFAULT_APPNAME: &str = "pantau";
 const TESTING_PROFILE: &str = "testing";
-const TESTING_APPNAME: &str = "activitywatch-testing";
+const TESTING_APPNAME: &str = "pantau-testing";
 
 /// Filenames that mark a machine as still using the pre-profile shared-root
 /// testing layout (ActivityWatch/activitywatch#1399). Keep this list specific:
@@ -35,7 +35,7 @@ const LEGACY_TESTING_FILENAME_MARKERS: &[&str] = &[
 
 /// Platform "appname" root for the current profile.
 ///
-/// Named profiles use a sibling root (`activitywatch-research`, …). `default`
+/// Named profiles use a sibling root (`pantau-research`, …). `default`
 /// keeps the bare `activitywatch` root. `testing` follows the new-root-plus
 /// legacy-fallback rule from ActivityWatch/activitywatch#1399 — see
 /// [`using_legacy_testing_root`].
@@ -777,7 +777,7 @@ fn dir_has_legacy_testing_file(dir: &Path) -> bool {
     })
 }
 
-/// Walk `activitywatch/` plus one extra level (`activitywatch/aw-server-rust/`).
+/// Walk `pantau/` plus one extra level (`pantau/aw-server-rust/`).
 fn legacy_testing_artifacts_in_app_root(app_root: &Path) -> bool {
     if !app_root.is_dir() {
         return false;
@@ -826,10 +826,10 @@ fn preserved_testing_history(target: &Path) -> bool {
 ///
 /// Rule (ActivityWatch/activitywatch#1399), identical on python and rust:
 ///
-/// 1. If `activitywatch-testing/` already exists: use it (new layout).
-/// 2. Else if legacy testing artifacts exist in the bare `activitywatch/`
+/// 1. If `pantau-testing/` already exists: use it (new layout).
+/// 2. Else if legacy testing artifacts exist in the bare `pantau/`
 ///    root: stay in legacy mode (old paths, old filenames).
-/// 3. Else (fresh setup): create and use `activitywatch-testing/`.
+/// 3. Else (fresh setup): create and use `pantau-testing/`.
 pub fn using_legacy_testing_root_in(
     profile: &str,
     data: &Path,
@@ -841,7 +841,7 @@ pub fn using_legacy_testing_root_in(
 
 /// [`using_legacy_testing_root_in`] over any number of parent dirs. Each
 /// step of the rule is checked across all roots before the next, so an
-/// existing `activitywatch-testing/` in any root wins over legacy files in
+/// existing `pantau-testing/` in any root wins over legacy files in
 /// any other (e.g. Local vs the v0.14.0 Roaming root on Windows).
 fn using_legacy_testing_root_in_roots(profile: &str, roots: &[&Path]) -> bool {
     if profile != TESTING_PROFILE {
@@ -864,7 +864,7 @@ pub fn using_legacy_testing_root(profile: &str) -> bool {
 
 /// `"-testing"` only when testing data still shares the default root.
 ///
-/// Isolated profile roots (including new-style `activitywatch-testing/`) use
+/// Isolated profile roots (including new-style `pantau-testing/`) use
 /// bare filenames: the directory already isolates. Suffixed names remain only
 /// in legacy mode so existing `sqlite-testing.db` files keep working.
 pub fn legacy_testing_suffix(profile: &str) -> &'static str {
@@ -908,7 +908,7 @@ pub fn get_config_dir() -> Result<PathBuf, ()> {
     Ok(module_dir(
         user_config_root().ok_or(())?,
         &appname(),
-        "aw-server-rust",
+        "pantau-server",
     ))
 }
 
@@ -922,7 +922,7 @@ pub fn get_data_dir() -> Result<PathBuf, ()> {
     Ok(module_dir(
         user_data_root().ok_or(())?,
         &appname(),
-        "aw-server-rust",
+        "pantau-server",
     ))
 }
 
@@ -934,7 +934,7 @@ pub fn data_dir_path() -> Result<PathBuf, ()> {
     Ok(module_dir_readonly(
         user_data_root().ok_or(())?,
         &appname(),
-        "aw-server-rust",
+        "pantau-server",
     ))
 }
 
@@ -960,7 +960,7 @@ pub fn get_cache_dir() -> Result<PathBuf, ()> {
         .join("Cache");
     #[cfg(not(windows))]
     let root = dirs::cache_dir().ok_or(())?.join(appname());
-    let dir = root.join("aw-server-rust");
+    let dir = root.join("pantau-server");
     fs::create_dir_all(&dir).expect("Unable to create cache dir");
     Ok(dir)
 }
@@ -979,9 +979,9 @@ pub fn get_log_dir(module: &str) -> Result<PathBuf, ()> {
 
 /// Returns the platform-appropriate log directory for ActivityWatch.
 ///
-/// Replicates the behavior of the old `appdirs::user_log_dir("activitywatch")`:
-/// - Linux:   ~/.cache/activitywatch/log/
-/// - macOS:   ~/Library/Logs/activitywatch/
+/// Replicates the behavior of the old `appdirs::user_log_dir("pantau")`:
+/// - Linux:   ~/.cache/pantau/log/
+/// - macOS:   ~/Library/Logs/pantau/
 /// - Windows: {LOCALAPPDATA}\activitywatch\Logs\
 #[cfg(target_os = "linux")]
 fn get_user_log_dir() -> Result<PathBuf, ()> {
@@ -1048,7 +1048,7 @@ fn get_data_dir_for(profile: &str) -> Result<PathBuf, ()> {
     Ok(module_dir(
         user_data_root().ok_or(())?,
         &appname_for(profile),
-        "aw-server-rust",
+        "pantau-server",
     ))
 }
 
@@ -1177,7 +1177,7 @@ pub fn set_android_data_dir(path: &str) {
 #[cfg(test)]
 fn fake_roots() -> (PathBuf, PathBuf, PathBuf, PathBuf) {
     let root = std::env::temp_dir()
-        .join("aw-testing-root-fallback")
+        .join("pantau-testing-root-fallback")
         .join(uuid::Uuid::new_v4().to_string());
     let data = root.join("data");
     let config = root.join("config");
@@ -1190,7 +1190,7 @@ fn fake_roots() -> (PathBuf, PathBuf, PathBuf, PathBuf) {
 
 #[cfg(test)]
 fn plant_legacy_testing_db(data: &Path) -> PathBuf {
-    let pantau_server = data.join("activitywatch").join("aw-server-rust");
+    let pantau_server = data.join("pantau").join("pantau-server");
     fs::create_dir_all(&pantau_server).unwrap();
     let marker = pantau_server.join("sqlite-testing.db");
     fs::write(&marker, b"").unwrap();
@@ -1203,20 +1203,20 @@ fn test_appname_root_isolation() {
     let (_root, data, config, cache) = fake_roots();
     assert_eq!(
         appname_for_in("default", &data, &config, &cache),
-        "activitywatch"
+        "pantau"
     );
     // Fresh setup: testing uses the isolated sibling root.
     assert_eq!(
         appname_for_in("testing", &data, &config, &cache),
-        "activitywatch-testing"
+        "pantau-testing"
     );
     assert_eq!(
         appname_for_in("research", &data, &config, &cache),
-        "activitywatch-research"
+        "pantau-research"
     );
     assert_eq!(
         appname_for_in("my-profile", &data, &config, &cache),
-        "activitywatch-my-profile"
+        "pantau-my-profile"
     );
     let _ = fs::remove_dir_all(_root);
 }
@@ -1229,7 +1229,7 @@ fn test_testing_root_fresh_setup_uses_new_root() {
     ));
     assert_eq!(
         appname_for_in("testing", &data, &config, &cache),
-        "activitywatch-testing"
+        "pantau-testing"
     );
     let _ = fs::remove_dir_all(_root);
 }
@@ -1243,9 +1243,9 @@ fn test_testing_root_legacy_artifacts_keep_shared_root() {
     ));
     assert_eq!(
         appname_for_in("testing", &data, &config, &cache),
-        "activitywatch"
+        "pantau"
     );
-    assert!(!data.join("activitywatch-testing").exists());
+    assert!(!data.join("pantau-testing").exists());
     let _ = fs::remove_dir_all(_root);
 }
 
@@ -1253,13 +1253,13 @@ fn test_testing_root_legacy_artifacts_keep_shared_root() {
 fn test_testing_root_new_root_wins_over_legacy_artifacts() {
     let (_root, data, config, cache) = fake_roots();
     plant_legacy_testing_db(&data);
-    fs::create_dir_all(data.join("activitywatch-testing")).unwrap();
+    fs::create_dir_all(data.join("pantau-testing")).unwrap();
     assert!(!using_legacy_testing_root_in(
         "testing", &data, &config, &cache
     ));
     assert_eq!(
         appname_for_in("testing", &data, &config, &cache),
-        "activitywatch-testing"
+        "pantau-testing"
     );
     let _ = fs::remove_dir_all(_root);
 }
@@ -1267,7 +1267,7 @@ fn test_testing_root_new_root_wins_over_legacy_artifacts() {
 #[test]
 fn test_config_testing_toml_is_a_legacy_marker() {
     let (_root, data, config, cache) = fake_roots();
-    let cfg = config.join("activitywatch");
+    let cfg = config.join("pantau");
     fs::create_dir_all(&cfg).unwrap();
     fs::write(cfg.join("config-testing.toml"), b"").unwrap();
     assert!(using_legacy_testing_root_in(
@@ -1275,7 +1275,7 @@ fn test_config_testing_toml_is_a_legacy_marker() {
     ));
     assert_eq!(
         appname_for_in("testing", &data, &config, &cache),
-        "activitywatch"
+        "pantau"
     );
     let _ = fs::remove_dir_all(_root);
 }
@@ -1289,7 +1289,7 @@ fn test_named_profile_never_uses_legacy_root() {
     ));
     assert_eq!(
         appname_for_in("research", &data, &config, &cache),
-        "activitywatch-research"
+        "pantau-research"
     );
     let _ = fs::remove_dir_all(_root);
 }
@@ -1347,7 +1347,7 @@ fn test_filenames_follow_disk_state_rule() {
         "config.toml"
     );
 
-    fs::create_dir_all(data.join("activitywatch-testing")).unwrap();
+    fs::create_dir_all(data.join("pantau-testing")).unwrap();
     assert_eq!(
         db_filename_in("testing", &data, &config, &cache),
         "sqlite.db"
@@ -1387,58 +1387,58 @@ fn test_get_dirs() {
     set_android_data_dir("/test");
 
     get_cache_dir().unwrap();
-    get_log_dir("aw-server-rust").unwrap();
+    get_log_dir("pantau-server").unwrap();
     // Do not call db_path("testing"): on a fresh CI machine that would create
-    // ~/.local/share/activitywatch-testing and pin later tests to the new root.
+    // ~/.local/share/pantau-testing and pin later tests to the new root.
     db_path("default").unwrap();
 }
 
 #[test]
 #[cfg(not(target_os = "android"))]
 fn test_log_dir_has_log_component() {
-    let log_dir = get_log_dir("aw-server-rust").unwrap();
+    let log_dir = get_log_dir("pantau-server").unwrap();
     let path_str = log_dir.to_string_lossy();
 
     // The log path must contain a log-specific subdirectory, not just the cache dir.
     // This guards against the regression from PR #562 where /log was dropped.
     #[cfg(target_os = "linux")]
     assert!(
-        path_str.contains("activitywatch/log/"),
-        "Linux log path should contain activitywatch/log/, got: {}",
+        path_str.contains("pantau/log/"),
+        "Linux log path should contain pantau/log/, got: {}",
         path_str
     );
 
     #[cfg(target_os = "macos")]
     assert!(
-        path_str.contains("Library/Logs/activitywatch"),
+        path_str.contains("Library/Logs/pantau"),
         "macOS log path should use Library/Logs, got: {}",
         path_str
     );
 
     #[cfg(target_os = "windows")]
     assert!(
-        path_str.contains("activitywatch\\Logs\\") || path_str.contains("activitywatch/Logs/"),
-        "Windows log path should contain activitywatch/Logs, got: {}",
+        path_str.contains("pantau\\Logs\\") || path_str.contains("pantau/Logs/"),
+        "Windows log path should contain pantau/Logs, got: {}",
         path_str
     );
 }
 
 /// (root, target, misplaced): a fake `%LOCALAPPDATA%` and Roaming
-/// `%APPDATA%` pair for `activitywatch/aw-server-rust`. Only `misplaced`
+/// `%APPDATA%` pair for `pantau/aw-server-rust`. Only `misplaced`
 /// is created.
 #[cfg(test)]
 fn migration_dirs() -> (PathBuf, PathBuf, PathBuf) {
     let root = std::env::temp_dir()
-        .join("aw-windows-dir-migration")
+        .join("pantau-windows-dir-migration")
         .join(uuid::Uuid::new_v4().to_string());
     let target = root
         .join("local")
-        .join("activitywatch")
-        .join("aw-server-rust");
+        .join("pantau")
+        .join("pantau-server");
     let misplaced = root
         .join("roaming")
-        .join("activitywatch")
-        .join("aw-server-rust");
+        .join("pantau")
+        .join("pantau-server");
     fs::create_dir_all(&misplaced).unwrap();
     (root, target, misplaced)
 }
@@ -1490,8 +1490,8 @@ fn test_migrate_roaming_only_database() {
     plant_wal_db(&misplaced);
     assert!(misplaced.join("sqlite.db-wal").exists());
     fs::write(misplaced.join("config.toml"), b"port = 5666").unwrap();
-    fs::create_dir_all(misplaced.join("aw-sync")).unwrap();
-    fs::write(misplaced.join("aw-sync/last-sync-report.json"), b"{}").unwrap();
+    fs::create_dir_all(misplaced.join("pantau-sync")).unwrap();
+    fs::write(misplaced.join("pantau-sync/last-sync-report.json"), b"{}").unwrap();
 
     assert_eq!(choose_module_dir(&target, &misplaced), DirChoice::Misplaced);
     let out = resolve_or_migrate(&target, &misplaced, &real_copy);
@@ -1511,7 +1511,7 @@ fn test_migrate_roaming_only_database() {
         fs::read(target.join("config.toml")).unwrap(),
         b"port = 5666"
     );
-    assert!(target.join("aw-sync/last-sync-report.json").exists());
+    assert!(target.join("pantau-sync/last-sync-report.json").exists());
 
     assert!(!misplaced.exists(), "original is renamed, not left in use");
     let backup = sibling_with(&misplaced, MIGRATED_TAG).expect("original kept as backup");
@@ -2398,27 +2398,27 @@ fn test_roaming_legacy_testing_files_select_legacy_layout() {
     ));
     assert_eq!(
         appname_for_roots("testing", &[&local, &roaming]),
-        "activitywatch"
+        "pantau"
     );
     let _ = fs::remove_dir_all(_root);
     let _ = fs::remove_dir_all(_root2);
 }
 
-/// …but an existing isolated `activitywatch-testing/` in Local keeps
+/// …but an existing isolated `pantau-testing/` in Local keeps
 /// priority over them, so appname, db and config filenames stay consistent.
 #[test]
 fn test_local_testing_root_wins_over_roaming_legacy_files() {
     let (_root, local, _config, _cache) = fake_roots();
     let (_root2, roaming, _, _) = fake_roots();
     plant_legacy_testing_db(&roaming);
-    fs::create_dir_all(local.join("activitywatch-testing")).unwrap();
+    fs::create_dir_all(local.join("pantau-testing")).unwrap();
     assert!(!using_legacy_testing_root_in_roots(
         "testing",
         &[&local, &roaming]
     ));
     assert_eq!(
         appname_for_roots("testing", &[&local, &roaming]),
-        "activitywatch-testing"
+        "pantau-testing"
     );
     let _ = fs::remove_dir_all(_root);
     let _ = fs::remove_dir_all(_root2);
@@ -2442,7 +2442,7 @@ fn expected_default_dirs() -> (PathBuf, PathBuf, PathBuf, PathBuf) {
     #[cfg(target_os = "windows")]
     {
         let local = PathBuf::from(std::env::var("LOCALAPPDATA").unwrap());
-        let app = local.join("activitywatch");
+        let app = local.join("pantau");
         (
             app.clone(),
             app.clone(),
@@ -2453,12 +2453,12 @@ fn expected_default_dirs() -> (PathBuf, PathBuf, PathBuf, PathBuf) {
     #[cfg(target_os = "macos")]
     {
         let home = PathBuf::from(std::env::var("HOME").unwrap());
-        let support = home.join("Library/Application Support/activitywatch");
+        let support = home.join("Library/Application Support/pantau");
         (
             support.clone(),
             support,
-            home.join("Library/Logs/activitywatch"),
-            home.join("Library/Caches/activitywatch"),
+            home.join("Library/Logs/pantau"),
+            home.join("Library/Caches/pantau"),
         )
     }
     #[cfg(target_os = "linux")]
@@ -2472,10 +2472,10 @@ fn expected_default_dirs() -> (PathBuf, PathBuf, PathBuf, PathBuf) {
                 .unwrap_or_else(|| home.join(fallback))
         };
         (
-            xdg("XDG_DATA_HOME", ".local/share").join("activitywatch"),
-            xdg("XDG_CONFIG_HOME", ".config").join("activitywatch"),
-            xdg("XDG_CACHE_HOME", ".cache").join("activitywatch/log"),
-            xdg("XDG_CACHE_HOME", ".cache").join("activitywatch"),
+            xdg("XDG_DATA_HOME", ".local/share").join("pantau"),
+            xdg("XDG_CONFIG_HOME", ".config").join("pantau"),
+            xdg("XDG_CACHE_HOME", ".cache").join("pantau/log"),
+            xdg("XDG_CACHE_HOME", ".cache").join("pantau"),
         )
     }
 }
@@ -2487,15 +2487,15 @@ fn expected_default_dirs() -> (PathBuf, PathBuf, PathBuf, PathBuf) {
 #[test]
 fn test_default_paths_are_pinned() {
     let (data, config, log, cache) = expected_default_dirs();
-    assert_eq!(get_data_dir().unwrap(), data.join("aw-server-rust"));
-    assert_eq!(get_config_dir().unwrap(), config.join("aw-server-rust"));
+    assert_eq!(get_data_dir().unwrap(), data.join("pantau-server"));
+    assert_eq!(get_config_dir().unwrap(), config.join("pantau-server"));
     assert_eq!(
-        get_log_dir("aw-server-rust").unwrap(),
-        log.join("aw-server-rust")
+        get_log_dir("pantau-server").unwrap(),
+        log.join("pantau-server")
     );
-    assert_eq!(get_cache_dir().unwrap(), cache.join("aw-server-rust"));
+    assert_eq!(get_cache_dir().unwrap(), cache.join("pantau-server"));
     assert_eq!(
         db_path("default").unwrap(),
-        data.join("aw-server-rust").join("sqlite.db")
+        data.join("pantau-server").join("sqlite.db")
     );
 }

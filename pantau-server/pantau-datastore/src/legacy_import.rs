@@ -55,19 +55,19 @@ mod import {
     }
 
     /// Where python pantau-server keeps its database: platformdirs
-    /// `user_data_dir("activitywatch")`. On Windows that is
+    /// `user_data_dir("pantau")`. On Windows that is
     /// `%LOCALAPPDATA%\\activitywatch\\activitywatch` (appauthor defaults to
     /// appname), not Roaming `%APPDATA%` (what `dirs::data_dir()` returns).
     fn default_dbfile_path() -> PathBuf {
         #[cfg(windows)]
         let root = dirs::data_local_dir()
             .expect("Unable to read user data dir")
-            .join("activitywatch")
-            .join("activitywatch");
+            .join("pantau")
+            .join("pantau");
         #[cfg(not(windows))]
         let root = dirs::data_dir()
             .expect("Unable to read user data dir")
-            .join("activitywatch");
+            .join("pantau");
         root.join("pantau-server").join("peewee-sqlite.v2.db")
     }
 
@@ -320,18 +320,18 @@ mod import {
     fn test_legacy_dbfile_path_is_pinned() {
         #[cfg(windows)]
         let expected = PathBuf::from(std::env::var("LOCALAPPDATA").unwrap())
-            .join("activitywatch")
-            .join("activitywatch");
+            .join("pantau")
+            .join("pantau");
         #[cfg(target_os = "macos")]
         let expected = PathBuf::from(std::env::var("HOME").unwrap())
-            .join("Library/Application Support/activitywatch");
+            .join("Library/Application Support/pantau");
         #[cfg(target_os = "linux")]
         let expected = std::env::var("XDG_DATA_HOME")
             .ok()
             .map(PathBuf::from)
             .filter(|p| p.is_absolute())
             .unwrap_or_else(|| PathBuf::from(std::env::var("HOME").unwrap()).join(".local/share"))
-            .join("activitywatch");
+            .join("pantau");
         assert_eq!(
             dbfile_path(None),
             expected.join("pantau-server").join("peewee-sqlite.v2.db")
@@ -396,7 +396,7 @@ mod import {
             .unwrap();
             conn.execute(
                 "INSERT INTO bucketmodel (id, type, client, hostname, created) \
-                 VALUES ('aw-watcher-afk_testhost', 'afkstatus', 'aw-watcher-afk', 'testhost', '2026-01-01T00:00:00+00:00')",
+                 VALUES ('pantau-watcher-afk_testhost', 'afkstatus', 'pantau-watcher-afk', 'testhost', '2026-01-01T00:00:00+00:00')",
                 [],
             )
             .unwrap();
@@ -450,7 +450,7 @@ mod import {
             let buckets = ds.get_buckets();
             assert_eq!(buckets.len(), 1);
             let bucket_id = buckets.keys().next().unwrap().clone();
-            assert_eq!(bucket_id, "aw-watcher-afk_testhost");
+            assert_eq!(bucket_id, "pantau-watcher-afk_testhost");
 
             let events = ds.get_events(&conn, &bucket_id, None, None, None).unwrap();
             assert_eq!(events.len(), 2);
@@ -469,7 +469,7 @@ mod import {
             let result = legacy_import(&mut ds, &conn, Some(legacy_path.to_str().unwrap()));
             match result {
                 Err(LegacyDatastoreImportError::Import(message)) => {
-                    assert!(message.contains("Failed to create bucket 'aw-watcher-afk_testhost'"));
+                    assert!(message.contains("Failed to create bucket 'pantau-watcher-afk_testhost'"));
                     assert!(message.contains("no such table: buckets"));
                 }
                 other => panic!("expected a returned bucket creation error, got {other:?}"),
@@ -494,9 +494,9 @@ mod import {
 
             let result = legacy_import(&mut ds, &conn, Some(legacy_path.to_str().unwrap()));
             let expected_operation = if existing_bucket {
-                "Failed to merge legacy events into bucket 'aw-watcher-afk_testhost'"
+                "Failed to merge legacy events into bucket 'pantau-watcher-afk_testhost'"
             } else {
-                "Failed to insert events to bucket 'aw-watcher-afk_testhost'"
+                "Failed to insert events to bucket 'pantau-watcher-afk_testhost'"
             };
             match result {
                 Err(LegacyDatastoreImportError::Import(message)) => {
@@ -509,7 +509,7 @@ mod import {
                 other => panic!("expected a returned event insertion error, got {other:?}"),
             }
             assert!(ds
-                .get_events(&conn, "aw-watcher-afk_testhost", None, None, None)
+                .get_events(&conn, "pantau-watcher-afk_testhost", None, None, None)
                 .unwrap()
                 .is_empty());
         }
@@ -550,7 +550,7 @@ mod import {
             let retried = legacy_import(&mut ds, &conn, Some(legacy_path.to_str().unwrap()));
             assert!(retried.is_ok(), "retry import failed: {retried:?}");
             let events = ds
-                .get_events(&conn, "aw-watcher-afk_testhost", None, None, None)
+                .get_events(&conn, "pantau-watcher-afk_testhost", None, None, None)
                 .unwrap();
             assert_eq!(events.len(), 1, "expected the event after retry");
         }

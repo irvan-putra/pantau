@@ -50,7 +50,7 @@ fn bucket(id: &str, hostname: &str) -> Bucket {
         bid: None,
         id: id.to_string(),
         _type: "currentwindow".to_string(),
-        client: "aw-watcher-window".to_string(),
+        client: "pantau-watcher-window".to_string(),
         hostname: hostname.to_string(),
         created: None,
         data: serde_json::Map::new(),
@@ -80,7 +80,7 @@ fn round_trip() -> (Datastore, Datastore) {
 
     // HOSTA collects some data locally.
     a_local
-        .create_bucket(&bucket("aw-watcher-window_HOSTA", "HOSTA"))
+        .create_bucket(&bucket("pantau-watcher-window_HOSTA", "HOSTA"))
         .unwrap();
 
     // 1. HOSTA pushes to its own folder in the sync dir.
@@ -91,7 +91,7 @@ fn round_trip() -> (Datastore, Datastore) {
     // DeviceHostname.kt — not the raw `HOSTA` hostname.
     sync_datastores(&a_export, &b_local, false, None, &spec).unwrap();
     assert!(
-        bucket_ids(&b_local).contains(&"aw-watcher-window_HOSTA-synced-from-hosta".to_string()),
+        bucket_ids(&b_local).contains(&"pantau-watcher-window_HOSTA-synced-from-hosta".to_string()),
         "precondition: HOSTB should hold HOSTA's data as a synced-from-hosta bucket, got {:?}",
         bucket_ids(&b_local)
     );
@@ -124,7 +124,7 @@ fn test_own_data_does_not_return_via_peer() {
     let (a_local, _b_export) = round_trip();
     assert_eq!(
         bucket_ids(&a_local),
-        vec!["aw-watcher-window_HOSTA".to_string()],
+        vec!["pantau-watcher-window_HOSTA".to_string()],
         "HOSTA must not gain a synced-from-HOSTA copy of its own bucket"
     );
 }
@@ -147,20 +147,20 @@ fn test_synced_from_is_a_reserved_id_token() {
     // token, so this is not a supported first-hand bucket name.
     local
         .create_bucket(&bucket(
-            "aw-watcher-window_HOSTA-synced-from-HOSTB",
+            "pantau-watcher-window_HOSTA-synced-from-HOSTB",
             "HOSTA",
         ))
         .unwrap();
     // A normally-named bucket alongside it, to prove the filter is not blanket.
     local
-        .create_bucket(&bucket("aw-watcher-afk_HOSTA", "HOSTA"))
+        .create_bucket(&bucket("pantau-watcher-afk_HOSTA", "HOSTA"))
         .unwrap();
 
     sync_datastores(&local, &export, true, Some("device-A"), &spec).unwrap();
 
     assert_eq!(
         bucket_ids(&export),
-        vec!["aw-watcher-afk_HOSTA".to_string()],
+        vec!["pantau-watcher-afk_HOSTA".to_string()],
         "the reserved token marks a bucket as synced; unmarked buckets still export"
     );
 }

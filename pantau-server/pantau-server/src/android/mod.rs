@@ -424,12 +424,12 @@ pub mod android {
         _: JClass,
     ) -> jstring {
         jni_guard(env, "migrateAndroidBucketName", || {
-            match openDatastore().rename_bucket("aw-android-test", "aw-android") {
+            match openDatastore().rename_bucket("pantau-android-test", "pantau-android") {
                 Ok(()) => {
                     query_cache().clear();
                     string_to_jstring(
                         &env,
-                        "Renamed bucket 'aw-android-test' to 'aw-android'".to_string(),
+                        "Renamed bucket 'pantau-android-test' to 'pantau-android'".to_string(),
                     )
                 }
                 Err(e) => create_error_object(&env, format!("Failed to rename bucket: {:?}", e)),
@@ -450,7 +450,7 @@ pub mod android {
             match result {
                 Ok(count) => string_to_jstring(
                     &env,
-                    format!("Migrated {} 'aw-watcher-android-test' bucket(s)", count),
+                    format!("Migrated {} 'pantau-watcher-android-test' bucket(s)", count),
                 ),
                 Err(e) => create_error_object(
                     &env,
@@ -586,7 +586,7 @@ pub mod android {
             };
 
             // Hardcoded bucket ID
-            let bid_android = "aw-watcher-android".to_string();
+            let bid_android = "pantau-watcher-android".to_string();
 
             // Read classes from the datastore directly. Do NOT fetch them over HTTP:
             // Android enables API-key auth by default, and androidQuery runs from the

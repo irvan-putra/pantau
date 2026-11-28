@@ -1795,7 +1795,7 @@ mod peer_isolation_tests {
     fn broken_peer_does_not_skip_healthy_sibling() {
         let healthy = Datastore::new_in_memory(false);
         healthy
-            .create_bucket(&bucket("aw-watcher-window", "host-ok"))
+            .create_bucket(&bucket("pantau-watcher-window", "host-ok"))
             .unwrap();
         let dest = Datastore::new_in_memory(false);
         let broken = unreadable_peer("sibling");
@@ -1810,7 +1810,7 @@ mod peer_isolation_tests {
 
         let dest_buckets = dest.get_buckets().unwrap();
         assert!(
-            dest_buckets.contains_key("aw-watcher-window-synced-from-host-ok"),
+            dest_buckets.contains_key("pantau-watcher-window-synced-from-host-ok"),
             "healthy sibling must still import, got: {:?}",
             dest_buckets.keys().collect::<Vec<_>>()
         );
@@ -1898,7 +1898,7 @@ mod peer_isolation_tests {
         // close or the immutable probe sees a torn image.
         {
             let ds = create_datastore(&good).unwrap();
-            ds.create_bucket(&bucket("aw-watcher-window", "host-ok"))
+            ds.create_bucket(&bucket("pantau-watcher-window", "host-ok"))
                 .unwrap();
             ds.force_commit().unwrap();
             ds.close();
@@ -1998,7 +1998,7 @@ mod peer_isolation_tests {
             .unwrap();
             conn.execute(
                 "INSERT INTO buckets (name, type, client, hostname, created)
-                 VALUES ('aw-watcher-window_host-v4', 'currentwindow', 'aw-watcher-window',
+                 VALUES ('pantau-watcher-window_host-v4', 'currentwindow', 'pantau-watcher-window',
                          'host-v4', ?1)",
                 [now.to_rfc3339()],
             )
@@ -2028,7 +2028,7 @@ mod peer_isolation_tests {
             .expect("pull from v4 peer must succeed");
         let events = dest
             .get_events(
-                "aw-watcher-window_host-v4-synced-from-host-v4",
+                "pantau-watcher-window_host-v4-synced-from-host-v4",
                 None,
                 None,
                 None,
