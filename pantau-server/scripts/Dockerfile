@@ -1,4 +1,4 @@
-# Build stage: pantau-webui (node) + aw-server (rust, with the webui embedded via rust-embed)
+# Build stage: pantau-webui (node) + pantau-server (rust, with the webui embedded via rust-embed)
 # Node is taken from the official image instead of the NodeSource install script,
 # so no remotely fetched script is executed as root in the stage that produces
 # the artifacts shipped in the final image.
@@ -16,15 +16,15 @@ COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && \
     ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 
-WORKDIR /app/aw-server-rust
+WORKDIR /app/pantau-server
 COPY . .
 
-# `make aw-server` builds the webui (pantau-webui/dist) before cargo, so that
-# aw-server's build.rs can embed the assets into the binary.
-# We avoid the `build` target, which also builds aw-sync: that binary pulls in
+# `make pantau-server` builds the webui (pantau-webui/dist) before cargo, so that
+# pantau-server's build.rs can embed the assets into the binary.
+# We avoid the `build` target, which also builds pantau-sync: that binary pulls in
 # openssl with the "vendored" feature (builds OpenSSL from source) and is not
 # used by this image.
-RUN make aw-server
+RUN make pantau-server
 
 FROM debian:bookworm-slim
 
@@ -39,8 +39,8 @@ RUN groupadd --gid 10001 aw && \
     mkdir -p /home/aw/.local/share/activitywatch /home/aw/.config/activitywatch && \
     chown -R aw:aw /home/aw
 
-COPY --from=builder /app/aw-server-rust/target/release/aw-server /usr/local/bin/aw-server-rust
-COPY --from=builder /app/aw-server-rust/pantau-webui/dist /usr/local/share/aw-webui
+COPY --from=builder /app/pantau-server/target/release/pantau-server /usr/local/bin/pantau-server
+COPY --from=builder /app/pantau-server/pantau-webui/dist /usr/local/share/aw-webui
 
 USER aw
 # Set explicitly so the datastore path does not depend on the runtime resolving
@@ -50,4 +50,4 @@ WORKDIR /home/aw
 
 EXPOSE 5600
 
-CMD ["aw-server-rust"]
+CMD ["pantau-server"]
