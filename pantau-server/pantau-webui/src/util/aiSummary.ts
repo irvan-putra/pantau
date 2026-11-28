@@ -12,7 +12,7 @@ export interface LLMConfig {
   model: string;
 }
 
-const LS_KEY = 'aw-ai-summary-llm-config';
+const LS_KEY = 'pantau-ai-summary-llm-config';
 
 export function loadLLMConfig(): Partial<LLMConfig> {
   try {

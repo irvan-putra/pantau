@@ -125,7 +125,7 @@ mixin navNative
       | {{ $t(action.label) }}
 
 div(:class="{'fixed-top-padding': fixedTopMenu}")
-  b-navbar.aw-navbar(toggleable="lg" :fixed="fixedTopMenu ? 'top' : null")
+  b-navbar.pantau-navbar(toggleable="lg" :fixed="fixedTopMenu ? 'top' : null")
     // Brand on mobile
     b-navbar-nav.d-block.d-lg-none
       b-navbar-brand(to="/" style="background-color: transparent;")
@@ -153,7 +153,7 @@ div(:class="{'fixed-top-padding': fixedTopMenu}")
 
     // Phone/tablet: modal side drawer. Closes on route change, Escape and
     // backdrop tap; traps focus while open and returns it to the toggle.
-    b-sidebar#nav-drawer.aw-nav-drawer(
+    b-sidebar#nav-drawer.pantau-nav-drawer(
       v-model="drawerOpen"
       :title="$t('app.name')"
       backdrop
@@ -170,7 +170,7 @@ div(:class="{'fixed-top-padding': fixedTopMenu}")
 
 <style lang="scss" scoped>
 .fixed-top-padding {
-  padding-bottom: var(--aw-navbar-height);
+  padding-bottom: var(--pantau-navbar-height);
 }
 </style>
 
@@ -326,7 +326,7 @@ export default {
 <style lang="scss" scoped>
 @import '../style/globals';
 
-.aw-navbar {
+.pantau-navbar {
   background-color: white;
   border: solid $lightBorderColor;
   border-width: 0 0 1px 0;
@@ -344,7 +344,7 @@ export default {
   }
 }
 
-.aw-nav-drawer ::v-deep {
+.pantau-nav-drawer ::v-deep {
   .nav-link,
   .dropdown-item {
     display: flex;

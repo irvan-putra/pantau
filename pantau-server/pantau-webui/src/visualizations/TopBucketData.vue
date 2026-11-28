@@ -36,7 +36,7 @@ div
     div.text-center.py-4(v-if="loading")
       b-spinner(small type="grow" :label="$t('common.loading')")
       span.ml-2 {{ $t('ui.topBucket.loadingEvents') }}
-    aw-summary(
+    pantau-summary(
       v-else-if="aggregated.length",
       :fields="aggregated",
       :namefunc="namefunc",
@@ -54,7 +54,7 @@ import moment from 'moment';
 import { earliestEventInBucket, rangeCoveringEarliest } from '~/util/earliestEvent';
 import { useActivityStore } from '~/stores/activity';
 import { useBucketsStore } from '~/stores/buckets';
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 interface AggregatedEvent {
   duration: number;
   data: Record<string, any>;
@@ -66,7 +66,7 @@ function formatValue(value: unknown): string {
   return String(value);
 }
 export default {
-  name: 'aw-top-bucket-data',
+  name: 'pantau-top-bucket-data',
   props: {
     initialBucketId: { type: String, default: '' },
     initialField: { type: String, default: '' },

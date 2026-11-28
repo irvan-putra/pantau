@@ -53,16 +53,16 @@ describe('timeline event editing (#984)', () => {
 
     await EventEditor.methods.save.call(
       editorVm({
-        bucket_id: 'aw-watcher-window_test',
+        bucket_id: 'pantau-watcher-window_test',
         editedEvent,
-        $aw: { replaceEvent },
+        $pantau: { replaceEvent },
         $emit: emit,
       })
     );
 
-    expect(replaceEvent).toHaveBeenCalledWith('aw-watcher-window_test', editedEvent);
+    expect(replaceEvent).toHaveBeenCalledWith('pantau-watcher-window_test', editedEvent);
     expect(emit).toHaveBeenNthCalledWith(1, 'save', editedEvent);
-    expect(emit).toHaveBeenNthCalledWith(2, 'saved', editedEvent, 'aw-watcher-window_test');
+    expect(emit).toHaveBeenNthCalledWith(2, 'saved', editedEvent, 'pantau-watcher-window_test');
   });
 
   test.each([
@@ -84,9 +84,9 @@ describe('timeline event editing (#984)', () => {
     );
     const emit = jest.fn();
     const vm: any = editorVm({
-      bucket_id: 'aw-stopwatch_test',
+      bucket_id: 'pantau-stopwatch_test',
       editedEvent,
-      $aw: { replaceEvent },
+      $pantau: { replaceEvent },
       $emit: emit,
     });
     const saving = EventEditor.methods.save.call(vm);
@@ -108,14 +108,14 @@ describe('timeline event editing (#984)', () => {
       timestamp.add(1, 'hour');
     }
     vm.editedEvent = { id: 8, data: { label: 'another event' } };
-    vm.bucket_id = 'aw-stopwatch_other';
+    vm.bucket_id = 'pantau-stopwatch_other';
     finishWrite();
     await saving;
 
     expect(snapshot.timestamp.valueOf()).toBe(Date.parse('2026-10-16T10:00:00Z'));
     expect(snapshot.data.nested.value).toBe('original');
     expect(emit).toHaveBeenNthCalledWith(1, 'save', snapshot);
-    expect(emit).toHaveBeenNthCalledWith(2, 'saved', snapshot, 'aw-stopwatch_test');
+    expect(emit).toHaveBeenNthCalledWith(2, 'saved', snapshot, 'pantau-stopwatch_test');
   });
 
   test('does not report a saved event when the server rejects the update', async () => {
@@ -123,9 +123,9 @@ describe('timeline event editing (#984)', () => {
     const emit = jest.fn();
     jest.spyOn(console, 'error').mockImplementation(() => undefined);
     const vm = editorVm({
-      bucket_id: 'aw-watcher-window_test',
+      bucket_id: 'pantau-watcher-window_test',
       editedEvent,
-      $aw: { replaceEvent: jest.fn().mockRejectedValue(new Error('offline')) },
+      $pantau: { replaceEvent: jest.fn().mockRejectedValue(new Error('offline')) },
       $emit: emit,
     });
 
@@ -145,10 +145,10 @@ describe('timeline event editing (#984)', () => {
     };
     const saved = { ...original, data: { title: 'after' } };
     const vm = {
-      eventOverrides: { ['aw-watcher-window_test\0' + original.id]: saved },
+      eventOverrides: { ['pantau-watcher-window_test\0' + original.id]: saved },
     };
 
-    expect(VisTimeline.methods.displayEvent.call(vm, 'aw-watcher-window_test', original)).toBe(
+    expect(VisTimeline.methods.displayEvent.call(vm, 'pantau-watcher-window_test', original)).toBe(
       saved
     );
     expect(VisTimeline.methods.displayEvent.call(vm, 'other-bucket', original)).toBe(original);
@@ -158,7 +158,7 @@ describe('timeline event editing (#984)', () => {
     const saved = { id: 7, data: { title: 'after' } };
     const emit = jest.fn();
     const vm = {
-      editingEventBucket: 'aw-watcher-window_test',
+      editingEventBucket: 'pantau-watcher-window_test',
       editingEvent: null,
       eventOverrides: {},
       pendingWindowRestore: null,
@@ -172,7 +172,7 @@ describe('timeline event editing (#984)', () => {
 
     VisTimeline.methods.onEventSaved.call(vm, saved);
 
-    expect(vm.eventOverrides['aw-watcher-window_test\0' + saved.id]).toBe(saved);
+    expect(vm.eventOverrides['pantau-watcher-window_test\0' + saved.id]).toBe(saved);
     expect(vm.editingEvent).toBe(saved);
     expect(vm.update).toHaveBeenCalledTimes(1);
     expect(emit).toHaveBeenCalledWith('event-saved', saved);
@@ -364,11 +364,11 @@ test('panning preserves item IDs and editing uses the original bucket and event'
   expect(update).not.toHaveBeenCalled();
   expect(vm.itemData.get(ids[0]).title).toBeUndefined();
   expect(vm.tooltipForItem(ids[0])).toContain('Duration');
-  vm.$aw = { getEvent: jest.fn().mockResolvedValue(event) };
+  vm.$pantau = { getEvent: jest.fn().mockResolvedValue(event) };
   vm.$nextTick = jest.fn();
   vm.editRefreshHintDismissed = () => true;
   await vm.onSelect({ items: ids });
-  expect(vm.$aw.getEvent).toHaveBeenCalledWith('afk-host', 42);
+  expect(vm.$pantau.getEvent).toHaveBeenCalledWith('afk-host', 42);
   vm.timeline.getWindow = () => ({
     start: new Date(start + 100000),
     end: new Date(start + 110000),
@@ -395,7 +395,7 @@ describe('VisTimeline scroll bounds (#996)', () => {
     VisTimeline.created.call(vm);
     vm.bucketsFromEither = [
       {
-        id: 'aw-watcher-afk_host',
+        id: 'pantau-watcher-afk_host',
         type: 'afkstatus',
         events: [
           {
@@ -500,7 +500,7 @@ describe('derived category row (#700)', () => {
       showRowLabels: true,
       bucketsFromEither: [],
       categorizedEvents,
-      $aw: { getEvent: jest.fn() },
+      $pantau: { getEvent: jest.fn() },
     };
     VisTimeline.created.call(vm);
     vm.eventIndex = VisTimeline.computed.eventIndex.call(vm);
@@ -535,7 +535,7 @@ describe('derived category row (#700)', () => {
     vm.update();
     expect(vm.groups[0]).toMatchObject({ id: '__categorized__', content: 'Categorized' });
     await vm.onSelect({ items: vm.itemData.getIds() });
-    expect(vm.$aw.getEvent).not.toHaveBeenCalled();
+    expect(vm.$pantau.getEvent).not.toHaveBeenCalled();
   });
 });
 
@@ -554,7 +554,7 @@ describe('VisTimeline rendering cost', () => {
     VisTimeline.created.call(vm);
     vm.bucketsFromEither = [
       {
-        id: 'aw-watcher-afk_host',
+        id: 'pantau-watcher-afk_host',
         type: 'afkstatus',
         events: [
           { id: 1, timestamp: '2026-09-24T10:00:00Z', duration: 60, data: { status: 'afk' } },
@@ -679,7 +679,7 @@ describe('panning within the rendered buffer', () => {
 test('a saved edit replaces the rendered event and keeps the window in place', () => {
   const vm = { ...VisTimeline.data(), ...VisTimeline.methods };
   VisTimeline.created.call(vm);
-  const bucketId = 'aw-watcher-window_test';
+  const bucketId = 'pantau-watcher-window_test';
   const event = {
     id: 7,
     timestamp: '2026-09-17T10:00:00Z',

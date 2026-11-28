@@ -1,15 +1,13 @@
 <template lang="pug">
 div#wrapper(v-if="loaded")
-  aw-header
+  pantau-header
 
   div(:class="{'container': !fullContainer, 'container-fluid': fullContainer}").px-0.px-md-2
-    div.aw-container.my-sm-3.mb-3.p-3
+    div.pantau-container.my-sm-3.mb-3.p-3
       error-boundary
-        user-satisfaction-poll
-        new-release-notification(v-if="isNewReleaseCheckEnabled")
         router-view
 
-  aw-footer
+  pantau-footer
 </template>
 
 <script lang="ts">
@@ -24,7 +22,6 @@ export default {
   data: function () {
     return {
       activityViews: [],
-      isNewReleaseCheckEnabled: !process.env.VUE_APP_ON_ANDROID,
       loaded: false,
     };
   },

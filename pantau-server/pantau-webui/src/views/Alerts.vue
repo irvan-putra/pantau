@@ -132,7 +132,7 @@ export default {
     await this.bucketsStore.ensureLoaded();
     await this.categoryStore.load();
     // Filter to hosts that actually have the buckets we query against.
-    // Prevents "There's no bucket named 'aw-watcher-afk_<host>'" when the
+    // Prevents "There's no bucket named 'pantau-watcher-afk_<host>'" when the
     // hosts list contains a stale hostname with only one orphan bucket.
     this.hostnames = this.bucketsStore.hosts.filter(
       h =>
@@ -222,7 +222,7 @@ export default {
 
       try {
         this.status = 'searching';
-        const data = await this.$aw.query(timeperiods, query_array);
+        const data = await this.$pantau.query(timeperiods, query_array);
         this.events = data[0];
         this.error = '';
       } catch (e) {

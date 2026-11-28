@@ -4,7 +4,7 @@
   // Height of the fixed navbar. Anything that positions itself against the
   // top of the viewport (the padding that reserves the navbar's space in
   // Header.vue, the sticky settings sidebar) offsets by this.
-  --aw-navbar-height: 3.5rem;
+  --pantau-navbar-height: 3.5rem;
 }
 
 body,
@@ -42,7 +42,7 @@ iframe {
   vertical-align: middle;
 }
 
-.aw-container {
+.pantau-container {
   background-color: #fff;
   border: 1px solid $lightBorderColor;
   border-radius: 5px;

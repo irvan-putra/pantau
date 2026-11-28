@@ -32,7 +32,7 @@ function mountStopwatch(result = { running: [oldRunning], history: stoppedEvents
   };
   const wrapper = shallowMount(Stopwatch, {
     localVue,
-    mocks: { $aw: aw },
+    mocks: { $pantau: aw },
     stubs: {
       icon: true,
       'b-button': {
@@ -98,7 +98,7 @@ describe('Stopwatch retrieval', () => {
     await wrapper.vm.startTimer('New timer');
     await flush();
     expect(aw.heartbeat).toHaveBeenCalledWith(
-      'aw-stopwatch',
+      'pantau-stopwatch',
       1,
       expect.objectContaining({
         data: { running: true, label: 'New timer' },
@@ -248,14 +248,14 @@ describe('Stopwatch editor completion', () => {
   ])('forwards %s only after its completed event', async (early, completed, forwarded) => {
     const wrapper = shallowMount(StopwatchEntry, {
       localVue,
-      propsData: { event: oldRunning, bucket_id: 'aw-stopwatch', now: moment() },
+      propsData: { event: oldRunning, bucket_id: 'pantau-stopwatch', now: moment() },
       stubs: { icon: true },
       filters: { shorttime: v => v, friendlyduration: v => v },
     });
     const editor = wrapper.findComponent(EventEditor);
     editor.vm.$emit(early, oldRunning);
     expect(wrapper.emitted(forwarded)).toBeUndefined();
-    editor.vm.$emit(completed, oldRunning, 'aw-stopwatch');
+    editor.vm.$emit(completed, oldRunning, 'pantau-stopwatch');
     expect(wrapper.emitted(forwarded)).toEqual([[oldRunning]]);
     wrapper.destroy();
   });
@@ -267,28 +267,28 @@ describe('Stopwatch editor completion', () => {
     });
     const vm = editorVm({
       event: oldRunning,
-      bucket_id: 'aw-stopwatch',
+      bucket_id: 'pantau-stopwatch',
       $emit: jest.fn(),
-      $aw: { deleteEvent: jest.fn().mockReturnValue(mutation) },
+      $pantau: { deleteEvent: jest.fn().mockReturnValue(mutation) },
     });
     const deleting = EventEditor.methods.delete_.call(vm);
     expect(vm.$emit).not.toHaveBeenCalled();
-    expect(vm.$aw.deleteEvent).toHaveBeenCalledWith('aw-stopwatch', oldRunning.id);
+    expect(vm.$pantau.deleteEvent).toHaveBeenCalledWith('pantau-stopwatch', oldRunning.id);
     vm.event = event(999);
     vm.bucket_id = 'another-bucket';
     complete();
     await deleting;
     // The editor moved on, so only the completion for the original target is reported.
-    expect(vm.$emit.mock.calls).toEqual([['deleted', oldRunning, 'aw-stopwatch']]);
+    expect(vm.$emit.mock.calls).toEqual([['deleted', oldRunning, 'pantau-stopwatch']]);
   });
 
   test('does not emit completion when deletion fails', async () => {
     jest.spyOn(console, 'error').mockImplementation(() => undefined);
     const vm = editorVm({
       event: oldRunning,
-      bucket_id: 'aw-stopwatch',
+      bucket_id: 'pantau-stopwatch',
       $emit: jest.fn(),
-      $aw: { deleteEvent: jest.fn().mockRejectedValue(new Error('offline')) },
+      $pantau: { deleteEvent: jest.fn().mockRejectedValue(new Error('offline')) },
     });
     await EventEditor.methods.delete_.call(vm);
     expect(vm.$emit).not.toHaveBeenCalled();

@@ -7,7 +7,7 @@ div
       b-select.landingpage(v-if="_loaded" size="sm" :value="locale", @change="locale = $event")
         option(v-for="code in locales" :key="code" :value="code") {{ languageNames[code] }}
       span(v-else)
-        .aw-loading {{ $t('common.loading') }}
+        .pantau-loading {{ $t('common.loading') }}
   small
     | {{ $t('settings.language.help') }}
   p.small.mt-2.mb-0(v-if="locale !== 'en'" data-testid="translation-quality-note")

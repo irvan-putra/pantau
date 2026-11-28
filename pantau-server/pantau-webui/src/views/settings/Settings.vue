@@ -29,7 +29,6 @@ import { useCategoryStore } from '~/stores/categories';
 import LanguageSettings from '~/views/settings/LanguageSettings.vue';
 import DaystartSettings from '~/views/settings/DaystartSettings.vue';
 import TimelineDurationSettings from '~/views/settings/TimelineDurationSettings.vue';
-import ReleaseNotificationSettings from '~/views/settings/ReleaseNotificationSettings.vue';
 import UncategorizedHintSettings from '~/views/settings/UncategorizedHintSettings.vue';
 import CategorizationSettings from '~/views/settings/CategorizationSettings.vue';
 import LandingPageSettings from '~/views/settings/LandingPageSettings.vue';
@@ -38,7 +37,7 @@ import Theme from '~/views/settings/Theme.vue';
 import ColorSettings from '~/views/settings/ColorSettings.vue';
 import ActivePatternSettings from '~/views/settings/ActivePatternSettings.vue';
 import PrivacyFilterSettings from '~/views/settings/PrivacyFilterSettings.vue';
-import AwNotifySettings from '~/views/settings/AwNotifySettings.vue';
+import PantauNotifySettings from '~/views/settings/PantauNotifySettings.vue';
 
 interface Group {
   id: string;
@@ -53,7 +52,6 @@ export default {
     LanguageSettings,
     DaystartSettings,
     TimelineDurationSettings,
-    ReleaseNotificationSettings,
     UncategorizedHintSettings,
     CategorizationSettings,
     LandingPageSettings,
@@ -62,7 +60,7 @@ export default {
     DeveloperSettings,
     ActivePatternSettings,
     PrivacyFilterSettings,
-    AwNotifySettings,
+    PantauNotifySettings,
   },
   async beforeRouteLeave(to, from, next) {
     const categoryStore = useCategoryStore();
@@ -104,7 +102,6 @@ export default {
           { name: 'TimelineDurationSettings' },
           { name: 'LandingPageSettings' },
           { name: 'UncategorizedHintSettings' },
-          ...(this.$isAndroid ? [] : [{ name: 'ReleaseNotificationSettings' }]),
         ],
       };
       const appearance: Group = {
@@ -135,7 +132,7 @@ export default {
         id: 'notifications',
         label: this.$t('settings.notifications.title'),
         help: this.$t('settings.notifications.help'),
-        components: [{ name: 'AwNotifySettings' }],
+        components: [{ name: 'PantauNotifySettings' }],
       };
 
       return [general, appearance, categorization, notifications, privacy, developer];
@@ -164,7 +161,7 @@ export default {
 .settings-nav {
   position: sticky;
   // Clear the fixed navbar, which overlaps the top of the viewport
-  top: calc(var(--aw-navbar-height) + 1rem);
+  top: calc(var(--pantau-navbar-height) + 1rem);
   align-self: start;
 }
 

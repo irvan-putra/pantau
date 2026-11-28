@@ -2,16 +2,16 @@ import { activeDurationQuery } from '~/queries';
 import { createPinia, setActivePinia } from 'pinia';
 import { useActivityStore } from '~/stores/activity';
 import { useBucketsStore } from '~/stores/buckets';
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 
 const mockQuery = jest.fn();
-jest.mock('~/util/awclient', () => ({
+jest.mock('~/util/pantauclient', () => ({
   getClient: () => ({ query: mockQuery, controller: new AbortController() }),
 }));
 const source = {
   bid_afk: 'afk_host',
   bid_window: 'window_host',
-  bid_browsers: ['aw-watcher-web-chrome_host'],
+  bid_browsers: ['pantau-watcher-web-chrome_host'],
 };
 
 beforeEach(() => {
@@ -86,10 +86,10 @@ test('multidevice history uses selected desktop and mobile buckets without brows
     [
       ['custom-afk_a', 'afkstatus', 'a'],
       ['custom-window_a', 'currentwindow', 'a'],
-      ['aw-watcher-web-chrome_a', 'web.tab.current', 'a'],
+      ['pantau-watcher-web-chrome_a', 'web.tab.current', 'a'],
       ['custom-afk_b', 'afkstatus', 'b'],
       ['custom-window_b', 'currentwindow', 'b'],
-      ['aw-watcher-android-phone', 'currentwindow', 'phone'],
+      ['pantau-watcher-android-phone', 'currentwindow', 'phone'],
     ].map(([id, type, hostname]) => [id, { id, type, hostname, data: {} }])
   ) as any;
   await useActivityStore().query_active_history_multidevice(
@@ -106,9 +106,9 @@ test('multidevice history uses selected desktop and mobile buckets without brows
   expect(query).toContain('query_bucket("custom-window_a")');
   expect(query).toContain('union_no_overlap(history_events, events)');
   expect(query).toContain(
-    'union_no_overlap(history_events, flood(query_bucket("aw-watcher-android-phone")))'
+    'union_no_overlap(history_events, flood(query_bucket("pantau-watcher-android-phone")))'
   );
-  expect(query).not.toContain('aw-watcher-web-chrome_a');
+  expect(query).not.toContain('pantau-watcher-web-chrome_a');
   expect(query).not.toContain('custom-window_b');
   expect(query).not.toContain('audible_events =');
 });
@@ -118,7 +118,7 @@ test('multidevice history uses selected desktop and mobile buckets without brows
 // Routing it through activityQuery left that function's trailing
 // merge_events_by_keys(not_afk, ["status"]) in the emitted query, which
 // collapses every not-afk period into a single event carrying the first
-// timestamp and the summed duration (see aw-transform's merge_events_by_keys).
+// timestamp and the summed duration (see pantau-transform's merge_events_by_keys).
 // Unioning that synthetic block against another source's real periods trims
 // time that was never concurrent, so multidevice with an AFK-only host
 // under-counted active time.

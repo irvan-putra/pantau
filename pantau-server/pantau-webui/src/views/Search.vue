@@ -22,7 +22,7 @@ div
 
   div(v-show="show_options")
     h4 {{ $t('search.options') }}
-    aw-query-options(v-model="queryOptions")
+    pantau-query-options(v-model="queryOptions")
 
   div(v-if="status == 'searching'")
     div #[icon(name="spinner" pulse)] {{ $t('ui.search.searching') }}
@@ -32,7 +32,7 @@ div
 
     div(v-if="events && events.length > 0")
       h5 {{ $t('extraViews.search.windowEvents') }} ({{ events.length }})
-      aw-selectable-eventview(:events="events")
+      pantau-selectable-eventview(:events="events")
 
     div(v-if="browserEvents && browserEvents.length > 0")
       h5 {{ $t('extraViews.search.browserEvents') }} ({{ browserEvents.length }})
@@ -126,13 +126,13 @@ export default {
         // window/AFK buckets). Keep successful matches and report partial failures.
         const errors: string[] = [];
         const results = await Promise.all([
-          this.$aw.query(timeperiods, windowQueryArray).catch(e => {
+          this.$pantau.query(timeperiods, windowQueryArray).catch(e => {
             console.error('Window search failed', e);
             errors.push(`Window search: ${e.response?.data?.message ?? String(e)}`);
             return null;
           }),
           browserQueryArray.length > 0
-            ? this.$aw.query(timeperiods, browserQueryArray).catch(e => {
+            ? this.$pantau.query(timeperiods, browserQueryArray).catch(e => {
                 console.error('Browser search failed', e);
                 errors.push(`Browser search: ${e.response?.data?.message ?? String(e)}`);
                 return null;

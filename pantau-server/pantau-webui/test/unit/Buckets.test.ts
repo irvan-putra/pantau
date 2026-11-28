@@ -18,7 +18,7 @@ describe('Buckets.vue JSON export', () => {
     expect(src).toMatch(/timeout:\s*300_000/);
     expect(src).not.toMatch(/timeout:\s*0/);
     expect(src).toMatch(/androidExportFromUrl/);
-    expect(src).toMatch(/this\.\$aw\.req\.get/);
+    expect(src).toMatch(/this\.\$pantau\.req\.get/);
     expect(src).not.toMatch(/JSON\.stringify\(response\.data/);
     expect(src).not.toMatch(/await fetch\(/);
   });
@@ -61,7 +61,7 @@ describe('Buckets.vue bucket import', () => {
     // returns resolves. A wrapped importBuckets would therefore never reject
     // in the watcher's catch, and a failed import would still look successful.
     expect(src).not.toMatch(/importBuckets:\s*async function/);
-    expect(src).toMatch(/await importBuckets\(this\.\$aw/);
+    expect(src).toMatch(/await importBuckets\(this\.\$pantau/);
   });
 });
 

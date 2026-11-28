@@ -19,12 +19,12 @@ describe('LLM config storage', () => {
     saveLLMConfig({ provider: 'openai', model: 'gpt-4o-mini', apiKey: 'secret' });
 
     expect(loadLLMConfig()).toEqual({ provider: 'openai', model: 'gpt-4o-mini' });
-    expect(localStorage.getItem('aw-ai-summary-llm-config')).not.toContain('secret');
+    expect(localStorage.getItem('pantau-ai-summary-llm-config')).not.toContain('secret');
   });
 
   test('discards a stale unsupported provider', () => {
     localStorage.setItem(
-      'aw-ai-summary-llm-config',
+      'pantau-ai-summary-llm-config',
       JSON.stringify({ provider: 'custom', model: 'local-model' })
     );
 

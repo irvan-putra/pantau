@@ -126,14 +126,14 @@ export default {
       const savedEvent = _.cloneDeep(this.editedEvent);
       const bucketId = this.bucket_id;
       await this.runMutation('save', savedEvent, bucketId, () =>
-        this.$aw.replaceEvent(bucketId, savedEvent)
+        this.$pantau.replaceEvent(bucketId, savedEvent)
       );
     },
     async delete_() {
       const event = this.event;
       const bucketId = this.bucket_id;
       await this.runMutation('delete', event, bucketId, () =>
-        this.$aw.deleteEvent(bucketId, event.id)
+        this.$pantau.deleteEvent(bucketId, event.id)
       );
     },
     // Runs one mutation against the server. Parents are told it succeeded only
@@ -182,7 +182,7 @@ export default {
     },
     async getEvent() {
       if (this.bucket_id && this.event && this.event.id) {
-        this.editedEvent = await this.$aw.getEvent(this.bucket_id, this.event.id);
+        this.editedEvent = await this.$pantau.getEvent(this.bucket_id, this.event.id);
       } else {
         this.editedEvent = null;
       }

@@ -7,7 +7,7 @@ div
   div(v-if="!bucketId")
     p.text-muted
       | {{ $t('timespiral.noAfkBucket') }}
-      | #[a(href="https://docs.activitywatch.net/en/latest/watchers.html") aw-watcher-afk]
+      | #[a(href="https://docs.activitywatch.net/en/latest/watchers.html") pantau-watcher-afk]
       | {{ $t('timespiral.noAfkBucketSuffix') }}
   div(v-else)
     p.small.text-muted {{ $t('timespiral.bucketLabel') }} #[code {{ bucketId }}] &middot; {{ $t('timespiral.eventsLabel') }} {{ events.length }}

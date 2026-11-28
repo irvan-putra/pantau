@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import moment, { Moment } from 'moment';
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 import { Category, CategorySet, getDefaultClasses, cleanCategory } from '~/util/classes';
 import { SavedQuery } from '~/util/savedQueries';
 import { AlertGoal, cleanAlertGoals } from '~/util/alerts';
@@ -24,13 +24,6 @@ function jsonEq(a: any, b: any) {
 
 let settingsLoadPromise: Promise<void> | null = null;
 
-// Backoffs for NewReleaseNotification
-export const SHORT_BACKOFF_PERIOD = 24 * 60 * 60;
-export const LONG_BACKOFF_PERIOD = 5 * 24 * 60 * 60;
-
-// Initial wait period for UserSatisfactionPoll
-export const INITIAL_WAIT_PERIOD = 7 * 24 * 60 * 60;
-
 interface State {
   // Timestamp when user was first seen (first time webapp is run)
   initialTimestamp: Moment;
@@ -44,12 +37,6 @@ interface State {
   theme: 'light' | 'dark' | 'auto';
   locale: string;
 
-  newReleaseCheckData: Record<string, any>;
-  userSatisfactionPollData: {
-    isEnabled: boolean;
-    nextPollTime: Moment;
-    timesPollIsShown: number;
-  };
   uncategorizedNotificationData: {
     isEnabled: boolean;
     // Below this total tracked duration (seconds) the hint is hidden —
@@ -109,17 +96,6 @@ export const useSettingsStore = defineStore('settings', {
     theme: 'auto',
     locale: 'en',
 
-    newReleaseCheckData: {
-      isEnabled: true,
-      nextCheckTime: moment().add(SHORT_BACKOFF_PERIOD, 'seconds'),
-      howOftenToCheck: SHORT_BACKOFF_PERIOD,
-      timesChecked: 0,
-    },
-    userSatisfactionPollData: {
-      isEnabled: true,
-      nextPollTime: moment().add(INITIAL_WAIT_PERIOD, 'seconds'),
-      timesPollIsShown: 0,
-    },
     uncategorizedNotificationData: {
       isEnabled: true,
       minTotalSeconds: 60 * 60, // 1 hour

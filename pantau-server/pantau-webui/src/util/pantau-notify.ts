@@ -1,13 +1,13 @@
-export interface AwNotifyAlert {
+export interface PantauNotifyAlert {
   category: string;
   label: string | null;
   thresholds_minutes: number[];
   positive: boolean;
 }
 
-export interface AwNotifyConfig {
+export interface PantauNotifyConfig {
   enabled?: boolean;
-  alerts: AwNotifyAlert[];
+  alerts: PantauNotifyAlert[];
   hourly_checkins?: boolean;
   new_day_greetings?: boolean;
   server_monitoring?: boolean;
@@ -15,7 +15,7 @@ export interface AwNotifyConfig {
   http_port?: number;
 }
 
-interface LegacyAwNotifyAlert {
+interface LegacyPantauNotifyAlert {
   category: string | null;
   label: string;
   thresholdMinutes: number[];
@@ -44,7 +44,7 @@ function hasOptionalBoolean(value: Record<string, unknown>, key: string): boolea
   return value[key] === undefined || typeof value[key] === 'boolean';
 }
 
-function isAwNotifyAlert(value: unknown): value is AwNotifyAlert {
+function isPantauNotifyAlert(value: unknown): value is PantauNotifyAlert {
   if (typeof value !== 'object' || value === null) {
     return false;
   }
@@ -57,7 +57,7 @@ function isAwNotifyAlert(value: unknown): value is AwNotifyAlert {
   );
 }
 
-function isLegacyAlert(value: unknown): value is LegacyAwNotifyAlert {
+function isLegacyAlert(value: unknown): value is LegacyPantauNotifyAlert {
   if (typeof value !== 'object' || value === null) {
     return false;
   }
@@ -70,12 +70,12 @@ function isLegacyAlert(value: unknown): value is LegacyAwNotifyAlert {
   );
 }
 
-export function parseAwNotifyConfig(value: unknown): AwNotifyConfig | null {
+export function parsePantauNotifyConfig(value: unknown): PantauNotifyConfig | null {
   if (typeof value === 'object' && value !== null) {
     const config = value as Record<string, unknown>;
     if (
       Array.isArray(config.alerts) &&
-      config.alerts.every(isAwNotifyAlert) &&
+      config.alerts.every(isPantauNotifyAlert) &&
       hasOptionalBoolean(config, 'enabled') &&
       hasOptionalBoolean(config, 'hourly_checkins') &&
       hasOptionalBoolean(config, 'new_day_greetings') &&
@@ -86,7 +86,7 @@ export function parseAwNotifyConfig(value: unknown): AwNotifyConfig | null {
           (config.http_port as number) >= 0 &&
           (config.http_port as number) <= 65535))
     ) {
-      return config as unknown as AwNotifyConfig;
+      return config as unknown as PantauNotifyConfig;
     }
   }
 

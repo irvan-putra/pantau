@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 
 interface State {
   info?: {

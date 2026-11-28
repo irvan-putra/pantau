@@ -14,7 +14,7 @@ localVue.use(BootstrapVue);
 localVue.filter('friendlyduration', v => String(v));
 localVue.filter('friendlytime', v => String(v));
 
-// Mounts the view with a stubbed $aw client. Buckets are pre-seeded so
+// Mounts the view with a stubbed $pantau client. Buckets are pre-seeded so
 // mounted() resolves a hostname without reaching for the global AWClient.
 function mountAlerts({ startOfDay = '04:00', storedAlerts = undefined }: any = {}) {
   const query = jest.fn().mockResolvedValue([[]]);
@@ -33,13 +33,13 @@ function mountAlerts({ startOfDay = '04:00', storedAlerts = undefined }: any = {
 
   useCategoryStore().load([]);
   useBucketsStore().update_buckets(<any[]>[
-    { id: 'aw-watcher-window_testhost', type: 'currentwindow', hostname: 'testhost', data: {} },
-    { id: 'aw-watcher-afk_testhost', type: 'afkstatus', hostname: 'testhost', data: {} },
+    { id: 'pantau-watcher-window_testhost', type: 'currentwindow', hostname: 'testhost', data: {} },
+    { id: 'pantau-watcher-afk_testhost', type: 'afkstatus', hostname: 'testhost', data: {} },
   ]);
 
   const wrapper: any = shallowMount(Alerts, {
     localVue,
-    mocks: { $aw: { query } },
+    mocks: { $pantau: { query } },
     stubs: { icon: true },
   });
   wrapper.setData({ hostname: 'testhost' });
@@ -145,7 +145,7 @@ describe('Alerts query range', () => {
     freeze('2026-09-10T15:30:00');
     const { wrapper } = mountAlerts({ startOfDay: '04:00' });
 
-    wrapper.vm.$aw.query.mockResolvedValue([
+    wrapper.vm.$pantau.query.mockResolvedValue([
       [
         { duration: 60, data: { $category: ['Work'] } },
         { duration: 30, data: { $category: ['Work', 'Code'] } },

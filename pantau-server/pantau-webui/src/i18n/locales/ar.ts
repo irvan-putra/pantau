@@ -69,7 +69,7 @@ export default {
     requestFailed: 'فشل الطلب.',
     all: 'الكل',
     uncategorized: 'غير مصنّف',
-    requiresAfk: 'يتطلب aw-watcher-afk',
+    requiresAfk: 'يتطلب pantau-watcher-afk',
     unknown: 'غير معروف',
   },
   notFound: {
@@ -129,10 +129,6 @@ export default {
     language: {
       title: 'اللغة',
       help: 'لغة واجهة الويب.',
-    },
-    releaseNotification: {
-      title: 'البحث عن إصدارات جديدة',
-      help: 'عند التفعيل، تتحقق واجهة الويب مرة يوميًا من وجود إصدار جديد من ActivityWatch وتعرض تنبيهًا إن وُجد.',
     },
     color: {
       title: 'استخدام الألوان الاحتياطية',
@@ -222,13 +218,13 @@ export default {
     },
     notifications: {
       title: 'الإشعارات',
-      help: 'ضبط حدود تنبيهات aw-notify المشتركة لنظام Android وسطح المكتب.',
+      help: 'ضبط حدود تنبيهات pantau-notify المشتركة لنظام Android وسطح المكتب.',
       activityTitle: 'إشعارات النشاط',
-      activityHelp: 'ضبط تنبيهات aw-notify لنظام Android وسطح المكتب',
+      activityHelp: 'ضبط تنبيهات pantau-notify لنظام Android وسطح المكتب',
       saving: 'جارٍ الحفظ…',
       saved: 'تم حفظ الإعدادات.',
       alertsHelp:
-        'يفحص aw-notify التنبيهات دوريًا. يُطلق كل تنبيه إشعارًا عندما يتجاوز الوقت المتراكم حدًا معينًا. تعمل الإعدادات نفسها في Android وaw-tauri.',
+        'يفحص pantau-notify التنبيهات دوريًا. يُطلق كل تنبيه إشعارًا عندما يتجاوز الوقت المتراكم حدًا معينًا. تعمل الإعدادات نفسها في Android وaw-tauri.',
       noAlerts: 'لم يتم ضبط أي تنبيهات.',
       label: 'التسمية',
       labelPlaceholder: 'مثال: العمل',
@@ -243,7 +239,7 @@ export default {
       addAlert: 'إضافة تنبيه',
       goalWarning: 'تحذير (تجاوز الحد)',
       goalReached: 'هدف (تحقق المستهدف)',
-      unsupportedFormat: 'إعداد aw-notify المحفوظ بتنسيق غير مدعوم.',
+      unsupportedFormat: 'إعداد pantau-notify المحفوظ بتنسيق غير مدعوم.',
       loadFailed: 'تعذّر تحميل الإعدادات: {error}',
       saveFailed: 'تعذّر حفظ الإعدادات: {error}',
       thresholdsInvalid: 'يجب أن تكون الحدود دقائق صحيحة موجبة مفصولة بفواصل.',
@@ -275,43 +271,11 @@ export default {
     intro3:
       'إذا كنت مطوّرًا، فنأمل أن تساهم بكتابة watcher أو أداة تصور مرئي أو أي شيء آخر، وأن تشاركه معنا في المنتدى!',
     thanks: 'شكرًا لاستخدامك ActivityWatch!',
-    surveyFill: 'املأ استبيان المستخدمين الخاص بنا',
-    surveySuffix: 'لتساعد في تحديد ما سيأتي لاحقًا.',
-    surveyOr: 'أو',
-    voteForum: 'صوّت على الميزات في المنتدى',
-    spreadTitle: 'انشر الكلمة',
-    spread1:
-      'لا شيء يحفّزنا أكثر من وصول ActivityWatch إلى أيدي المستخدمين. بمشاركته معهم تساعدنا على جعل ActivityWatch أفضل!',
-    spreadReview: 'امنحنا إعجابًا وتقييمًا على',
-    spreadVote: 'صوّت لنا على',
-    spreadFollow: 'تابعنا وانشر الكلمة على',
-    spreadStar: 'امنحنا نجمة على',
-    supportTitle: 'ادعمنا!',
-    subscribeIntro:
-      'أفضل طريقة لاستمرار صيانة ActivityWatch هي الاشتراك — ابتداءً من 5 دولارات شهريًا، وتبقى جميع الميزات مجانية، ويمكنك الإلغاء في أي وقت.',
-    subscribeCta: 'ادعم ActivityWatch →',
-    support1: 'هل يعجبك ActivityWatch؟ هل ساعدك؟ ساعدنا لنساعدك بالتبرع! يمكنك التبرع لنا عبر:',
-    support2: 'لمزيد من المعلومات، يُرجى زيارة',
-    donationPage: 'صفحة التبرع على الموقع',
-    otherDonationMethods: 'طرق أخرى (بما فيها العملات المشفّرة)',
     resourcesTitle: 'المصادر',
-    website: 'الموقع',
+    repository: 'المستودع',
     documentation: 'التوثيق',
-    forum: 'المنتدى',
-    discord: 'Discord',
-    reddit: 'Reddit',
     apiBrowser: 'مستعرض API',
-    workingOnTitle: 'ما نعمل عليه',
-    workingOnPrefix: 'ابقَ على اطلاع على',
-    devUpdates: 'تحديثات التطوير',
-    workingOnMiddle: 'وتابع المشروع على',
-    workingOnSuffix: 'للاطلاع على ملاحظات الإصدار.',
     landingHint: 'يمكنك تغيير الصفحة التي تُفتح عند تشغيل ActivityWatch (بدلًا من هذه الصفحة) في',
-    supporterNudge: {
-      message: 'لقد استفدت كثيرًا من ActivityWatch — هل تفكّر في دعم تطويره؟',
-      support: 'ادعم ActivityWatch →',
-      notNow: 'ليس الآن',
-    },
   },
   buckets: {
     title: 'Buckets',
@@ -410,15 +374,15 @@ export default {
     intervalTooLong: 'An exact interval can be at most 92 days; use a date range for longer spans.',
     intervalEndAfterStart: 'The end time must be after the start time.',
     diagnosticMissingWindow:
-      'لا يوجد bucket للنوافذ لـ {host}. شغّل aw-watcher-window ثم حدّث هذه الصفحة.',
+      'لا يوجد bucket للنوافذ لـ {host}. شغّل pantau-watcher-window ثم حدّث هذه الصفحة.',
     diagnosticMissingAfk:
-      'لا يوجد bucket لـ AFK لـ {host}. شغّل aw-watcher-afk ثم حدّث هذه الصفحة.',
+      'لا يوجد bucket لـ AFK لـ {host}. شغّل pantau-watcher-afk ثم حدّث هذه الصفحة.',
     diagnosticAmbiguousWindow:
       'قد تصف عدة buckets للنوافذ الجهاز {host}: {buckets}. اختر الجهاز الصحيح أعلاه أو افحص البيانات الخام.',
     diagnosticMismatchedHostnames:
-      'يُبلّغ aw-watcher-window عن {host} باسم {windowHosts}، بينما يُبلّغ aw-watcher-afk عنه باسم {afkHosts}. يحتاج النشاط إلى كليهما بنفس اسم المضيف: أعد تشغيل الـ watchers كليهما ثم حدّث هذه الصفحة.',
+      'يُبلّغ pantau-watcher-window عن {host} باسم {windowHosts}، بينما يُبلّغ pantau-watcher-afk عنه باسم {afkHosts}. يحتاج النشاط إلى كليهما بنفس اسم المضيف: أعد تشغيل الـ watchers كليهما ثم حدّث هذه الصفحة.',
     diagnosticNoWindowEvents:
-      'لم يتم العثور على نشاط نوافذ لهذه الفترة. تأكد من أن aw-watcher-window قيد التشغيل. على Wayland، جرّب awatcher.',
+      'لم يتم العثور على نشاط نوافذ لهذه الفترة. تأكد من أن pantau-watcher-window قيد التشغيل. على Wayland، جرّب awatcher.',
     diagnosticOpenRawData: 'فتح البيانات الخام.',
     periodAllTime: 'كل الوقت',
     previousPeriod: 'السابق: {period}',
@@ -722,9 +686,9 @@ export default {
       selectCategory: 'اختر فئة…',
       addCategory: 'إضافة فئة…',
       unsupportedHosts:
-        'المضيفات المحددة تفتقر إلى buckets الخاصة بـ aw-watcher-afk ولا يمكن تضمينها في تقرير العمل: {hosts}',
+        'المضيفات المحددة تفتقر إلى buckets الخاصة بـ pantau-watcher-afk ولا يمكن تضمينها في تقرير العمل: {hosts}',
       skippingHosts:
-        'تخطي المضيفات التي لا تملك buckets الخاصة بـ aw-watcher-afk: {unsupported}. سيستخدم تقرير العمل: {supported}',
+        'تخطي المضيفات التي لا تملك buckets الخاصة بـ pantau-watcher-afk: {unsupported}. سيستخدم تقرير العمل: {supported}',
       loadError: 'حدث خطأ أثناء تحميل البيانات. راجع وحدة التحكم للتفاصيل.',
     },
     billing: {
@@ -743,7 +707,7 @@ export default {
       hours: 'الساعات',
       rate: 'السعر ($/س)',
       amount: 'المبلغ',
-      noSupportedHosts: 'لا توجد مضيفات مدعومة (يلزم aw-watcher-afk): {hosts}',
+      noSupportedHosts: 'لا توجد مضيفات مدعومة (يلزم pantau-watcher-afk): {hosts}',
       loadError: 'حدث خطأ أثناء تحميل البيانات: {error}',
     },
     aiSummary: {
@@ -905,15 +869,6 @@ export default {
       bucketTools: 'هذا القسم لا يزال قيد التطوير',
       timelineExperiment: 'غير جاهز للإنتاج، لا يزال قيد التجربة',
     },
-    release: {
-      newAvailable: 'يتوفر إصدار جديد، v{version}، لـ',
-      download: 'التنزيل',
-      disablePrefix: 'ويمكنك أيضًا',
-      disable: 'تعطيل',
-      disableSuffix: 'التذكيرات المستقبلية والتحقق من التحديثات.',
-      disabled: 'تم تعطيل التحقق من الإصدارات الجديدة، ويمكنك إعادة تفعيله في',
-      settingsPage: 'صفحة الإعدادات',
-    },
     dev: {
       title: 'منطقة المطورين',
       intro: 'مجموعة أدوات تساعد في التطوير وتصحيح الأخطاء.',
@@ -952,26 +907,6 @@ export default {
       editSavedTitle: 'تنبيه',
     },
     buckets: { id: 'المعرّف' },
-    userPoll: {
-      question:
-        'مرحبًا! أنت تستخدم ActivityWatch منذ فترة. ما مدى احتمال أن توصي به صديقًا أو زميلًا على مقياس من 1 إلى 10؟ (10 هو الأكثر احتمالًا)',
-      dontShowAgain: 'عدم الإظهار مجددًا',
-      submit: 'إرسال',
-      positiveIntro: 'يسعدنا أن ActivityWatch يعجبك، لكن يمكننا أن نقدم الأفضل!',
-      positiveHelp: 'لمساعدتنا على مساعدتك، إليك بعض ما يمكنك فعله:',
-      support: 'ادعمنا على',
-      tellFriends: 'أخبر أصدقاءك وزملاءك!',
-      social: 'انشر عنه على وسائل التواصل الاجتماعي؛ نحن على',
-      rate: 'قيّمنا على',
-      join: 'انضم إلى',
-      newsletter: 'اشترك في',
-      negativeIntro:
-        'نأسف لأن ActivityWatch لم يعجبك، لكننا نريد أن نتحسن! سنكون ممتنين جدًا لو ساعدتنا عن طريق:',
-      feedback: 'املأ',
-      vote: 'صوّت على الميزات الجديدة في',
-      feedbackPrefix: 'املأ',
-      feedbackForm: 'نموذج الملاحظات',
-    },
   },
   extraViews: {
     bucket: {
@@ -1013,7 +948,7 @@ export default {
     notifications: {
       enabled: 'تفعيل الإشعارات',
       enabledHelp:
-        'يعمل aw-notify فقط عند التفعيل. يتبع مفتاح قائمة الأيقونة في شريط النظام هذا الإعداد.',
+        'يعمل pantau-notify فقط عند التفعيل. يتبع مفتاح قائمة الأيقونة في شريط النظام هذا الإعداد.',
     },
   },
 };

@@ -67,15 +67,15 @@ div
 import 'vue-awesome/icons/plus';
 import 'vue-awesome/icons/trash';
 
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 import {
-  AwNotifyAlert,
-  AwNotifyConfig,
-  parseAwNotifyConfig,
+  PantauNotifyAlert,
+  PantauNotifyConfig,
+  parsePantauNotifyConfig,
   parseThresholds,
-} from '~/util/aw-notify';
+} from '~/util/pantau-notify';
 
-const SETTINGS_KEY = 'aw-notify';
+const SETTINGS_KEY = 'pantau-notify';
 
 interface AlertRow {
   label: string;
@@ -84,7 +84,7 @@ interface AlertRow {
   positive: boolean;
 }
 
-function dtoToRow(dto: AwNotifyAlert): AlertRow {
+function dtoToRow(dto: PantauNotifyAlert): AlertRow {
   return {
     label: dto.label ?? '',
     category: dto.category,
@@ -93,7 +93,7 @@ function dtoToRow(dto: AwNotifyAlert): AlertRow {
   };
 }
 
-function rowToDto(row: AlertRow): AwNotifyAlert {
+function rowToDto(row: AlertRow): PantauNotifyAlert {
   const thresholds = parseThresholds(row.thresholdStr);
   if (!thresholds) {
     throw new Error('Thresholds must be comma-separated positive whole minutes.');
@@ -107,12 +107,12 @@ function rowToDto(row: AlertRow): AwNotifyAlert {
 }
 
 export default {
-  name: 'AwNotifySettings',
+  name: 'PantauNotifySettings',
   data() {
     return {
       enabled: false,
       alerts: [] as AlertRow[],
-      config: {} as AwNotifyConfig,
+      config: {} as PantauNotifyConfig,
       loading: false,
       saving: false,
       error: '',
@@ -139,9 +139,9 @@ export default {
           this.useDefaults();
           return;
         }
-        const config = parseAwNotifyConfig(resp.data);
+        const config = parsePantauNotifyConfig(resp.data);
         if (!config) {
-          throw new Error('The saved aw-notify setting has an unsupported format.');
+          throw new Error('The saved pantau-notify setting has an unsupported format.');
         }
         this.config = config;
         this.enabled = config.enabled ?? false;
@@ -157,7 +157,7 @@ export default {
       }
     },
     useDefaults() {
-      this.config = {} as AwNotifyConfig;
+      this.config = {} as PantauNotifyConfig;
       this.enabled = false;
       this.alerts = this.defaultAlerts();
     },
@@ -166,7 +166,7 @@ export default {
       this.success = false;
       // When disabling, skip form validation and use the last-saved alerts so a
       // pending invalid edit in a hidden field cannot block the toggle.
-      let alertDtos: AwNotifyAlert[];
+      let alertDtos: PantauNotifyAlert[];
       if (this.enabled) {
         if (this.alerts.some(row => parseThresholds(row.thresholdStr) === null)) {
           this.error = 'Thresholds must be comma-separated positive whole minutes.';
@@ -181,7 +181,7 @@ export default {
         const client = getClient();
         // Spread config first to preserve unknown keys (e.g. http_port, future fields),
         // then override enabled and alerts with the form values.
-        const payload: AwNotifyConfig = {
+        const payload: PantauNotifyConfig = {
           ...this.config,
           enabled: this.enabled,
           alerts: alertDtos,

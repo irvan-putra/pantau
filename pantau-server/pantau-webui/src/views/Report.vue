@@ -10,7 +10,7 @@ div
   b-alert(v-if="error" show variant="danger")
     | {{error}}
 
-  aw-select-categories-or-pattern(v-model="filterCategories")
+  pantau-select-categories-or-pattern(v-model="filterCategories")
     template(v-slot:input-group-append)
       b-button(type="button", @click="generate()" variant="success" :disabled="!has_pattern")
         icon(name="search")
@@ -26,7 +26,7 @@ div
 
   div(v-show="show_options")
     h4 {{ $t('report.options') }}
-    aw-query-options(v-model="queryOptions")
+    pantau-query-options(v-model="queryOptions")
 
   div(v-if="status == 'searching'")
     div #[icon(name="spinner" pulse)] {{ $t('ui.search.searching') }}
@@ -58,11 +58,11 @@ div
 
     hr
 
-    aw-timeline-barchart(:datasets="datasets" :height="100")
+    pantau-timeline-barchart(:datasets="datasets" :height="100")
 
     hr
 
-    aw-selectable-eventview(:events="events")
+    pantau-selectable-eventview(:events="events")
 
     hr
 
@@ -91,7 +91,7 @@ import { useActivityStore } from '~/stores/activity';
 import { useCategoryStore } from '~/stores/categories';
 import { useBucketsStore } from '~/stores/buckets';
 
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 import { downloadFile, reportEventsCsv } from '~/util/export';
 
 export default {

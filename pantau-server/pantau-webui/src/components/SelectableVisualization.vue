@@ -24,17 +24,17 @@ div(v-if="editable || !activityStore.buckets.loaded || has_prerequisites || !set
         | #[a(href="https://docs.activitywatch.net/en/latest/watchers.html") {{ $t('visualizations.docLink') }}]
 
     div(v-if="type == 'top_apps'")
-      aw-summary(:fields="activityStore.window.top_apps",
+      pantau-summary(:fields="activityStore.window.top_apps",
                  :namefunc="e => e.data.app",
                  :colorfunc="e => e.data['$category'] || e.data.app",
                  with_limit)
     div(v-if="type == 'top_titles' && !activityStore.android.available")
-      aw-summary(:fields="activityStore.window.top_titles",
+      pantau-summary(:fields="activityStore.window.top_titles",
                  :namefunc="e => e.data.title",
                  :colorfunc="e => e.data['$category']",
                  with_limit)
     div(v-if="type == 'top_bundle_ids' && activityStore.ios.available")
-      aw-summary(:fields="activityStore.window.top_titles",
+      pantau-summary(:fields="activityStore.window.top_titles",
                  :namefunc="e => e.data.classname",
                  :colorfunc="e => e.data.app",
                  with_limit)
@@ -42,64 +42,64 @@ div(v-if="editable || !activityStore.buckets.loaded || has_prerequisites || !set
       | {{ $t('activity.browserAllowlistMiss') }}
       |  (#[a(href="https://github.com/ActivityWatch/aw-webui/issues/927") #927])
     div(v-if="type == 'top_domains'")
-      aw-summary(:fields="activityStore.browser.top_domains",
+      pantau-summary(:fields="activityStore.browser.top_domains",
                  :namefunc="e => e.data.$domain",
                  :colorfunc="e => e.data.$domain",
                  with_limit)
     div(v-if="type == 'top_urls'")
-      aw-summary(:fields="activityStore.browser.top_urls",
+      pantau-summary(:fields="activityStore.browser.top_urls",
                  :namefunc="e => e.data.url",
                  :colorfunc="e => e.data.$domain",
                  with_limit)
     div(v-if="type == 'top_browser_titles'")
-      aw-summary(:fields="activityStore.browser.top_titles",
+      pantau-summary(:fields="activityStore.browser.top_titles",
                  :namefunc="e => e.data.title",
                  :colorfunc="e => e.data.$domain",
                  with_limit)
     div(v-if="type == 'top_editor_files'")
-      aw-summary(:fields="activityStore.editor.top_files",
+      pantau-summary(:fields="activityStore.editor.top_files",
                  :namefunc="top_editor_files_namefunc",
                  :hoverfunc="top_editor_files_hoverfunc",
                  :colorfunc="e => e.data.language",
                  with_limit)
     div(v-if="type == 'top_editor_languages'")
-      aw-summary(:fields="activityStore.editor.top_languages",
+      pantau-summary(:fields="activityStore.editor.top_languages",
                  :namefunc="e => e.data.language",
                  :colorfunc="e => e.data.language",
                  with_limit)
     div(v-if="type == 'top_editor_projects'")
-      aw-summary(:fields="activityStore.editor.top_projects",
+      pantau-summary(:fields="activityStore.editor.top_projects",
                  :namefunc="top_editor_projects_namefunc",
                  :hoverfunc="top_editor_projects_hoverfunc",
                  :colorfunc="e => e.data.language",
                  with_limit)
     div(v-if="type == 'top_categories'")
-      aw-summary(:fields="activityStore.category.top",
+      pantau-summary(:fields="activityStore.category.top",
                  :namefunc="e => e.data['$category'].join(' > ')",
                  :colorfunc="e => e.data['$category']",
                  :linkfunc="e => '#' + $route.path + '?category=' + encodeURIComponent(e.data['$category'].join('>'))",
                  with_limit)
     div(v-if="type == 'category_tree'")
-      aw-categorytree(:events="activityStore.category.top")
+      pantau-categorytree(:events="activityStore.category.top")
     div(v-if="type == 'category_sunburst'")
-      aw-sunburst-categories(:data="top_categories_hierarchy", style="height: 20em")
+      pantau-sunburst-categories(:data="top_categories_hierarchy", style="height: 20em")
     div(v-if="type == 'timeline_barchart'")
-      aw-timeline-barchart(:datasets="datasets", :timeperiod_start="activityStore.query_options.timeperiod.start", :timeperiod_length="activityStore.query_options.timeperiod.length", :clamp_hourly="true", style="height: 100")
+      pantau-timeline-barchart(:datasets="datasets", :timeperiod_start="activityStore.query_options.timeperiod.start", :timeperiod_length="activityStore.query_options.timeperiod.length", :clamp_hourly="true", style="height: 100")
     div(v-if="type == 'sunburst_clock' && isSingleDay")
-      aw-sunburst-clock(:date="date", :afkBucketId="activityStore.buckets.afk[0]", :windowBucketId="activityStore.buckets.window[0]")
+      pantau-sunburst-clock(:date="date", :afkBucketId="activityStore.buckets.afk[0]", :windowBucketId="activityStore.buckets.window[0]")
     div(v-if="type == 'custom_vis'")
-      aw-custom-vis(:visname="props.visname" :title="props.title")
+      pantau-custom-vis(:visname="props.visname" :title="props.title")
     div(v-if="type == 'vis_timeline' && isSingleDay")
       vis-timeline(:buckets="timeline_buckets", :showRowLabels='true', :queriedInterval="timeline_daterange")
     div(v-if="type == 'score'")
-      aw-score()
+      pantau-score()
     div(v-if="type == 'top_stopwatches'")
-      aw-summary(:fields="activityStore.stopwatch.top_stopwatches",
+      pantau-summary(:fields="activityStore.stopwatch.top_stopwatches",
                  :namefunc="e => e.data.label",
                  :colorfunc="e => e.data.label",
                  with_limit)
     div(v-if="type == 'top_bucket_data'")
-      aw-top-bucket-data(
+      pantau-top-bucket-data(
         :initialBucketId="props ? props.bucketId : ''",
         :initialField="props ? props.field : ''",
         :initialCustomField="props ? props.customField : ''",
@@ -147,7 +147,7 @@ function pick_subname_as_name(c) {
 }
 
 export default {
-  name: 'aw-selectable-vis',
+  name: 'pantau-selectable-vis',
   props: {
     id: Number,
     type: String,

@@ -7,9 +7,9 @@ import QueryOptions from '~/components/QueryOptions.vue';
 import { useBucketsStore } from '~/stores/buckets';
 import { useCategoryStore } from '~/stores/categories';
 import { useSettingsStore } from '~/stores/settings';
-import { getClient as getClientImpl } from '~/util/awclient';
+import { getClient as getClientImpl } from '~/util/pantauclient';
 
-jest.mock('~/util/awclient', () => ({ getClient: jest.fn() }));
+jest.mock('~/util/pantauclient', () => ({ getClient: jest.fn() }));
 
 // Tests call Options API members directly, which the Vue constructor type doesn't expose.
 const CategoryBuilder: any = CategoryBuilderComponent;
@@ -17,10 +17,10 @@ const getClient = getClientImpl as jest.Mock;
 
 const localVue = createLocalVue();
 localVue.use(PiniaVuePlugin);
-localVue.component('aw-query-options', QueryOptions);
+localVue.component('pantau-query-options', QueryOptions);
 const flush = () => new Promise(resolve => setTimeout(resolve, 0));
 const androidBucket = {
-  id: 'aw-watcher-android-legacy',
+  id: 'pantau-watcher-android-legacy',
   hostname: 'unknown',
   type: 'currentwindow',
   data: {},
@@ -58,7 +58,7 @@ describe('CategoryBuilder loading', () => {
       localVue,
       pinia,
       stubs: {
-        'aw-query-options': !realOptions,
+        'pantau-query-options': !realOptions,
         'b-button': true,
         'b-spinner': true,
         'b-modal': true,
@@ -108,7 +108,7 @@ describe('CategoryBuilder loading', () => {
     expect(query).toHaveBeenCalledTimes(1);
     const code = query.mock.calls[0][1].join('\n');
     expect(code).toContain(androidBucket.id);
-    expect(code).not.toContain('aw-watcher-afk');
+    expect(code).not.toContain('pantau-watcher-afk');
     expect(wrapper.text()).toContain('Firefox');
     expect(wrapper.text()).not.toContain('Loading...');
   });
@@ -174,11 +174,11 @@ describe('CategoryBuilder loading', () => {
   });
 
   test('prefers ScreenTime and preserves its title merge key', async () => {
-    buckets.buckets.push({ ...androidBucket, id: 'aw-import-screentime-phone', type: 'app' });
+    buckets.buckets.push({ ...androidBucket, id: 'pantau-import-screentime-phone', type: 'app' });
     mountBuilder();
     await flush();
     const code = query.mock.calls[0][1].join('\n');
-    expect(code).toContain('aw-import-screentime-phone');
+    expect(code).toContain('pantau-import-screentime-phone');
     expect(code).not.toContain(androidBucket.id);
     expect(code).toContain('merge_events_by_keys(events, ["app", "title"])');
   });

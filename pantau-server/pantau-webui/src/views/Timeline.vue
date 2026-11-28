@@ -104,10 +104,10 @@ div
   div(v-if="buckets !== null")
     vis-timeline(:buckets="buckets", :categorizedEvents="categorizedEvents", :showRowLabels='true', :queriedInterval="daterange", :swimlane="swimlane", :groupGranularity="timelineGroupGranularity", :updateTimelineWindow='updateTimelineWindow', @event-saved="onEventSaved")
 
-    aw-devonly(:reason="$t('ui.devOnly.timelineExperiment')")
-      aw-calendar(:buckets="buckets")
+    pantau-devonly(:reason="$t('ui.devOnly.timelineExperiment')")
+      pantau-calendar(:buckets="buckets")
   div(v-else)
-    h1.aw-loading {{ $t('common.loading') }}
+    h1.pantau-loading {{ $t('common.loading') }}
 </template>
 
 <script lang="ts">
@@ -117,7 +117,7 @@ import _ from 'lodash';
 import { mapState } from 'pinia';
 import { useSettingsStore } from '~/stores/settings';
 import { useBucketsStore } from '~/stores/buckets';
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 import { canonicalEvents, querystr_to_array } from '~/queries';
 import { useCategoryStore } from '~/stores/categories';
 import { matchString } from '~/util/classes';
