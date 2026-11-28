@@ -24,8 +24,8 @@
 <p><a href="https://github.com/irvan-putra/pantau/releases">Download the APK (GitHub Releases)</a> · <a href="https://github.com/irvan-putra/pantau">Source code</a></p>
 
 <h2>No server needed</h2>
-<p>The backend is a Rust server (<code>aw-server-rust</code>), but it is compiled into the APK as a native library and runs <strong>on the phone itself</strong>, bound to localhost only. Your activity log lives in the app's private storage on the device — no external server, no account, nothing to host. Syncing with desktop ActivityWatch is optional and off unless you set it up.</p>
-<p>In this fork, <code>aw-server-rust</code> is vendored into the repo as plain files (not a git submodule), with its upstream commits recorded in <code>aw-server-rust/VENDORED.md</code>.</p>
+<p>The backend is a Rust server (<code>pantau-server</code>, vendored from upstream <code>aw-server-rust</code>), but it is compiled into the APK as a native library and runs <strong>on the phone itself</strong>, bound to localhost only. Your activity log lives in the app's private storage on the device — no external server, no account, nothing to host. Syncing with desktop ActivityWatch is optional and off unless you set it up.</p>
+<p>In this fork, <code>aw-server-rust</code> is vendored into the repo as <code>pantau-server/</code> — plain files, not a git submodule — with its upstream commits recorded in <code>pantau-server/VENDORED.md</code>.</p>
 
 <h2>Install</h2>
 <ol>
