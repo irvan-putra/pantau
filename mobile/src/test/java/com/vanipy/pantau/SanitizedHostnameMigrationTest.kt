@@ -121,7 +121,7 @@ class SanitizedHostnameMigrationTest {
 
     @Test
     fun apply_renamesLegacyFolderOnDisk() {
-        val root = File.createTempFile("aw-sync-mig", null)
+        val root = File.createTempFile("pantau-sync-mig", null)
         assertTrue(root.delete())
         assertTrue(root.mkdirs())
         try {
@@ -147,7 +147,7 @@ class SanitizedHostnameMigrationTest {
 
     @Test
     fun apply_removesStaleForkWhenSanitizedFolderAlreadyExists() {
-        val root = File.createTempFile("aw-sync-fork", null)
+        val root = File.createTempFile("pantau-sync-fork", null)
         assertTrue(root.delete())
         assertTrue(root.mkdirs())
         try {
@@ -294,7 +294,7 @@ class SanitizedHostnameMigrationTest {
 
     @Test
     fun apply_doesNotFailOnLegacyDirWithStrayFileAlongsideStaleDeviceDir() {
-        val root = File.createTempFile("aw-sync-stray", null)
+        val root = File.createTempFile("pantau-sync-stray", null)
         assertTrue(root.delete())
         assertTrue(root.mkdirs())
         try {

@@ -76,7 +76,7 @@ internal fun backAction(
     else -> BackAction.FINISH
 }
 
-internal const val BUG_REPORT_ISSUE_URL = "https://github.com/ActivityWatch/aw-android/issues/new"
+internal const val BUG_REPORT_ISSUE_URL = "https://github.com/irvan-putra/pantau/issues/new"
 
 /** Prefilled GitHub issue URL for the drawer "Report bugs" item. */
 internal fun bugReportUrl(appVersion: String, androidVersion: String, apiLevel: Int, device: String): String {

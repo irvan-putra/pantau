@@ -66,7 +66,7 @@ class SyncScheduler(private val context: Context) {
                 prefs.setSchedulerNextRunAt(firstRunAt)
                 scheduleAlarm()
             } catch (e: UnsatisfiedLinkError) {
-                Log.e(TAG, "aw-sync native library unavailable; sync scheduler disabled", e)
+                Log.e(TAG, "pantau-sync native library unavailable; sync scheduler disabled", e)
                 isRunning = false
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to start sync scheduler", e)

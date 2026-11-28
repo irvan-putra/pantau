@@ -170,7 +170,7 @@ internal val ANDROID_EXPORT_HOOK_JS = """
     Android.finishExport();
   }
 
-  window.__awAndroidSendBlob = function (url, filename) {
+  window.__pantauAndroidSendBlob = function (url, filename) {
     var blob = blobs[url];
     if (!blob) return false;
     delete blobs[url];
@@ -192,7 +192,7 @@ internal val ANDROID_EXPORT_HOOK_JS = """
     if (!href || !blobs[href]) return;
     event.preventDefault();
     event.stopPropagation();
-    window.__awAndroidSendBlob(href, el.getAttribute('download') || 'export');
+    window.__pantauAndroidSendBlob(href, el.getAttribute('download') || 'export');
   }, true);
 
   // JSON bucket exports go through axios today. Abort that XHR and stream
@@ -201,16 +201,16 @@ internal val ANDROID_EXPORT_HOOK_JS = """
   var origOpen = xhr.open;
   var origSend = xhr.send;
   xhr.open = function (method, url) {
-    this.__awExportUrl = typeof url === 'string' ? url : '';
+    this.__pantauExportUrl = typeof url === 'string' ? url : '';
     return origOpen.apply(this, arguments);
   };
   xhr.send = function () {
-    var url = this.__awExportUrl || '';
+    var url = this.__pantauExportUrl || '';
     var match = url.match(/\/0\/(?:buckets\/([^/?#]+)\/)?export(?:[?#]|$)/);
     if (match && typeof Android !== 'undefined' && Android.exportFromUrl) {
       var filename = match[1]
-        ? ('aw-bucket-export-' + decodeURIComponent(match[1]) + '.json')
-        : 'aw-bucket-export.json';
+        ? ('pantau-bucket-export-' + decodeURIComponent(match[1]) + '.json')
+        : 'pantau-bucket-export.json';
       Android.exportFromUrl(url, filename);
       this.abort();
       return;
@@ -445,7 +445,7 @@ internal fun inferExportMimeType(filename: String, explicit: String? = null): St
 }
 
 internal fun blobExportRecoveryJs(blobUrl: String, filename: String): String {
-    return "window.__awAndroidSendBlob && window.__awAndroidSendBlob(" +
+    return "window.__pantauAndroidSendBlob && window.__pantauAndroidSendBlob(" +
         "${JSONObject.quote(blobUrl)}, ${JSONObject.quote(filename)});"
 }
 
@@ -847,7 +847,7 @@ class WebUIFragment : Fragment() {
         val cacheDir = context?.applicationContext?.cacheDir ?: return
         val safeName = sanitizeExportFilename(filename)
         val resolvedMime = inferExportMimeType(safeName, mimeType)
-        thread(name = "aw-export-fetch") {
+        thread(name = "pantau-export-fetch") {
             val result = runCatching {
                 val connection = (URL(url).openConnection() as HttpURLConnection).apply {
                     connectTimeout = 15_000
@@ -942,7 +942,7 @@ class WebUIFragment : Fragment() {
                 launchNextExportPicker()
                 return
             }
-            thread(name = "aw-export-write") {
+            thread(name = "pantau-export-write") {
                 val ok = writeExport(appContext, uri, pending.cacheFile)
                 pending.deleteCache()
                 val activity = activity ?: return@thread

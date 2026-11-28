@@ -67,7 +67,7 @@ class WebWatcher : AccessibilityService() {
     }
 
     private val TAG = "WebWatcher"
-    private val bucket_id = "aw-watcher-android-web"
+    private val bucket_id = "pantau-watcher-android-web"
     private val lastDiagnosticDump = mutableMapOf<String, Long>()
 
     @Volatile private var ri : RustInterface? = null

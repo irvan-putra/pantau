@@ -50,11 +50,11 @@ class WebUIFragmentTest {
 
     @Test
     fun `sanitizeExportFilename strips path components`() {
-        assertEquals("aw-bucket-export.json", sanitizeExportFilename("../../aw-bucket-export.json"))
+        assertEquals("pantau-bucket-export.json", sanitizeExportFilename("../../pantau-bucket-export.json"))
         assertEquals("events.csv", sanitizeExportFilename("C:\\temp\\events.csv"))
         assertEquals("export", sanitizeExportFilename("   "))
         assertEquals("export", sanitizeExportFilename(""))
-        assertEquals("aw-bucket-export-foo.json", sanitizeExportFilename("aw-bucket-export-foo.json"))
+        assertEquals("pantau-bucket-export-foo.json", sanitizeExportFilename("pantau-bucket-export-foo.json"))
     }
 
     @Test
@@ -82,11 +82,11 @@ class WebUIFragmentTest {
 
     @Test
     fun `blob recovery js quotes hostile filenames`() {
-        val js = blobExportRecoveryJs("blob:http://127.0.0.1/abc", "aw-export\".js")
+        val js = blobExportRecoveryJs("blob:http://127.0.0.1/abc", "pantau-export\".js")
         assertTrue(js.startsWith("window.__awAndroidSendBlob && window.__awAndroidSendBlob("))
         assertTrue(js.contains("blob:http://127.0.0.1/abc"))
         assertTrue(js.contains("\\u0022") || js.contains("\\\""))
-        assertFalse(js.contains("aw-export\".js"))
+        assertFalse(js.contains("pantau-export\".js"))
     }
 
     @Test
@@ -96,12 +96,12 @@ class WebUIFragmentTest {
             received = Triple(content, filename, mimeType)
         })
 
-        bridge.beginExport("../aw-bucket-export.json", "application/json")
+        bridge.beginExport("../pantau-bucket-export.json", "application/json")
         bridge.appendExport("{\"buckets\":")
         bridge.appendExport("[1,2,3]}")
         bridge.finishExport()
 
-        assertEquals(Triple("{\"buckets\":[1,2,3]}", "aw-bucket-export.json", "application/json"), received)
+        assertEquals(Triple("{\"buckets\":[1,2,3]}", "pantau-bucket-export.json", "application/json"), received)
     }
 
     @Test
@@ -269,8 +269,8 @@ class WebUIFragmentTest {
             resolveEmbeddedExportUrl("/api/0/export", "http://127.0.0.1:5600/#/buckets"),
         )
         assertEquals(
-            "http://127.0.0.1:5600/api/0/buckets/aw-watcher/export",
-            resolveEmbeddedExportUrl("http://127.0.0.1:5600/api/0/buckets/aw-watcher/export"),
+            "http://127.0.0.1:5600/api/0/buckets/pantau-watcher/export",
+            resolveEmbeddedExportUrl("http://127.0.0.1:5600/api/0/buckets/pantau-watcher/export"),
         )
         assertNull(resolveEmbeddedExportUrl("   "))
     }
@@ -282,21 +282,21 @@ class WebUIFragmentTest {
             onExport = { _, _, _ -> error("string export must not run") },
             onExportUrl = { url, filename -> received.add(url to filename) },
         )
-        bridge.exportFromUrl("/api/0/export", "aw-bucket-export.json")
-        assertEquals(listOf("/api/0/export" to "aw-bucket-export.json"), received)
+        bridge.exportFromUrl("/api/0/export", "pantau-bucket-export.json")
+        assertEquals(listOf("/api/0/export" to "pantau-bucket-export.json"), received)
     }
 
     @Test
     fun `shared exports with the same filename don't overwrite each other`() {
         val cache = createTempDir()
         val sharedRoot = File(cache, SHARED_EXPORTS_DIR)
-        val first = cachedExport(File(cache, "a").apply { mkdirs() }, "aw-bucket-export.json", "one")
-        val second = cachedExport(File(cache, "b").apply { mkdirs() }, "aw-bucket-export.json", "two")
+        val first = cachedExport(File(cache, "a").apply { mkdirs() }, "pantau-bucket-export.json", "one")
+        val second = cachedExport(File(cache, "b").apply { mkdirs() }, "pantau-bucket-export.json", "two")
 
         val firstShared = moveExportForSharing(sharedRoot, first)!!
         val secondShared = moveExportForSharing(sharedRoot, second)!!
 
-        assertEquals("aw-bucket-export.json", firstShared.name)
+        assertEquals("pantau-bucket-export.json", firstShared.name)
         assertEquals("one", firstShared.readText())
         assertEquals("two", secondShared.readText())
         assertFalse(first.cacheFile.exists())

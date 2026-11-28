@@ -9,7 +9,7 @@ import java.util.Locale
  *
  * Sentinel `"unknown"` is a valid stored hostname (stopwatch, unsynced rows) but a
  * terrible default: `/#/activity/unknown/` loads desktop visualizations for a host
- * that has no `aw-watcher-android_*` buckets.
+ * that has no `pantau-watcher-android_*` buckets.
  */
 internal fun sanitizeDeviceHostname(raw: String?): String {
     val value = raw?.trim()?.takeIf { it.isNotEmpty() } ?: return "unknown"

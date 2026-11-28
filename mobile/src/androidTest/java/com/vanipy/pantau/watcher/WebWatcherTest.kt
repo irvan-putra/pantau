@@ -33,7 +33,7 @@ import java.time.OffsetDateTime
 import java.util.concurrent.TimeUnit.MILLISECONDS
 import kotlin.time.Duration.Companion.milliseconds
 
-private const val BUCKET_NAME = "aw-watcher-android-web"
+private const val BUCKET_NAME = "pantau-watcher-android-web"
 
 @LargeTest
 @RunWith(AndroidJUnit4::class)

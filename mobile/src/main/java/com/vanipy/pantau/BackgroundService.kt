@@ -205,7 +205,7 @@ class BackgroundService : Service() {
         // Schedule event parsing
         scheduleEventParsing()
 
-        // Schedule activity-time notifications (aw-notify)
+        // Schedule activity-time notifications (pantau-notify)
         scheduleNotifyChecks()
 
         isFullyStarted = true
@@ -254,7 +254,7 @@ class BackgroundService : Service() {
         }
 
     private fun migrateWatcherAndroidTestBuckets(prefs: AWPreferences, rustInterface: RustInterface) {
-        // Older production releases wrote activity into aw-watcher-android-test.
+        // Older production releases wrote activity into pantau-watcher-android-test.
         // The JNI is the only caller of migrate_test_bucket_names(); shipping the
         // Rust function alone does nothing until this path runs.
         //
@@ -284,20 +284,20 @@ class BackgroundService : Service() {
         }
     }
 
-    // Make the aw-notify enable flag explicit once, so the webui toggle shows what
+    // Make the pantau-notify enable flag explicit once, so the webui toggle shows what
     // NotifyWorker actually does (ActivityWatch/activitywatch#1435).
     private fun migrateNotifyOptIn(prefs: AWPreferences, ri: RustInterface) {
         val value = com.vanipy.pantau.workers.notifyOptInMigrationValue(
-            ri.getSetting("aw-notify"),
+            ri.getSetting("pantau-notify"),
             isUpgrade = isUpgradeInstall(),
         )
         if (value == null) {
             prefs.setNotifyOptInMigrated()
             return
         }
-        val result = ri.setSetting("aw-notify", value)
-        Log.i(TAG, "aw-notify opt-in migration wrote $value: $result")
-        if (migrationSucceeded(result, "ok", "aw-notify opt-in")) {
+        val result = ri.setSetting("pantau-notify", value)
+        Log.i(TAG, "pantau-notify opt-in migration wrote $value: $result")
+        if (migrationSucceeded(result, "ok", "pantau-notify opt-in")) {
             prefs.setNotifyOptInMigrated()
         }
     }

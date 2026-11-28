@@ -189,7 +189,7 @@ dist/$(RELEASE_TYPE)/%: $(APKDIR)/standard/$(RELEASE_TYPE)/%
 
 RS_SRCDIR := pantau-server
 RS_OUTDIR := $(JNILIBS)
-RS_SOURCES := $(shell find $(RS_SRCDIR)/aw-* -type f -name '*.rs')
+RS_SOURCES := $(shell find $(RS_SRCDIR)/pantau-* -type f -name '*.rs')
 
 JNILIBS := mobile/src/main/jniLibs
 JNI_arm8 := $(JNILIBS)/arm64-v8a

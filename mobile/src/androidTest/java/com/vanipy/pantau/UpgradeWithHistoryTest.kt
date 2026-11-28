@@ -81,8 +81,8 @@ class UpgradeWithHistoryTest {
             RustInterface.serverStarted,
         )
         val hostname = deviceHostname(context)
-        val legacyBucket = "aw-watcher-android-test_$hostname"
-        val destinationBucket = "aw-watcher-android_$hostname"
+        val legacyBucket = "pantau-watcher-android-test_$hostname"
+        val destinationBucket = "pantau-watcher-android_$hostname"
 
         seedDatabase(File(context.filesDir, "sqlite.db"), legacyBucket, destinationBucket, hostname)
         context.getSharedPreferences(AWPreferences.PREFERENCES_NAME, Context.MODE_PRIVATE).edit()
@@ -178,11 +178,11 @@ class UpgradeWithHistoryTest {
             db.execSQL("PRAGMA user_version = 5")
 
             db.execSQL(
-                "INSERT INTO buckets(name, type, client, hostname, created) VALUES (?, 'currentwindow', 'aw-watcher-android', ?, '2024-01-01T00:00:00Z')",
+                "INSERT INTO buckets(name, type, client, hostname, created) VALUES (?, 'currentwindow', 'pantau-watcher-android', ?, '2024-01-01T00:00:00Z')",
                 arrayOf(legacyBucket, hostname)
             )
             db.execSQL(
-                "INSERT INTO buckets(name, type, client, hostname, created) VALUES (?, 'currentwindow', 'aw-watcher-android', ?, '2026-08-24T00:00:00Z')",
+                "INSERT INTO buckets(name, type, client, hostname, created) VALUES (?, 'currentwindow', 'pantau-watcher-android', ?, '2026-08-24T00:00:00Z')",
                 arrayOf(destinationBucket, hostname)
             )
 
