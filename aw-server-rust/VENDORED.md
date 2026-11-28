@@ -1,0 +1,12 @@
+# Vendored copy of aw-server-rust
+
+This directory is a plain-file copy of the upstream repository
+[ActivityWatch/aw-server-rust](https://github.com/ActivityWatch/aw-server-rust),
+vendored into the pantau fork on 2026-11-28 (no longer a git submodule).
+
+- aw-server-rust commit: `67432e664dfc89c6b5a94899995db54511b3fd0a`
+- nested aw-webui ([ActivityWatch/aw-webui](https://github.com/ActivityWatch/aw-webui)) commit: `0b73e83452390bfe60bdbdbd70a888ef255024d5`
+
+License: Mozilla Public License 2.0 (see `LICENSE` in this directory).
+Copyright belongs to the ActivityWatch contributors. Local changes, if any,
+are listed in the pantau commit history.
