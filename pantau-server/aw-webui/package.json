@@ -1,5 +1,5 @@
 {
-  "name": "aw-webui",
+  "name": "pantau-webui",
   "version": "1.0.0",
   "private": true,
   "description": "A webui for ActivityWatch built in Vue.js",

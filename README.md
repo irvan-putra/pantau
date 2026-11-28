@@ -1,28 +1,20 @@
 > **Fork note — Pantau:** this repository is a fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android), kept under this account as Pantau. The upstream license (MPL-2.0) and attribution are unchanged; see LICENSE and the upstream project for authorship. This fork and any changes beyond upstream were made with AI assistance (Instinct), and not everything here has been reviewed by Irvan. `pantau-server/` is vendored as plain files (no submodule) from [ActivityWatch/aw-server-rust](https://github.com/ActivityWatch/aw-server-rust) — see `pantau-server/VENDORED.md` for the exact upstream commits.
 
-aw-android
-==========
+pantau
+======
 
-[![GitHub Actions badge](https://github.com/ActivityWatch/aw-android/workflows/Build/badge.svg)](https://github.com/ActivityWatch/aw-android/actions)
-[![Play Store ratings](https://PlayBadges.pavi2410.me/badge/ratings?id=net.activitywatch.android&country=us)](https://play.google.com/store/apps/details?id=net.activitywatch.android)
+[![build](https://github.com/irvan-putra/pantau/actions/workflows/pantau-build.yml/badge.svg)](https://github.com/irvan-putra/pantau/actions/workflows/pantau-build.yml)
 
-The official ActivityWatch app for Android: tracks app usage on your device and shows it in the same web UI as the desktop version.
+Personal time tracking for Android, fully on your device: pantau tracks app usage and shows it in the same web UI as the desktop version, served locally on the phone by the bundled pantau-server (Rust).
 
-Available on Google Play and F-Droid:
-
-<a title="Get it on Google Play" href="https://play.google.com/store/apps/details?id=net.activitywatch.android">
-    <img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" height="80px"/>
-</a>
-<a title="Get it on F-Droid" href="https://f-droid.org/en/packages/net.activitywatch.android/">
-    <img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" height="80px"/>
-</a>
+pantau is an unofficial fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android), not affiliated with or endorsed by the ActivityWatch project; all credit for the original app goes to the ActivityWatch authors. Signed test APKs are published on the [releases page](https://github.com/irvan-putra/pantau/releases), with install notes at [vanipy.com/pantau](https://vanipy.com/pantau/).
 
 For other platforms, see [activitywatch.net/downloads](https://activitywatch.net/downloads/).
 
 
 ## Usage
 
-Install the app from the [Play Store](https://play.google.com/store/apps/details?id=net.activitywatch.android), [F-Droid](https://f-droid.org/en/packages/net.activitywatch.android/), or the [GitHub releases](https://github.com/ActivityWatch/aw-android/releases).
+Install the latest signed APK from the [GitHub releases](https://github.com/irvan-putra/pantau/releases).
 
 ### For Oculus Quest
 
@@ -36,7 +28,7 @@ It's available [on SideQuest](https://sidequestvr.com/#/app/201).
 
 To build this app you first need to build pantau-server (`./pantau-server`) and aw-webui (`./pantau-server/aw-webui`).
 
-If you haven't already, initialize the submodules with: `git submodule update --init --recursive`
+pantau-server and aw-webui are vendored as plain files in this repository, so there are no submodules to initialize.
 
 ### Building pantau-server
 

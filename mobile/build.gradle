@@ -45,7 +45,7 @@ android {
             applicationIdSuffix ".research"
             versionNameSuffix "-research"
             buildConfigField "int", "SERVER_PORT", "5667"
-            resValue "string", "app_name", "ActivityWatch Research"
+            resValue "string", "app_name", "Pantau Research"
         }
     }
     buildTypes {
