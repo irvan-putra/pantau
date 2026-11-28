@@ -69,7 +69,7 @@ export default {
     requestFailed: 'リクエストに失敗しました。',
     all: 'すべて',
     uncategorized: '未分類',
-    requiresAfk: 'aw-watcher-afk が必要です',
+    requiresAfk: 'pantau-watcher-afk が必要です',
     unknown: '不明',
   },
   notFound: {
@@ -129,10 +129,6 @@ export default {
     language: {
       title: '言語',
       help: 'Web UI の表示言語です。',
-    },
-    releaseNotification: {
-      title: '新しいリリースを確認',
-      help: '有効にすると、Web UI は 1 日 1 回新しい ActivityWatch のリリースを確認し、利用可能な場合は通知を表示します。',
     },
     color: {
       title: 'フォールバックカラーを使用',
@@ -223,13 +219,13 @@ export default {
     },
     notifications: {
       title: '通知',
-      help: 'Android とデスクトップで共通の aw-notify アラートのしきい値を設定します。',
+      help: 'Android とデスクトップで共通の pantau-notify アラートのしきい値を設定します。',
       activityTitle: 'アクティビティ通知',
-      activityHelp: 'Android とデスクトップの aw-notify アラートを設定します',
+      activityHelp: 'Android とデスクトップの pantau-notify アラートを設定します',
       saving: '保存中…',
       saved: '設定を保存しました。',
       alertsHelp:
-        'アラートは aw-notify によって定期的にチェックされます。累積時間がしきい値を超えると、各アラートが通知を送信します。同じ設定が Android と aw-tauri で使用できます。',
+        'アラートは pantau-notify によって定期的にチェックされます。累積時間がしきい値を超えると、各アラートが通知を送信します。同じ設定が Android と aw-tauri で使用できます。',
       noAlerts: 'アラートが設定されていません。',
       label: 'ラベル',
       labelPlaceholder: '例: 仕事',
@@ -246,7 +242,7 @@ export default {
       addAlert: 'アラートを追加',
       goalWarning: '警告 (上限超過)',
       goalReached: '目標 (目標達成)',
-      unsupportedFormat: '保存されている aw-notify の設定は、サポートされていない形式です。',
+      unsupportedFormat: '保存されている pantau-notify の設定は、サポートされていない形式です。',
       loadFailed: '設定の読み込みに失敗しました: {error}',
       saveFailed: '設定の保存に失敗しました: {error}',
       thresholdsInvalid: 'しきい値は、正の整数の分数をカンマ区切りで指定してください。',
@@ -278,46 +274,12 @@ export default {
     intro3:
       '開発者の方は、ウォッチャーや可視化などを作成し、フォーラムで共有していただけると嬉しいです！',
     thanks: 'ActivityWatch をご利用いただきありがとうございます！',
-    surveyFill: 'ユーザーアンケートに回答して',
-    surveySuffix: '今後の開発の方向性づくりにご協力ください。',
-    surveyOr: 'または',
-    voteForum: 'フォーラムで機能に投票',
-    spreadTitle: '広めてください',
-    spread1:
-      'ActivityWatch がユーザーの手に届くことほど励みになるものはありません。共有していただくことで、ActivityWatch をさらに良くすることができます！',
-    spreadReview: '「いいね」とレビューをお願いします:',
-    spreadVote: '投票はこちら:',
-    spreadFollow: 'フォローして広めてください:',
-    spreadStar: 'スターをお願いします:',
-    supportTitle: '支援をお願いします！',
-    subscribeIntro:
-      'ActivityWatch を継続的にメンテナンスするには、サブスクリプションが最適です。月額 $5 から、すべての機能を無料のままご利用いただけ、いつでも解約できます。',
-    subscribeCta: 'ActivityWatch を支援する →',
-    support1:
-      'ActivityWatch を気に入っていただけましたか？お役に立てましたか？寄付で私たちを支えてください。寄付は次の方法で受け付けています:',
-    support2: '詳細については、次をご覧ください:',
-    donationPage: 'ウェブサイトの寄付ページ',
-    otherDonationMethods: 'その他の方法 (暗号資産を含む)',
     resourcesTitle: 'リソース',
-    website: 'ウェブサイト',
+    repository: 'リポジトリ',
     documentation: 'ドキュメント',
-    forum: 'フォーラム',
-    discord: 'Discord',
-    reddit: 'Reddit',
     apiBrowser: 'API ブラウザー',
-    workingOnTitle: '開発中の内容',
-    workingOnPrefix: '最新情報は',
-    devUpdates: '開発アップデート',
-    workingOnMiddle: 'で確認でき、リリースノートはプロジェクトの',
-    workingOnSuffix: 'でフォローできます。',
     landingHint:
       'ActivityWatch を開いたときに (このページの代わりに) 開くページは、次で変更できます:',
-    supporterNudge: {
-      message:
-        'ActivityWatch をたくさんご活用いただいているようです。開発の支援をご検討いただけませんか？',
-      support: 'ActivityWatch を支援する →',
-      notNow: '今はしない',
-    },
   },
   buckets: {
     title: 'バケット',
@@ -418,15 +380,15 @@ export default {
     intervalTooLong: 'An exact interval can be at most 92 days; use a date range for longer spans.',
     intervalEndAfterStart: 'The end time must be after the start time.',
     diagnosticMissingWindow:
-      '{host} のウィンドウバケットがありません。aw-watcher-window を起動してから、このページを更新してください。',
+      '{host} のウィンドウバケットがありません。pantau-watcher-window を起動してから、このページを更新してください。',
     diagnosticMissingAfk:
-      '{host} の AFK バケットがありません。aw-watcher-afk を起動してから、このページを更新してください。',
+      '{host} の AFK バケットがありません。pantau-watcher-afk を起動してから、このページを更新してください。',
     diagnosticAmbiguousWindow:
       '{host} に該当する可能性のあるウィンドウバケットが複数あります：{buckets}。上で正しいデバイスを選択するか、生データを確認してください。',
     diagnosticMismatchedHostnames:
-      'aw-watcher-window は {host} を {windowHosts} として報告していますが、aw-watcher-afk は {afkHosts} として報告しています。アクティビティには両方が同じホスト名である必要があります。両方のウォッチャーを再起動してから、このページを更新してください。',
+      'pantau-watcher-window は {host} を {windowHosts} として報告していますが、pantau-watcher-afk は {afkHosts} として報告しています。アクティビティには両方が同じホスト名である必要があります。両方のウォッチャーを再起動してから、このページを更新してください。',
     diagnosticNoWindowEvents:
-      'この期間のウィンドウアクティビティが見つかりませんでした。aw-watcher-window が実行中か確認してください。Wayland の場合は awatcher をお試しください。',
+      'この期間のウィンドウアクティビティが見つかりませんでした。pantau-watcher-window が実行中か確認してください。Wayland の場合は awatcher をお試しください。',
     diagnosticOpenRawData: '生データを開く。',
     periodAllTime: '全期間',
     previousPeriod: '前の{period}',
@@ -733,9 +695,9 @@ export default {
       selectCategory: 'カテゴリを選択…',
       addCategory: 'カテゴリを追加…',
       unsupportedHosts:
-        '選択したホストには aw-watcher-afk バケットがないため、作業レポートに含めることができません: {hosts}',
+        '選択したホストには pantau-watcher-afk バケットがないため、作業レポートに含めることができません: {hosts}',
       skippingHosts:
-        'aw-watcher-afk バケットのないホストをスキップします: {unsupported}。作業レポートでは次を使用します: {supported}',
+        'pantau-watcher-afk バケットのないホストをスキップします: {unsupported}。作業レポートでは次を使用します: {supported}',
       loadError: 'データの読み込み中にエラーが発生しました。詳細はコンソールを確認してください。',
     },
     billing: {
@@ -754,7 +716,7 @@ export default {
       hours: '時間',
       rate: '単価 ($/h)',
       amount: '金額',
-      noSupportedHosts: '対応しているホストがありません (aw-watcher-afk が必要です): {hosts}',
+      noSupportedHosts: '対応しているホストがありません (pantau-watcher-afk が必要です): {hosts}',
       loadError: 'データの読み込み中にエラーが発生しました: {error}',
     },
     aiSummary: {
@@ -919,15 +881,6 @@ export default {
       bucketTools: 'このセクションはまだ開発中です',
       timelineExperiment: '本番利用の準備はできておらず、実験中です',
     },
-    release: {
-      newAvailable: '新しいリリース v{version} を',
-      download: 'ダウンロード',
-      disablePrefix: 'できます。また、今後のお知らせと更新の確認を',
-      disable: '無効にする',
-      disableSuffix: 'こともできます。',
-      disabled: '新しいリリースの確認は無効になりました。再度有効にするには、次を開いてください:',
-      settingsPage: '設定ページ',
-    },
     dev: {
       title: '開発者ゾーン',
       intro: '開発とデバッグに役立つツールです。',
@@ -966,26 +919,6 @@ export default {
       editSavedTitle: 'お知らせ',
     },
     buckets: { id: 'ID' },
-    userPoll: {
-      question:
-        'こんにちは！ ActivityWatch をしばらくご利用いただいています。友人や同僚にどのくらいおすすめしたいと思いますか？ 1～10 の10段階でお答えください (10が最もおすすめしたい)',
-      dontShowAgain: '今後表示しない',
-      submit: '送信',
-      positiveIntro: 'ActivityWatch をお楽しみいただけてうれしく思います。さらに良くしていきます！',
-      positiveHelp: '次のような方法でご協力いただけると助かります:',
-      support: '支援する:',
-      tellFriends: '友人や同僚に伝える',
-      social: 'SNSで紹介する。公式アカウントはこちら:',
-      rate: '評価する:',
-      join: '参加する:',
-      newsletter: '登録する:',
-      negativeIntro:
-        'ActivityWatch をお気に召さなかったとのこと、申し訳ありません。改善に努めますので、次のような方法でご協力いただけるとありがたく思います:',
-      feedback: '記入する:',
-      vote: '新機能に投票する:',
-      feedbackPrefix: '記入する:',
-      feedbackForm: 'フィードバックフォーム',
-    },
   },
   extraViews: {
     bucket: {
@@ -1028,7 +961,7 @@ export default {
     notifications: {
       enabled: '通知を有効にする',
       enabledHelp:
-        'aw-notify は有効な間のみ実行されます。トレイメニューの切り替えはこの設定に連動します。',
+        'pantau-notify は有効な間のみ実行されます。トレイメニューの切り替えはこの設定に連動します。',
     },
   },
 };

@@ -3,7 +3,7 @@ import { setActivePinia, createPinia } from 'pinia';
 import { useActivityStore } from '~/stores/activity';
 import { useBucketsStore } from '~/stores/buckets';
 import { useSettingsStore } from '~/stores/settings';
-import * as awclient from '~/util/awclient';
+import * as awclient from '~/util/pantauclient';
 
 // Captures the query the store submits, without reaching a server.
 function mockQuery(result: unknown[] = []) {
@@ -22,10 +22,10 @@ const HOST = 'testhost';
 function seedBuckets(hosts: Record<string, { window?: boolean; browser?: boolean }>) {
   const buckets: any[] = [];
   for (const [host, has] of Object.entries(hosts)) {
-    buckets.push({ id: `aw-watcher-afk_${host}`, type: 'afkstatus', hostname: host, data: {} });
+    buckets.push({ id: `pantau-watcher-afk_${host}`, type: 'afkstatus', hostname: host, data: {} });
     if (has.window) {
       buckets.push({
-        id: `aw-watcher-window_${host}`,
+        id: `pantau-watcher-window_${host}`,
         type: 'currentwindow',
         hostname: host,
         data: {},
@@ -33,7 +33,7 @@ function seedBuckets(hosts: Record<string, { window?: boolean; browser?: boolean
     }
     if (has.browser) {
       buckets.push({
-        id: `aw-watcher-web-firefox_${host}`,
+        id: `pantau-watcher-web-firefox_${host}`,
         type: 'web.tab.current',
         hostname: host,
         data: {},
@@ -50,8 +50,8 @@ describe('query_active_history caching', () => {
   let query: jest.Mock;
 
   const DESKTOP_BUCKETS = {
-    afk: [`aw-watcher-afk_${HOST}`],
-    window: [`aw-watcher-window_${HOST}`],
+    afk: [`pantau-watcher-afk_${HOST}`],
+    window: [`pantau-watcher-window_${HOST}`],
     browser: [],
     editor: [],
     android: [],
@@ -204,7 +204,7 @@ describe('query_active_history caching', () => {
     await run();
     const first = periodsAsked()[0];
 
-    activityStore.buckets = { ...DESKTOP_BUCKETS, browser: ['aw-watcher-web-firefox_testhost'] };
+    activityStore.buckets = { ...DESKTOP_BUCKETS, browser: ['pantau-watcher-web-firefox_testhost'] };
     await run({ include_audible: true });
 
     expect(periodsAsked()[1]).toEqual(first);
@@ -341,7 +341,7 @@ describe('query_active_history_android caching', () => {
       window: [],
       browser: [],
       editor: [],
-      android: ['aw-watcher-android-test_phone'],
+      android: ['pantau-watcher-android-test_phone'],
       stopwatch: [],
     };
   });
@@ -386,7 +386,7 @@ describe('query_active_history_android caching', () => {
 
     activityStore.buckets = {
       ...activityStore.buckets,
-      android: ['aw-import-screentime_phone'],
+      android: ['pantau-import-screentime_phone'],
     };
     await run();
     expect(query.mock.calls[1][0]).toEqual(first);
@@ -416,7 +416,7 @@ describe('multidevice history cache after merging device selection', () => {
     buckets.update_buckets([
       ...buckets.buckets,
       {
-        id: 'aw-watcher-android-phone',
+        id: 'pantau-watcher-android-phone',
         type: 'currentwindow',
         hostname: 'phone',
         data: {},
@@ -458,7 +458,7 @@ describe('multidevice history cache after merging device selection', () => {
     await run();
     await run({}, ['desktop', 'phone', 'other']);
     expect(query).toHaveBeenCalledTimes(2);
-    expect(query.mock.calls[1][1].join(' ')).toContain('aw-watcher-window_other');
+    expect(query.mock.calls[1][1].join(' ')).toContain('pantau-watcher-window_other');
   });
 
   test('changing a mobile source invalidates closed periods', async () => {
@@ -467,7 +467,7 @@ describe('multidevice history cache after merging device selection', () => {
     buckets.update_buckets([
       ...buckets.buckets,
       {
-        id: 'aw-import-screentime_phone',
+        id: 'pantau-import-screentime_phone',
         type: 'app',
         hostname: 'phone',
         data: {},
@@ -475,7 +475,7 @@ describe('multidevice history cache after merging device selection', () => {
     ]);
     await run();
     expect(query).toHaveBeenCalledTimes(2);
-    expect(query.mock.calls[1][1].join(' ')).toContain('aw-import-screentime_phone');
+    expect(query.mock.calls[1][1].join(' ')).toContain('pantau-import-screentime_phone');
   });
 
   test('year requests remain chunked and stale chunks cannot overwrite a new selection', async () => {

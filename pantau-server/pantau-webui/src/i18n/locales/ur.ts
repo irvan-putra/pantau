@@ -69,7 +69,7 @@ export default {
     requestFailed: 'درخواست ناکام ہو گئی۔',
     all: 'سب',
     uncategorized: 'بلا زمرہ',
-    requiresAfk: 'aw-watcher-afk درکار ہے',
+    requiresAfk: 'pantau-watcher-afk درکار ہے',
     unknown: 'نامعلوم',
   },
   notFound: {
@@ -130,10 +130,6 @@ export default {
     language: {
       title: 'زبان',
       help: 'ویب انٹرفیس کی زبان۔',
-    },
-    releaseNotification: {
-      title: 'نئے ریلیزز کی جانچ کریں',
-      help: 'فعال ہونے پر، ویب انٹرفیس روزانہ ایک بار ActivityWatch کے نئے ریلیز کی جانچ کرتا ہے اور اگر دستیاب ہو تو اطلاع دکھاتا ہے۔',
     },
     color: {
       title: 'متبادل رنگ استعمال کریں',
@@ -224,13 +220,13 @@ export default {
     },
     notifications: {
       title: 'اطلاعات',
-      help: 'Android اور ڈیسک ٹاپ کے لیے مشترکہ aw-notify الرٹ کی حدیں ترتیب دیں۔',
+      help: 'Android اور ڈیسک ٹاپ کے لیے مشترکہ pantau-notify الرٹ کی حدیں ترتیب دیں۔',
       activityTitle: 'سرگرمی کی اطلاعات',
-      activityHelp: 'Android اور ڈیسک ٹاپ کے لیے aw-notify الرٹس ترتیب دیں',
+      activityHelp: 'Android اور ڈیسک ٹاپ کے لیے pantau-notify الرٹس ترتیب دیں',
       saving: 'محفوظ ہو رہا ہے…',
       saved: 'ترتیبات محفوظ ہو گئیں۔',
       alertsHelp:
-        'aw-notify وقفے وقفے سے الرٹس کی جانچ کرتا ہے۔ جب جمع شدہ وقت کسی حد کو عبور کرتا ہے تو ہر الرٹ ایک اطلاع بھیجتا ہے۔ یہی ترتیب Android اور aw-tauri میں کام کرتی ہے۔',
+        'pantau-notify وقفے وقفے سے الرٹس کی جانچ کرتا ہے۔ جب جمع شدہ وقت کسی حد کو عبور کرتا ہے تو ہر الرٹ ایک اطلاع بھیجتا ہے۔ یہی ترتیب Android اور aw-tauri میں کام کرتی ہے۔',
       noAlerts: 'کوئی الرٹ ترتیب نہیں دیا گیا۔',
       label: 'لیبل',
       labelPlaceholder: 'مثلاً کام',
@@ -247,7 +243,7 @@ export default {
       addAlert: 'الرٹ شامل کریں',
       goalWarning: 'انتباہ (حد سے تجاوز)',
       goalReached: 'ہدف (مقررہ ہدف حاصل)',
-      unsupportedFormat: 'محفوظ شدہ aw-notify ترتیب کا فارمیٹ غیر تعاون یافتہ ہے۔',
+      unsupportedFormat: 'محفوظ شدہ pantau-notify ترتیب کا فارمیٹ غیر تعاون یافتہ ہے۔',
       loadFailed: 'ترتیبات لوڈ کرنے میں ناکامی: {error}',
       saveFailed: 'ترتیبات محفوظ کرنے میں ناکامی: {error}',
       thresholdsInvalid: 'حدیں کاما سے الگ کیے گئے مثبت پورے منٹ ہونی چاہئیں۔',
@@ -279,46 +275,12 @@ export default {
     intro3:
       'اگر آپ ڈویلپر ہیں تو ہمیں امید ہے کہ آپ کوئی واچر، بصری نمائش یا کچھ اور لکھ کر حصہ ڈالیں گے اور اسے فورم پر ہمارے ساتھ شیئر کریں گے!',
     thanks: 'ActivityWatch استعمال کرنے کا شکریہ!',
-    surveyFill: 'ہمارا صارف سروے پُر کریں',
-    surveySuffix: 'تاکہ آگے کی سمت طے کرنے میں مدد ملے۔',
-    surveyOr: 'یا',
-    voteForum: 'فورم پر فیچرز پر ووٹ دیں',
-    spreadTitle: 'اس کا چرچا کریں',
-    spread1:
-      'ActivityWatch کو صارفین کے ہاتھوں میں پہنچانے سے زیادہ حوصلہ افزا کچھ نہیں۔ اسے شیئر کر کے آپ ہمیں ActivityWatch کو مزید بہتر بنانے کا موقع دیتے ہیں!',
-    spreadReview: 'ہمیں لائک اور ریویو دیں:',
-    spreadVote: 'ہمیں ووٹ دیں:',
-    spreadFollow: 'ہمیں فالو کریں اور چرچا کریں:',
-    spreadStar: 'ہمیں اسٹار دیں:',
-    supportTitle: 'ہماری مدد کریں!',
-    subscribeIntro:
-      'ActivityWatch کو جاری رکھنے کا بہترین طریقہ سبسکرپشن ہے — $5/ماہ سے شروع، ہر فیچر مفت رہتا ہے، جب چاہیں منسوخ کریں۔',
-    subscribeCta: 'ActivityWatch کی مدد کریں ←',
-    support1:
-      'کیا آپ کو ActivityWatch پسند ہے؟ کیا اس سے آپ کو فائدہ ہوا؟ عطیہ دے کر ہماری مدد کریں تاکہ ہم آپ کی مدد کر سکیں! آپ ان ذرائع سے عطیہ دے سکتے ہیں:',
-    support2: 'مزید معلومات کے لیے براہ کرم یہاں جائیں:',
-    donationPage: 'ویب سائٹ پر عطیات کا صفحہ',
-    otherDonationMethods: 'دیگر طریقے (بشمول کرپٹو کرنسی)',
     resourcesTitle: 'وسائل',
-    website: 'ویب سائٹ',
+    repository: 'ریپوزیٹری',
     documentation: 'دستاویزات',
-    forum: 'فورم',
-    discord: 'Discord',
-    reddit: 'Reddit',
     apiBrowser: 'API براؤزر',
-    workingOnTitle: 'ہم کس پر کام کر رہے ہیں',
-    workingOnPrefix: 'باخبر رہنے کے لیے',
-    devUpdates: 'ترقیاتی اپ ڈیٹس',
-    workingOnMiddle: 'دیکھیں اور ریلیز نوٹس کے لیے منصوبے کو',
-    workingOnSuffix: 'پر فالو کریں۔',
     landingHint:
       'ActivityWatch کھولنے پر اس صفحے کی بجائے کون سا صفحہ کھلے، یہ آپ یہاں سے تبدیل کر سکتے ہیں:',
-    supporterNudge: {
-      message:
-        'آپ ActivityWatch سے کافی فائدہ اٹھا رہے ہیں — کیا آپ اس کی ترقی میں مدد کرنے پر غور کریں گے؟',
-      support: 'ActivityWatch کی مدد کریں ←',
-      notNow: 'ابھی نہیں',
-    },
   },
   buckets: {
     title: 'بکٹس',
@@ -418,15 +380,15 @@ export default {
     intervalTooLong: 'An exact interval can be at most 92 days; use a date range for longer spans.',
     intervalEndAfterStart: 'The end time must be after the start time.',
     diagnosticMissingWindow:
-      '{host} کے لیے کوئی ونڈو بکٹ نہیں ہے۔ aw-watcher-window شروع کریں، پھر اس صفحے کو ریفریش کریں۔',
+      '{host} کے لیے کوئی ونڈو بکٹ نہیں ہے۔ pantau-watcher-window شروع کریں، پھر اس صفحے کو ریفریش کریں۔',
     diagnosticMissingAfk:
-      '{host} کے لیے کوئی AFK بکٹ نہیں ہے۔ aw-watcher-afk شروع کریں، پھر اس صفحے کو ریفریش کریں۔',
+      '{host} کے لیے کوئی AFK بکٹ نہیں ہے۔ pantau-watcher-afk شروع کریں، پھر اس صفحے کو ریفریش کریں۔',
     diagnosticAmbiguousWindow:
       'ممکن ہے متعدد ونڈو بکٹس {host} کو ظاہر کرتے ہوں: {buckets}۔ اوپر درست ڈیوائس منتخب کریں یا خام ڈیٹا دیکھیں۔',
     diagnosticMismatchedHostnames:
-      'aw-watcher-window {host} کو {windowHosts} کے طور پر رپورٹ کرتا ہے، لیکن aw-watcher-afk اسے {afkHosts} کے طور پر رپورٹ کرتا ہے۔ سرگرمی کے لیے دونوں کا ہوسٹ نام ایک ہی ہونا ضروری ہے: دونوں واچرز دوبارہ شروع کریں، پھر اس صفحے کو ریفریش کریں۔',
+      'pantau-watcher-window {host} کو {windowHosts} کے طور پر رپورٹ کرتا ہے، لیکن pantau-watcher-afk اسے {afkHosts} کے طور پر رپورٹ کرتا ہے۔ سرگرمی کے لیے دونوں کا ہوسٹ نام ایک ہی ہونا ضروری ہے: دونوں واچرز دوبارہ شروع کریں، پھر اس صفحے کو ریفریش کریں۔',
     diagnosticNoWindowEvents:
-      'اس مدت کے لیے ونڈو کی کوئی سرگرمی نہیں ملی۔ جانچیں کہ aw-watcher-window چل رہا ہے۔ Wayland پر awatcher آزمائیں۔',
+      'اس مدت کے لیے ونڈو کی کوئی سرگرمی نہیں ملی۔ جانچیں کہ pantau-watcher-window چل رہا ہے۔ Wayland پر awatcher آزمائیں۔',
     diagnosticOpenRawData: 'خام ڈیٹا کھولیں۔',
     periodAllTime: 'تمام وقت',
     previousPeriod: 'پچھلا {period}',
@@ -733,9 +695,9 @@ export default {
       selectCategory: 'زمرہ منتخب کریں…',
       addCategory: 'زمرہ شامل کریں…',
       unsupportedHosts:
-        'منتخب ہوسٹس میں aw-watcher-afk بکٹس موجود نہیں اس لیے انہیں کام کی رپورٹ میں شامل نہیں کیا جا سکتا: {hosts}',
+        'منتخب ہوسٹس میں pantau-watcher-afk بکٹس موجود نہیں اس لیے انہیں کام کی رپورٹ میں شامل نہیں کیا جا سکتا: {hosts}',
       skippingHosts:
-        'aw-watcher-afk بکٹس کے بغیر ہوسٹس چھوڑے جا رہے ہیں: {unsupported}۔ کام کی رپورٹ یہ استعمال کرے گی: {supported}',
+        'pantau-watcher-afk بکٹس کے بغیر ہوسٹس چھوڑے جا رہے ہیں: {unsupported}۔ کام کی رپورٹ یہ استعمال کرے گی: {supported}',
       loadError: 'ڈیٹا لوڈ کرنے میں خرابی۔ تفصیلات کے لیے کنسول دیکھیں۔',
     },
     billing: {
@@ -755,7 +717,7 @@ export default {
       hours: 'گھنٹے',
       rate: 'شرح ($/گھ)',
       amount: 'رقم',
-      noSupportedHosts: 'کوئی تعاون یافتہ ہوسٹ نہیں (aw-watcher-afk درکار ہے): {hosts}',
+      noSupportedHosts: 'کوئی تعاون یافتہ ہوسٹ نہیں (pantau-watcher-afk درکار ہے): {hosts}',
       loadError: 'ڈیٹا لوڈ کرنے میں خرابی: {error}',
     },
     aiSummary: {
@@ -918,15 +880,6 @@ export default {
       bucketTools: 'یہ حصہ ابھی زیر تکمیل ہے',
       timelineExperiment: 'پروڈکشن کے لیے تیار نہیں، ابھی تجربہ جاری ہے',
     },
-    release: {
-      newAvailable: 'نیا ریلیز v{version} دستیاب ہے:',
-      download: 'ڈاؤن لوڈ کریں',
-      disablePrefix: 'آپ چاہیں تو مستقبل کی یاد دہانیاں اور اپ ڈیٹس کی جانچ',
-      disable: 'بند',
-      disableSuffix: 'بھی کر سکتے ہیں۔',
-      disabled: 'نئے ریلیزز کی جانچ اب بند ہے، اسے دوبارہ فعال کرنے کے لیے جائیں',
-      settingsPage: 'ترتیبات کے صفحے پر',
-    },
     dev: {
       title: 'ڈویلپر زون',
       intro: 'ترقی اور ڈیبگنگ میں مدد کے لیے کچھ ٹولز۔',
@@ -965,27 +918,6 @@ export default {
       editSavedTitle: 'اطلاع',
     },
     buckets: { id: 'ID' },
-    userPoll: {
-      question:
-        'آداب! آپ کافی عرصے سے ActivityWatch استعمال کر رہے ہیں۔ 1 سے 10 کے پیمانے پر (10 سب سے زیادہ امکان) آپ کتنا امکان رکھتے ہیں کہ اسے کسی دوست/ساتھی کو تجویز کریں؟',
-      dontShowAgain: 'دوبارہ نہ دکھائیں',
-      submit: 'جمع کرائیں',
-      positiveIntro:
-        'یہ سن کر خوشی ہوئی کہ آپ کو ActivityWatch استعمال کرنا پسند ہے، لیکن ہم اس سے بہتر کر سکتے ہیں!',
-      positiveHelp: 'ہماری مدد کے لیے آپ یہ کچھ کر سکتے ہیں:',
-      support: 'ہماری مدد کریں:',
-      tellFriends: 'اپنے دوستوں اور ساتھیوں کو بتائیں!',
-      social: 'سوشل میڈیا پر اس کے بارے میں لکھیں؛ ہم یہاں ہیں:',
-      rate: 'ہمیں ریٹنگ دیں:',
-      join: 'ہمارے سرور میں شامل ہوں:',
-      newsletter: 'نیوز لیٹر کے لیے سائن اپ کریں:',
-      negativeIntro:
-        'یہ سن کر افسوس ہوا کہ آپ کو ActivityWatch پسند نہیں آیا، لیکن ہم بہتری چاہتے ہیں! اگر آپ درج ذیل طریقوں سے ہماری مدد کریں تو ہم بہت شکر گزار ہوں گے:',
-      feedback: 'یہ فارم پُر کریں:',
-      vote: 'نئے فیچرز کے لیے ووٹ دیں:',
-      feedbackPrefix: 'یہ فارم پُر کریں:',
-      feedbackForm: 'فیڈ بیک فارم',
-    },
   },
   extraViews: {
     bucket: {
@@ -1028,7 +960,7 @@ export default {
     notifications: {
       enabled: 'اطلاعات فعال کریں',
       enabledHelp:
-        'aw-notify صرف فعال ہونے پر چلتا ہے۔ ٹرے مینو کا سوئچ اسی ترتیب کی پیروی کرتا ہے۔',
+        'pantau-notify صرف فعال ہونے پر چلتا ہے۔ ٹرے مینو کا سوئچ اسی ترتیب کی پیروی کرتا ہے۔',
     },
   },
 };

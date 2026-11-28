@@ -38,12 +38,12 @@ div
 
     vis-timeline(:buckets="[bucket_with_events]", :showRowLabels="false")
 
-    aw-eventlist(:bucket_id="id", @save="updateEvent", :events="events" editable=true)
+    pantau-eventlist(:bucket_id="id", @save="updateEvent", :events="events" editable=true)
 </template>
 
 <script lang="ts">
 import { useBucketsStore } from '~/stores/buckets';
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 
 export default {
   name: 'Bucket',

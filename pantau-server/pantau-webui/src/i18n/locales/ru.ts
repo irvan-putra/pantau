@@ -68,7 +68,7 @@ export default {
     requestFailed: 'Не удалось выполнить запрос.',
     all: 'Все',
     uncategorized: 'Без категории',
-    requiresAfk: 'требуется aw-watcher-afk',
+    requiresAfk: 'требуется pantau-watcher-afk',
     unknown: 'неизвестно',
   },
   notFound: {
@@ -124,13 +124,13 @@ export default {
     },
     notifications: {
       title: 'Уведомления',
-      help: 'Настройка общих порогов уведомлений aw-notify для Android и компьютера.',
+      help: 'Настройка общих порогов уведомлений pantau-notify для Android и компьютера.',
       activityTitle: 'Уведомления об активности',
-      activityHelp: 'Настройка уведомлений aw-notify для Android и компьютера',
+      activityHelp: 'Настройка уведомлений pantau-notify для Android и компьютера',
       saving: 'Сохранение…',
       saved: 'Настройки сохранены.',
       alertsHelp:
-        'aw-notify периодически проверяет уведомления. Каждое уведомление срабатывает, когда накопленное время превышает порог. Одна и та же конфигурация работает в Android и aw-tauri.',
+        'pantau-notify периодически проверяет уведомления. Каждое уведомление срабатывает, когда накопленное время превышает порог. Одна и та же конфигурация работает в Android и aw-tauri.',
       noAlerts: 'Уведомления не настроены.',
       label: 'Метка',
       labelPlaceholder: 'напр., Работа',
@@ -147,7 +147,7 @@ export default {
       addAlert: 'Добавить уведомление',
       goalWarning: 'Предупреждение (превышен лимит)',
       goalReached: 'Цель (достигнута)',
-      unsupportedFormat: 'Сохранённая настройка aw-notify имеет неподдерживаемый формат.',
+      unsupportedFormat: 'Сохранённая настройка pantau-notify имеет неподдерживаемый формат.',
       loadFailed: 'Не удалось загрузить настройки: {error}',
       saveFailed: 'Не удалось сохранить настройки: {error}',
       thresholdsInvalid: 'Пороги должны быть положительными целыми числами минут через запятую.',
@@ -183,10 +183,6 @@ export default {
     language: {
       title: 'Язык',
       help: 'Язык интерфейса веб-приложения.',
-    },
-    releaseNotification: {
-      title: 'Проверка новых версий',
-      help: 'Если включено, веб-интерфейс раз в день проверяет наличие новой версии ActivityWatch и показывает подсказку.',
     },
     color: {
       title: 'Резервные цвета',
@@ -276,43 +272,11 @@ export default {
     intro3:
       'Если вы разработчик, помогите watcher-ом, визуализацией или другим — и поделитесь на форуме!',
     thanks: 'Спасибо, что пользуетесь ActivityWatch!',
-    surveyFill: 'Заполните наш опрос пользователей',
-    surveySuffix: 'чтобы повлиять на то, что будет дальше.',
-    surveyOr: 'или',
-    voteForum: 'проголосуйте за функции на форуме',
-    spreadTitle: 'Распространяйте проект',
-    spread1:
-      'Лучшая мотивация — когда ActivityWatch попадает к новым людям. Делитесь — и мы сделаем его ещё лучше!',
-    spreadReview: 'Оставьте отзыв на',
-    spreadVote: 'Проголосуйте за нас на',
-    spreadFollow: 'Следите и делитесь в',
-    spreadStar: 'Поставьте звезду на',
-    supportTitle: 'Поддержите нас!',
-    subscribeIntro:
-      'Лучший способ поддержать развитие ActivityWatch — подписка от $5 в месяц: все функции остаются бесплатными, отменить можно в любой момент.',
-    subscribeCta: 'Поддержать ActivityWatch →',
-    support1: 'Нравится ActivityWatch? Помогите нам помочь вам — пожертвование через:',
-    support2: 'Подробнее — на',
-    donationPage: 'странице пожертвований на сайте',
-    otherDonationMethods: 'Другие способы (включая криптовалюту)',
     resourcesTitle: 'Ресурсы',
-    website: 'Сайт',
+    repository: 'Репозиторий',
     documentation: 'Документация',
-    forum: 'Форум',
-    discord: 'Discord',
-    reddit: 'Reddit',
     apiBrowser: 'Просмотр API',
-    workingOnTitle: 'Над чем мы работаем',
-    workingOnPrefix: 'Следите за',
-    devUpdates: 'новостями разработки',
-    workingOnMiddle: 'и за проектом на',
-    workingOnSuffix: 'чтобы читать заметки к релизам.',
     landingHint: 'Страницу при открытии ActivityWatch (вместо этой) можно изменить в',
-    supporterNudge: {
-      message: 'ActivityWatch приносит вам много пользы — не хотите поддержать его развитие?',
-      support: 'Поддержать ActivityWatch →',
-      notNow: 'Не сейчас',
-    },
   },
   buckets: {
     title: 'Bucket-и',
@@ -412,15 +376,15 @@ export default {
     intervalTooLong: 'An exact interval can be at most 92 days; use a date range for longer spans.',
     intervalEndAfterStart: 'The end time must be after the start time.',
     diagnosticMissingWindow:
-      'Нет bucket-а окон для {host}. Запустите aw-watcher-window и обновите страницу.',
+      'Нет bucket-а окон для {host}. Запустите pantau-watcher-window и обновите страницу.',
     diagnosticMissingAfk:
-      'Нет AFK-bucket-а для {host}. Запустите aw-watcher-afk и обновите страницу.',
+      'Нет AFK-bucket-а для {host}. Запустите pantau-watcher-afk и обновите страницу.',
     diagnosticAmbiguousWindow:
       'Несколько bucket-ов окон могут описывать {host}: {buckets}. Выберите нужное устройство выше или проверьте необработанные данные.',
     diagnosticMismatchedHostnames:
-      'aw-watcher-window сообщает {host} как {windowHosts}, а aw-watcher-afk — как {afkHosts}. Для просмотра активности оба должны использовать одно имя хоста: перезапустите оба watcher-а, затем обновите страницу.',
+      'pantau-watcher-window сообщает {host} как {windowHosts}, а pantau-watcher-afk — как {afkHosts}. Для просмотра активности оба должны использовать одно имя хоста: перезапустите оба watcher-а, затем обновите страницу.',
     diagnosticNoWindowEvents:
-      'За этот период активность окон не найдена. Проверьте, что aw-watcher-window запущен. В Wayland попробуйте awatcher.',
+      'За этот период активность окон не найдена. Проверьте, что pantau-watcher-window запущен. В Wayland попробуйте awatcher.',
     diagnosticOpenRawData: 'Открыть необработанные данные.',
     periodAllTime: 'всё время',
     previousPeriod: 'Предыдущий период: {period}',
@@ -726,9 +690,9 @@ export default {
       selectCategory: 'Выберите категорию…',
       addCategory: 'Добавить категорию…',
       unsupportedHosts:
-        'У выбранных хостов нет bucket-ов aw-watcher-afk, поэтому их нельзя включить в отчёт о работе: {hosts}',
+        'У выбранных хостов нет bucket-ов pantau-watcher-afk, поэтому их нельзя включить в отчёт о работе: {hosts}',
       skippingHosts:
-        'Хосты без bucket-ов aw-watcher-afk пропущены: {unsupported}. В отчёте о работе будут использованы: {supported}',
+        'Хосты без bucket-ов pantau-watcher-afk пропущены: {unsupported}. В отчёте о работе будут использованы: {supported}',
       loadError: 'Ошибка загрузки данных. Подробности в консоли.',
     },
     billing: {
@@ -748,7 +712,7 @@ export default {
       hours: 'Часы',
       rate: 'Ставка ($/ч)',
       amount: 'Сумма',
-      noSupportedHosts: 'Нет поддерживаемых хостов (требуется aw-watcher-afk): {hosts}',
+      noSupportedHosts: 'Нет поддерживаемых хостов (требуется pantau-watcher-afk): {hosts}',
       loadError: 'Ошибка загрузки данных: {error}',
     },
     aiSummary: {
@@ -913,15 +877,6 @@ export default {
       bucketTools: 'Этот раздел ещё в разработке',
       timelineExperiment: 'Не готово к релизу, пока экспериментируем',
     },
-    release: {
-      newAvailable: 'Доступен новый релиз v{version} для',
-      download: 'скачивания',
-      disablePrefix: 'вы также можете',
-      disable: 'отключить',
-      disableSuffix: 'будущие напоминания и проверки обновлений.',
-      disabled: 'Проверка новых релизов отключена, вы можете снова включить её на',
-      settingsPage: 'странице настроек',
-    },
     dev: {
       title: 'Зона разработчика',
       intro: 'Несколько инструментов для разработки и отладки.',
@@ -960,26 +915,6 @@ export default {
       editSavedTitle: 'Обратите внимание',
     },
     buckets: { id: 'ID' },
-    userPoll: {
-      question:
-        'Здравствуйте! Вы уже некоторое время пользуетесь ActivityWatch. Насколько вероятно, что вы порекомендуете его другу или коллеге по шкале от 1 до 10? (10 — наиболее вероятно)',
-      dontShowAgain: 'Больше не показывать',
-      submit: 'Отправить',
-      positiveIntro: 'Мы рады, что вам нравится ActivityWatch, но мы можем быть лучше!',
-      positiveHelp: 'Вот несколько способов помочь нам стать лучше для вас:',
-      support: 'Поддержите нас на',
-      tellFriends: 'Расскажите друзьям и коллегам!',
-      social: 'Напишите о нас в соцсетях; мы есть в',
-      rate: 'Оцените нас на',
-      join: 'Присоединяйтесь к нашему',
-      newsletter: 'Подпишитесь на',
-      negativeIntro:
-        'Нам жаль, что ActivityWatch вам не понравился, но мы хотим стать лучше! Мы будем очень благодарны, если вы поможете нам:',
-      feedback: 'Заполните',
-      vote: 'Голосуйте за новые функции на',
-      feedbackPrefix: 'Заполните',
-      feedbackForm: 'форму обратной связи',
-    },
   },
   extraViews: {
     bucket: {
@@ -1022,7 +957,7 @@ export default {
     notifications: {
       enabled: 'Включить уведомления',
       enabledHelp:
-        'aw-notify работает только при включённой опции. Переключатель в меню трея следует этой настройке.',
+        'pantau-notify работает только при включённой опции. Переключатель в меню трея следует этой настройке.',
     },
   },
 };

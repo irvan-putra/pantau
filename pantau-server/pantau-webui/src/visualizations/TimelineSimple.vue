@@ -16,7 +16,7 @@ svg {
 import timeline_simple from './timeline-simple';
 
 export default {
-  name: 'aw-timeline',
+  name: 'pantau-timeline',
   props: {
     type: String,
     event_type: String,

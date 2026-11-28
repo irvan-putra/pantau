@@ -36,7 +36,7 @@ async function waitForLoading(t) {
   console.log('Waiting for loading to disappear...');
   let start = Date.now();
   do {
-    $loading = await Selector('.aw-loading, text', { timeout: 500 }).withText(/Loading[.]{3}/g)();
+    $loading = await Selector('.pantau-loading, text', { timeout: 500 }).withText(/Loading[.]{3}/g)();
 
     // Useful for debugging:
     if ($loading) {
@@ -249,7 +249,7 @@ test.clientScripts({
 // Kept as a single fixture; the mobile-overflow test already covers the mobile
 // layout assertion, and timeline-initial.png captures the loading state.
 
-const timelineBucketURL = `http://127.0.0.1:5666/api/0/buckets/aw-watcher-window_timeline-e2e-${process.pid}`;
+const timelineBucketURL = `http://127.0.0.1:5666/api/0/buckets/pantau-watcher-window_timeline-e2e-${process.pid}`;
 
 fixture(`Timeline view`)
   .page(`${baseURL}/#/timeline`)
@@ -260,7 +260,7 @@ fixture(`Timeline view`)
     const bucket = await t.request.post(timelineBucketURL, {
       body: {
         type: 'currentwindow',
-        client: 'aw-watcher-window',
+        client: 'pantau-watcher-window',
         hostname: 'timeline-e2e',
       },
     });

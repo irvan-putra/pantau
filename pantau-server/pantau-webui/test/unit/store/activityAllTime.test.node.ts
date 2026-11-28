@@ -2,7 +2,7 @@ import { setActivePinia, createPinia } from 'pinia';
 
 import { useActivityStore } from '~/stores/activity';
 import { useBucketsStore } from '~/stores/buckets';
-import { createClient, getClient } from '~/util/awclient';
+import { createClient, getClient } from '~/util/pantauclient';
 
 createClient();
 
@@ -25,7 +25,7 @@ describe('get_earliest_date', () => {
 
   test('is recomputed when the buckets change (e.g. an import)', async () => {
     bucketsStore.buckets = [
-      bucket('aw-watcher-window_host', 'currentwindow', '2024-05-01T12:00:00Z'),
+      bucket('pantau-watcher-window_host', 'currentwindow', '2024-05-01T12:00:00Z'),
     ] as any;
     expect(await activityStore.get_earliest_date('host')).toEqual({
       date: '2024-05-01',
@@ -34,7 +34,7 @@ describe('get_earliest_date', () => {
 
     bucketsStore.buckets = [
       ...bucketsStore.buckets,
-      bucket('aw-watcher-window_host-imported', 'currentwindow', '2019-02-03T12:00:00Z'),
+      bucket('pantau-watcher-window_host-imported', 'currentwindow', '2019-02-03T12:00:00Z'),
     ] as any;
     expect(await activityStore.get_earliest_date('host')).toEqual({
       date: '2019-02-03',
@@ -44,7 +44,7 @@ describe('get_earliest_date', () => {
 
   test('force skips the cache', async () => {
     bucketsStore.buckets = [
-      bucket('aw-watcher-afk_host', 'afkstatus', '2023-03-03T12:00:00Z'),
+      bucket('pantau-watcher-afk_host', 'afkstatus', '2023-03-03T12:00:00Z'),
     ] as any;
     expect(await activityStore.get_earliest_date('host')).toEqual({
       date: '2023-03-03',
@@ -73,7 +73,7 @@ describe('get_earliest_date fallback', () => {
     // No metadata.start (aw-server), and the events lookup fails
     bucketsStore.buckets = [
       {
-        ...bucket('aw-watcher-window_host', 'currentwindow', '2024-05-01T12:00:00Z'),
+        ...bucket('pantau-watcher-window_host', 'currentwindow', '2024-05-01T12:00:00Z'),
         metadata: {},
         first_seen: '2025-01-02T12:00:00Z',
       },

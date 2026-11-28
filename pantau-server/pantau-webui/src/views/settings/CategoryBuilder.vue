@@ -24,7 +24,7 @@ div
   div(v-if="show_options")
     hr
     h4 {{ $t('search.options') }}
-    aw-query-options(:query-options="queryOptions" @input="queryOptions = $event")
+    pantau-query-options(:query-options="queryOptions" @input="queryOptions = $event")
 
   hr
 
@@ -130,7 +130,7 @@ import { useBucketsStore } from '~/stores/buckets';
 import { useSettingsStore } from '~/stores/settings';
 
 import { canonicalEvents } from '~/queries';
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 import CategoryEditModal from '~/components/CategoryEditModal.vue';
 import { isRegexBroad, validateRegex } from '~/util/validate';
 import { findCommonPhrases } from '~/util/categorization';
@@ -309,7 +309,7 @@ export default {
             filter_afk: options.filter_afk,
           };
         } else if (androidBuckets.length > 0) {
-          const screentimeBucket = androidBuckets.find(id => id.startsWith('aw-import-screentime'));
+          const screentimeBucket = androidBuckets.find(id => id.startsWith('pantau-import-screentime'));
           bucketParams = {
             bid_android: screentimeBucket || androidBuckets[0],
             // ScreenTime events have titles; Android events do not.

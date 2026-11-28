@@ -69,7 +69,7 @@ export default {
     requestFailed: '请求失败。',
     all: '全部',
     uncategorized: '未分类',
-    requiresAfk: '需要 aw-watcher-afk',
+    requiresAfk: '需要 pantau-watcher-afk',
     unknown: '未知',
   },
   notFound: {
@@ -115,10 +115,6 @@ export default {
       groupGranularity: '合并短事件（秒）',
       groupGranularityHelp:
         '将连续的短事件合并为此时长的组。设为 0 可关闭分组。时间线的时长过滤器独立生效，并在分组前移除事件。',
-    },
-    releaseNotification: {
-      title: '新版本通知',
-      help: '启用后，Web UI 每天最多检查一次 ActivityWatch 新版本，并在有可用版本时显示提示。',
     },
     color: {
       title: '使用备用颜色',
@@ -213,13 +209,13 @@ export default {
     },
     notifications: {
       title: '通知',
-      help: '配置 Android 和桌面端共用的 aw-notify 提醒阈值。',
+      help: '配置 Android 和桌面端共用的 pantau-notify 提醒阈值。',
       activityTitle: '活动通知',
-      activityHelp: '配置 Android 和桌面端的 aw-notify 提醒',
+      activityHelp: '配置 Android 和桌面端的 pantau-notify 提醒',
       saving: '保存中…',
       saved: '设置已保存。',
       alertsHelp:
-        'aw-notify 会定期检查提醒。累计时长达到设定阈值时，会发送通知。Android 和 aw-tauri 共用这份配置。',
+        'pantau-notify 会定期检查提醒。累计时长达到设定阈值时，会发送通知。Android 和 aw-tauri 共用这份配置。',
       noAlerts: '尚未配置提醒。',
       label: '名称',
       labelPlaceholder: '例如：工作',
@@ -234,7 +230,7 @@ export default {
       addAlert: '添加提醒',
       goalWarning: '警告（超过限制）',
       goalReached: '目标（达到设定时长）',
-      unsupportedFormat: '已保存的 aw-notify 设置格式不受支持。',
+      unsupportedFormat: '已保存的 pantau-notify 设置格式不受支持。',
       loadFailed: '加载设置失败：{error}',
       saveFailed: '保存设置失败：{error}',
       thresholdsInvalid: '阈值必须是用逗号分隔的正整数分钟数。',
@@ -265,44 +261,11 @@ export default {
     introAndroid: '（尤其是在 Android 上！）',
     intro3: '如果你是开发者，我们希望你能编写 watcher、可视化或其他东西，并在论坛上分享给我们！',
     thanks: '感谢你使用 ActivityWatch！',
-    surveyFill: '填写我们的用户调查',
-    surveySuffix: '来帮助决定接下来要做什么。',
-    surveyOr: '或',
-    voteForum: '在论坛上为功能投票',
-    spreadTitle: '传播出去',
-    spread1:
-      '没有什么比让 ActivityWatch 被更多用户使用更能激励我们。分享它会让我们把 ActivityWatch 做得更好！',
-    spreadReview: '给我们点赞并评价：',
-    spreadVote: '为我们投票：',
-    spreadFollow: '关注我们并传播：',
-    spreadStar: '给我们加星：',
-    supportTitle: '支持我们！',
-    subscribeIntro:
-      '订阅可以帮助 ActivityWatch 持续维护，每月 5 美元起。所有功能仍免费，也可以随时取消。',
-    subscribeCta: '支持 ActivityWatch →',
-    support1:
-      '你喜欢 ActivityWatch 吗？它帮到你了吗？通过捐赠帮助我们继续帮助你！你可以通过以下方式捐赠：',
-    support2: '更多信息请访问',
-    donationPage: '网站上的捐赠页面',
-    otherDonationMethods: '其他方式（包括加密货币）',
     resourcesTitle: '资源',
-    website: '网站',
+    repository: '仓库',
     documentation: '文档',
-    forum: '论坛',
-    discord: 'Discord',
-    reddit: 'Reddit',
     apiBrowser: 'API 浏览器',
-    workingOnTitle: '我们的工作进展',
-    workingOnPrefix: '关注',
-    devUpdates: '开发动态',
-    workingOnMiddle: '了解最新进展，在',
-    workingOnSuffix: '上关注项目获取发布说明。',
     landingHint: '你可以在',
-    supporterNudge: {
-      message: 'ActivityWatch 对你有帮助吗？欢迎支持项目持续开发。',
-      support: '支持 ActivityWatch →',
-      notNow: '暂时不要',
-    },
   },
   buckets: {
     title: '存储桶',
@@ -398,14 +361,14 @@ export default {
       'That time happens twice in your time zone (clocks go back). Pick which one to use:',
     intervalTooLong: 'An exact interval can be at most 92 days; use a date range for longer spans.',
     intervalEndAfterStart: 'The end time must be after the start time.',
-    diagnosticMissingWindow: '{host} 没有窗口存储桶。请启动 aw-watcher-window，然后刷新此页面。',
-    diagnosticMissingAfk: '{host} 没有 AFK 存储桶。请启动 aw-watcher-afk，然后刷新此页面。',
+    diagnosticMissingWindow: '{host} 没有窗口存储桶。请启动 pantau-watcher-window，然后刷新此页面。',
+    diagnosticMissingAfk: '{host} 没有 AFK 存储桶。请启动 pantau-watcher-afk，然后刷新此页面。',
     diagnosticAmbiguousWindow:
       '多个窗口存储桶可能都对应 {host}：{buckets}。请在上方选择正确的设备，或查看原始数据。',
     diagnosticMismatchedHostnames:
-      'aw-watcher-window 将 {host} 报告为 {windowHosts}，而 aw-watcher-afk 将其报告为 {afkHosts}。活动视图要求两者使用相同的主机名：请重启这两个监视器，然后刷新此页面。',
+      'pantau-watcher-window 将 {host} 报告为 {windowHosts}，而 pantau-watcher-afk 将其报告为 {afkHosts}。活动视图要求两者使用相同的主机名：请重启这两个监视器，然后刷新此页面。',
     diagnosticNoWindowEvents:
-      '未找到该时间段的窗口活动。请确认 aw-watcher-window 正在运行。在 Wayland 上可尝试 awatcher。',
+      '未找到该时间段的窗口活动。请确认 pantau-watcher-window 正在运行。在 Wayland 上可尝试 awatcher。',
     diagnosticOpenRawData: '打开原始数据。',
     periodAllTime: '全部时间',
     previousPeriod: '上一个{period}',
@@ -702,9 +665,9 @@ export default {
       total: '总计',
       selectCategory: '选择分类…',
       addCategory: '添加分类…',
-      unsupportedHosts: '以下设备没有 aw-watcher-afk 存储桶，无法纳入工作时间报告：{hosts}',
+      unsupportedHosts: '以下设备没有 pantau-watcher-afk 存储桶，无法纳入工作时间报告：{hosts}',
       skippingHosts:
-        '以下设备没有 aw-watcher-afk 存储桶，将跳过：{unsupported}。报告将统计这些设备：{supported}',
+        '以下设备没有 pantau-watcher-afk 存储桶，将跳过：{unsupported}。报告将统计这些设备：{supported}',
       loadError: '加载数据失败，请查看控制台了解详情。',
     },
     billing: {
@@ -723,7 +686,7 @@ export default {
       hours: '小时',
       rate: '费率（$/小时）',
       amount: '金额',
-      noSupportedHosts: '以下设备没有 aw-watcher-afk 数据桶，无法统计：{hosts}',
+      noSupportedHosts: '以下设备没有 pantau-watcher-afk 数据桶，无法统计：{hosts}',
       loadError: '加载数据失败：{error}',
     },
     aiSummary: {
@@ -883,15 +846,6 @@ export default {
       bucketTools: '此部分仍在开发中',
       timelineExperiment: '尚未准备好用于生产环境，仍在试验中',
     },
-    release: {
-      newAvailable: '新版本 v{version} 可供',
-      download: '下载',
-      disablePrefix: '你也可以',
-      disable: '禁用',
-      disableSuffix: '未来的提醒和更新检查。',
-      disabled: '新版本检查已禁用，你可以在',
-      settingsPage: '设置页面',
-    },
     dev: {
       title: '开发者区域',
       intro: '用于开发和调试的一些工具。',
@@ -930,26 +884,6 @@ export default {
       editSavedTitle: '提示',
     },
     buckets: { id: 'ID' },
-    userPoll: {
-      question:
-        '你好！你已经使用 ActivityWatch 一段时间了。在 1-10 分的范围内，你有多大可能向朋友或同事推荐它？（10 分表示最有可能）',
-      dontShowAgain: '不再显示',
-      submit: '提交',
-      positiveIntro: '很高兴你喜欢 ActivityWatch，不过我们还可以做得更好！',
-      positiveHelp: '为了帮助我们继续改进，你可以：',
-      support: '支持我们：',
-      tellFriends: '告诉你的朋友和同事！',
-      social: '在社交媒体上分享我们：',
-      rate: '给我们评分：',
-      join: '加入我们的',
-      newsletter: '订阅我们的',
-      negativeIntro:
-        '很遗憾这次没有让你喜欢 ActivityWatch，但我们想继续改进！如果你愿意帮助我们，我们将非常感谢：',
-      feedback: '填写',
-      vote: '为新功能投票：',
-      feedbackPrefix: '填写',
-      feedbackForm: '反馈表单',
-    },
   },
   extraViews: {
     bucket: {
@@ -990,7 +924,7 @@ export default {
     },
     notifications: {
       enabled: '启用提醒',
-      enabledHelp: '启用后 aw-notify 才会运行；托盘菜单中的开关与此设置同步。',
+      enabledHelp: '启用后 pantau-notify 才会运行；托盘菜单中的开关与此设置同步。',
     },
   },
 };

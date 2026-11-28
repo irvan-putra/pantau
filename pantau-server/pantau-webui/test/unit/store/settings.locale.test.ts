@@ -1,6 +1,6 @@
 const mockGetSettings = jest.fn();
 
-jest.mock('~/util/awclient', () => ({
+jest.mock('~/util/pantauclient', () => ({
   getClient: () => ({
     get_settings: mockGetSettings,
     req: {

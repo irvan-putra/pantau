@@ -13,7 +13,7 @@ div(v-else-if="view")
       rebuilds the visualizations instead of reusing the instance that sat at
       the same index in the previous view (which kept its stale local state).
     div.col-md-6.col-lg-4.p-3(v-for="el, index in elements", :key="view.id + '-' + index", :class="{'col-md-12': isVisLarge(el), 'col-lg-12': isVisLarge(el)}")
-      aw-selectable-vis(:id="index" :type="el.type" :props="el.props" :view-id="view.id" @onTypeChange="onTypeChange" @onRemove="onRemove" :editable="editing")
+      pantau-selectable-vis(:id="index" :type="el.type" :props="el.props" :view-id="view.id" @onTypeChange="onTypeChange" @onRemove="onRemove" :editable="editing")
 
     div.col-md-6.col-lg-4.p-3(v-if="editing")
       b-button(@click="addVisualization" variant="outline-dark" block size="lg")
@@ -64,7 +64,7 @@ div(v-else-if="view")
     b-form-group(:label="$t('ui.activity.watcherName')")
       b-form-input(
         v-model="customVisWatcherName"
-        placeholder="aw-watcher-"
+        placeholder="pantau-watcher-"
       )
     b-form-group(:label="$t('ui.activity.visualizationTitle')")
       b-form-input(
@@ -95,7 +95,7 @@ export default {
     return {
       editing: false,
       showCustomVisModal: false,
-      customVisWatcherName: 'aw-watcher-',
+      customVisWatcherName: 'pantau-watcher-',
       customVisTitle: '',
       pendingCustomVisId: null as number | null,
     };
@@ -155,7 +155,7 @@ export default {
       if (type === 'custom_vis') {
         // Show modal to collect watcher name and visualization title
         this.pendingCustomVisId = id;
-        this.customVisWatcherName = 'aw-watcher-';
+        this.customVisWatcherName = 'pantau-watcher-';
         this.customVisTitle = '';
         this.showCustomVisModal = true;
         return;

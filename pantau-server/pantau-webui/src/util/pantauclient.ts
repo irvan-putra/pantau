@@ -1,12 +1,12 @@
-import { AWClient } from 'aw-client';
+import { AWClient as PantauClient } from 'aw-client';
 import type { AxiosInstance } from 'axios';
 
 import { useSettingsStore } from '~/stores/settings';
 
 const API_TOKEN_QUERY_PARAM = 'token';
-const API_TOKEN_STORAGE_KEY = 'aw-api-token';
+const API_TOKEN_STORAGE_KEY = 'pantau-api-token';
 
-let _client: AWClient | null;
+let _client: PantauClient | null;
 
 function normalizeToken(token: string | null): string | null {
   if (!token) {
@@ -90,7 +90,7 @@ export function applyApiToken(client: { req: AxiosInstance }, token: string | nu
   defaults.headers = headers as typeof defaults.headers;
 }
 
-export function createClient(force?: boolean): AWClient {
+export function createClient(force?: boolean): PantauClient {
   let baseURL = '';
 
   const production = typeof PRODUCTION !== 'undefined' && PRODUCTION;
@@ -103,13 +103,13 @@ export function createClient(force?: boolean): AWClient {
   }
 
   if (!_client || force) {
-    _client = new AWClient('aw-webui', {
+    _client = new PantauClient('pantau-webui', {
       testing: !production,
       baseURL,
     });
     applyApiToken(_client, loadApiTokenFromBrowser());
   } else {
-    throw 'Tried to instantiate global AWClient twice!';
+    throw 'Tried to instantiate global PantauClient twice!';
   }
   return _client;
 }
@@ -119,9 +119,9 @@ export function configureClient(): void {
   _client.req.defaults.timeout = 1000 * settings.requestTimeout;
 }
 
-export function getClient(): AWClient {
+export function getClient(): PantauClient {
   if (!_client) {
-    throw 'Tried to get global AWClient before instantiating it!';
+    throw 'Tried to get global PantauClient before instantiating it!';
   }
   return _client;
 }

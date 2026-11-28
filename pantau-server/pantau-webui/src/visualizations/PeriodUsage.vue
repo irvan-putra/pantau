@@ -20,7 +20,7 @@ svg {
 import periodusage from './periodusage';
 
 export default {
-  name: 'aw-periodusage',
+  name: 'pantau-periodusage',
   props: {
     periodusage_arr: {
       type: Array,

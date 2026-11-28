@@ -18,7 +18,7 @@ describe('awclient auth bootstrap', () => {
     jest.resetModules();
     ({ AWClient } = await import('aw-client'));
     ({ createClient, getApiTokenFromLocation, getStoredApiToken, loadApiTokenFromBrowser } =
-      await import('~/util/awclient'));
+      await import('~/util/pantauclient'));
     sessionStorage.clear();
     window.history.replaceState({}, '', '/');
   });
@@ -40,7 +40,7 @@ describe('awclient auth bootstrap', () => {
   });
 
   test('falls back to the stored token when the URL has none', () => {
-    sessionStorage.setItem('aw-api-token', 'stored-secret');
+    sessionStorage.setItem('pantau-api-token', 'stored-secret');
 
     expect(loadApiTokenFromBrowser()).toBe('stored-secret');
   });
@@ -51,7 +51,7 @@ describe('awclient auth bootstrap', () => {
     const client = createClient(true);
 
     expect(AWClient).toHaveBeenCalledWith(
-      'aw-webui',
+      'pantau-webui',
       expect.objectContaining({
         baseURL: 'http://127.0.0.1:5666',
         testing: true,

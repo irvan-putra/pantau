@@ -14,13 +14,13 @@ function makeVm(seconds = 6, duration = 2) {
     ...VisTimeline.methods,
     groupGranularity: seconds,
     $t: Vue.prototype.$t,
-    $aw: { getEvent: jest.fn().mockResolvedValue({ id: 1 }) },
+    $pantau: { getEvent: jest.fn().mockResolvedValue({ id: 1 }) },
     $nextTick: jest.fn(),
   };
   VisTimeline.created.call(vm);
   vm.bucketsFromEither = [
     {
-      id: 'aw-watcher-window_test',
+      id: 'pantau-watcher-window_test',
       type: 'currentwindow',
       events: Array.from({ length: 6 }, (_, i) => ({
         id: i + 1,
@@ -94,13 +94,13 @@ test('tap expands original members without synthetic lookup; raw members still o
   const currentWindow = vm.timeline.getWindow();
   vm.timeline.setWindow.mockClear();
   await vm.onSelect({ items: [id] });
-  expect(vm.$aw.getEvent).not.toHaveBeenCalled();
+  expect(vm.$pantau.getEvent).not.toHaveBeenCalled();
   expect(vm.items).toHaveLength(4);
   expect(vm.timeline.getWindow()).toEqual(currentWindow);
   expect(vm.timeline.setWindow).not.toHaveBeenCalled();
   const member = vm.items.find(item => !item.className);
   await vm.onSelect({ items: [member.id] });
-  expect(vm.$aw.getEvent).toHaveBeenCalledWith('aw-watcher-window_test', 1);
+  expect(vm.$pantau.getEvent).toHaveBeenCalledWith('pantau-watcher-window_test', 1);
   vm.collapseGroups();
   expect(vm.items.map(item => item.id)).toContain(id);
   expect(vm.items).toHaveLength(2);

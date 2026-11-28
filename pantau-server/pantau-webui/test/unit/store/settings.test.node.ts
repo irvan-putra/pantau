@@ -1,7 +1,7 @@
 import { setActivePinia, createPinia } from 'pinia';
 
 import { useSettingsStore } from '~/stores/settings';
-import { createClient, getClient } from '~/util/awclient';
+import { createClient, getClient } from '~/util/pantauclient';
 
 describe('settings store', () => {
   setActivePinia(createPinia());

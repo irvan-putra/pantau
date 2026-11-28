@@ -3,7 +3,7 @@ import path from 'path';
 import { createPinia, setActivePinia } from 'pinia';
 import moment from 'moment';
 import { useActivityStore } from '~/stores/activity';
-import { createClient, getClient } from '~/util/awclient';
+import { createClient, getClient } from '~/util/pantauclient';
 import { TimePeriod, timeperiodToStr } from '~/util/timeperiod';
 
 // Node reads TZ at process startup; changing it inside Jest does not change
@@ -56,8 +56,8 @@ describeStockholm('single-day category query coverage across DST', () => {
   ])('%s requests exactly the selected interval (%s)', async (_name, start, hours) => {
     expect(Intl.DateTimeFormat().resolvedOptions().timeZone).toBe('Europe/Stockholm');
     const store = useActivityStore();
-    store.buckets.afk = ['aw-watcher-afk_test'];
-    store.buckets.window = ['aw-watcher-window_test'];
+    store.buckets.afk = ['pantau-watcher-afk_test'];
+    store.buckets.window = ['pantau-watcher-window_test'];
     const query = jest.spyOn(getClient(), 'query').mockImplementation(async periods =>
       periods.map((period: any) => [
         {

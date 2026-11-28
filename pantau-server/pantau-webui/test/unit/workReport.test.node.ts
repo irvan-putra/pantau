@@ -9,21 +9,21 @@ import {
 
 const buckets = [
   {
-    id: 'aw-watcher-window_laptop',
+    id: 'pantau-watcher-window_laptop',
     hostname: 'laptop',
     device_id: 'laptop',
     type: 'currentwindow',
     data: {},
   },
   {
-    id: 'aw-watcher-afk_laptop',
+    id: 'pantau-watcher-afk_laptop',
     hostname: 'laptop',
     device_id: 'laptop',
     type: 'afkstatus',
     data: {},
   },
   {
-    id: 'aw-watcher-window_phone',
+    id: 'pantau-watcher-window_phone',
     hostname: 'phone',
     device_id: 'phone',
     type: 'currentwindow',
@@ -35,7 +35,7 @@ describe('workReport host helpers', () => {
   test('getWorkReportHostOptions disables hosts without AFK buckets', () => {
     expect(getWorkReportHostOptions(buckets as any)).toEqual([
       { value: 'laptop', text: 'laptop', disabled: false },
-      { value: 'phone', text: 'phone (requires aw-watcher-afk)', disabled: true },
+      { value: 'phone', text: 'phone (requires pantau-watcher-afk)', disabled: true },
     ]);
   });
 
@@ -48,17 +48,17 @@ describe('workReport host helpers', () => {
   });
 
   test('buildWorkReportQuery uses single-arg flood() for both window and afk buckets', () => {
-    // Regression: aw-query's flood() takes one argument. A previous version
+    // Regression: pantau-query's flood() takes one argument. A previous version
     // passed breakTimeSeconds as a second argument, which made aw-server
     // respond with HTTP 400 "Tried to call function flood with invalid amount
     // of arguments" and broke the whole report.
     const query = buildWorkReportQuery(
-      [{ host: 'laptop', window: 'aw-watcher-window_laptop', afk: 'aw-watcher-afk_laptop' }],
+      [{ host: 'laptop', window: 'pantau-watcher-window_laptop', afk: 'pantau-watcher-afk_laptop' }],
       '[]',
       []
     );
-    expect(query).toContain('events_0 = flood(query_bucket("aw-watcher-window_laptop"));');
-    expect(query).toContain('not_afk_0 = flood(query_bucket("aw-watcher-afk_laptop"));');
+    expect(query).toContain('events_0 = flood(query_bucket("pantau-watcher-window_laptop"));');
+    expect(query).toContain('not_afk_0 = flood(query_bucket("pantau-watcher-afk_laptop"));');
     // Must NOT contain flood() with two arguments
     expect(query).not.toMatch(/flood\([^)]+,[^)]+\)/);
   });
@@ -66,8 +66,8 @@ describe('workReport host helpers', () => {
   test('buildWorkReportQuery produces a snapshot-stable query for multiple hosts', () => {
     const query = buildWorkReportQuery(
       [
-        { host: 'laptop', window: 'aw-watcher-window_laptop', afk: 'aw-watcher-afk_laptop' },
-        { host: 'desktop', window: 'aw-watcher-window_desktop', afk: 'aw-watcher-afk_desktop' },
+        { host: 'laptop', window: 'pantau-watcher-window_laptop', afk: 'pantau-watcher-afk_laptop' },
+        { host: 'desktop', window: 'pantau-watcher-window_desktop', afk: 'pantau-watcher-afk_desktop' },
       ],
       '[]',
       [['Work']]
@@ -79,14 +79,14 @@ describe('workReport host helpers', () => {
     const moreBuckets = [
       ...buckets,
       {
-        id: 'aw-watcher-window_desktop',
+        id: 'pantau-watcher-window_desktop',
         hostname: 'desktop',
         device_id: 'desktop',
         type: 'currentwindow',
         data: {},
       },
       {
-        id: 'aw-watcher-afk_desktop',
+        id: 'pantau-watcher-afk_desktop',
         hostname: 'desktop',
         device_id: 'desktop',
         type: 'afkstatus',
@@ -103,26 +103,26 @@ describe('workReport host helpers', () => {
     // Regression for ActivityWatch/aw-webui#1058: host names used to be
     // derived from bucket ids, so synced devices showed up as
     // "home-desktop-synced-from-home-desktop" and the query asked for
-    // "aw-watcher-window_home-desktop-synced-from-home-desktop", which
+    // "pantau-watcher-window_home-desktop-synced-from-home-desktop", which
     // doesn't exist.
     const syncedBuckets = [
       ...buckets.slice(0, 2),
       {
-        id: 'aw-watcher-window_home-desktop-synced-from-home-desktop',
+        id: 'pantau-watcher-window_home-desktop-synced-from-home-desktop',
         hostname: 'home-desktop',
         device_id: 'home-desktop',
         type: 'currentwindow',
         data: {},
       },
       {
-        id: 'aw-watcher-afk_home-desktop-synced-from-home-desktop',
+        id: 'pantau-watcher-afk_home-desktop-synced-from-home-desktop',
         hostname: 'home-desktop',
         device_id: 'home-desktop',
         type: 'afkstatus',
         data: {},
       },
       {
-        id: 'aw-watcher-android-synced-from-pixel-8',
+        id: 'pantau-watcher-android-synced-from-pixel-8',
         hostname: 'pixel-8',
         device_id: 'pixel-8',
         type: 'currentwindow',
@@ -133,7 +133,7 @@ describe('workReport host helpers', () => {
     expect(getWorkReportHostOptions(syncedBuckets as any)).toEqual([
       { value: 'laptop', text: 'laptop', disabled: false },
       { value: 'home-desktop', text: 'home-desktop', disabled: false },
-      { value: 'pixel-8', text: 'pixel-8 (requires aw-watcher-afk)', disabled: true },
+      { value: 'pixel-8', text: 'pixel-8 (requires pantau-watcher-afk)', disabled: true },
     ]);
 
     const hostBuckets = getWorkReportHostBuckets(
@@ -143,18 +143,18 @@ describe('workReport host helpers', () => {
     expect(hostBuckets).toEqual([
       {
         host: 'home-desktop',
-        window: 'aw-watcher-window_home-desktop-synced-from-home-desktop',
-        afk: 'aw-watcher-afk_home-desktop-synced-from-home-desktop',
+        window: 'pantau-watcher-window_home-desktop-synced-from-home-desktop',
+        afk: 'pantau-watcher-afk_home-desktop-synced-from-home-desktop',
       },
-      { host: 'laptop', window: 'aw-watcher-window_laptop', afk: 'aw-watcher-afk_laptop' },
+      { host: 'laptop', window: 'pantau-watcher-window_laptop', afk: 'pantau-watcher-afk_laptop' },
     ]);
 
     const query = buildWorkReportQuery(hostBuckets, '[]', []);
     expect(query).toContain(
-      'events_0 = flood(query_bucket("aw-watcher-window_home-desktop-synced-from-home-desktop"));'
+      'events_0 = flood(query_bucket("pantau-watcher-window_home-desktop-synced-from-home-desktop"));'
     );
     expect(query).toContain(
-      'not_afk_0 = flood(query_bucket("aw-watcher-afk_home-desktop-synced-from-home-desktop"));'
+      'not_afk_0 = flood(query_bucket("pantau-watcher-afk_home-desktop-synced-from-home-desktop"));'
     );
   });
 });

@@ -8,7 +8,7 @@ describe('shouldAttemptJsonImport', () => {
   test('accepts .json files Android reports as octet-stream', () => {
     expect(
       shouldAttemptJsonImport({
-        name: 'aw-category-export-default.json',
+        name: 'pantau-category-export-default.json',
         type: 'application/octet-stream',
       })
     ).toBe(true);

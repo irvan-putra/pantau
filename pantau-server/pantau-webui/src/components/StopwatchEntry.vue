@@ -64,7 +64,7 @@ export default {
       const new_event = JSON.parse(JSON.stringify(this.event));
       new_event.data.running = false;
       new_event.duration = moment().diff(moment(new_event.timestamp)) / 1000;
-      await this.$aw.replaceEvent(this.bucket_id, new_event);
+      await this.$pantau.replaceEvent(this.bucket_id, new_event);
       this.$emit('update', new_event);
     },
     save: async function (new_event) {

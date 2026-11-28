@@ -72,7 +72,7 @@ describe('watcher liveness banner', () => {
     }
     expect(store.loadBuckets).toHaveBeenCalledTimes(7);
     expect(wrapper.vm.staleWatchers).toEqual([
-      { type: 'afk', name: 'aw-watcher-afk', minutesAgo: 6 },
+      { type: 'afk', name: 'pantau-watcher-afk', minutesAgo: 6 },
     ]);
     store.loadBuckets.mockImplementation(async () => {
       store.buckets = [bucket('window-synced', 'currentwindow', 0), bucket('afk', 'afkstatus', 0)];

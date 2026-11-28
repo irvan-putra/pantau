@@ -7,7 +7,7 @@ describe('activityDiagnostic', () => {
     expect(
       activityDiagnostic({
         host: 'laptop',
-        buckets: [bucket('aw-watcher-window_other', 'other', 'currentwindow')],
+        buckets: [bucket('pantau-watcher-window_other', 'other', 'currentwindow')],
         isMultidevice: false,
         isMobile: false,
         queryComplete: true,
@@ -20,7 +20,7 @@ describe('activityDiagnostic', () => {
     expect(
       activityDiagnostic({
         host: 'laptop',
-        buckets: [bucket('aw-watcher-window_laptop', 'laptop', 'currentwindow')],
+        buckets: [bucket('pantau-watcher-window_laptop', 'laptop', 'currentwindow')],
         isMultidevice: false,
         isMobile: false,
         queryComplete: true,
@@ -37,8 +37,8 @@ describe('activityDiagnostic', () => {
       activityDiagnostic({
         host: 'laptop',
         buckets: [
-          bucket('aw-watcher-window_laptop', 'laptop', 'currentwindow'),
-          bucket('aw-watcher-window_laptop.local', 'laptop.local', 'currentwindow'),
+          bucket('pantau-watcher-window_laptop', 'laptop', 'currentwindow'),
+          bucket('pantau-watcher-window_laptop.local', 'laptop.local', 'currentwindow'),
         ],
         isMultidevice: false,
         isMobile: false,
@@ -56,7 +56,7 @@ describe('activityDiagnostic', () => {
     expect(
       activityDiagnostic({
         host: 'laptop',
-        buckets: [bucket('aw-watcher-window_laptop.local', 'laptop.local', 'currentwindow')],
+        buckets: [bucket('pantau-watcher-window_laptop.local', 'laptop.local', 'currentwindow')],
         isMultidevice: false,
         isMobile: false,
         queryComplete: true,
@@ -73,8 +73,8 @@ describe('activityDiagnostic', () => {
       activityDiagnostic({
         host: 'laptop',
         buckets: [
-          bucket('aw-watcher-window_laptop.local', 'laptop.local', 'currentwindow'),
-          bucket('aw-watcher-afk_laptop', 'laptop', 'afkstatus'),
+          bucket('pantau-watcher-window_laptop.local', 'laptop.local', 'currentwindow'),
+          bucket('pantau-watcher-afk_laptop', 'laptop', 'afkstatus'),
         ],
         isMultidevice: false,
         isMobile: false,
@@ -94,8 +94,8 @@ describe('activityDiagnostic', () => {
       activityDiagnostic({
         host: 'laptop',
         buckets: [
-          bucket('aw-watcher-window_laptop', 'laptop', 'currentwindow'),
-          bucket('aw-watcher-afk_laptop.local', 'laptop.local', 'afkstatus'),
+          bucket('pantau-watcher-window_laptop', 'laptop', 'currentwindow'),
+          bucket('pantau-watcher-afk_laptop.local', 'laptop.local', 'afkstatus'),
         ],
         isMultidevice: false,
         isMobile: false,
@@ -115,9 +115,9 @@ describe('activityDiagnostic', () => {
       activityDiagnostic({
         host: 'laptop',
         buckets: [
-          bucket('aw-watcher-window_laptop', 'laptop', 'currentwindow'),
-          bucket('aw-watcher-window_laptop.local', 'laptop.local', 'currentwindow'),
-          bucket('aw-watcher-afk_laptop.local', 'laptop.local', 'afkstatus'),
+          bucket('pantau-watcher-window_laptop', 'laptop', 'currentwindow'),
+          bucket('pantau-watcher-window_laptop.local', 'laptop.local', 'currentwindow'),
+          bucket('pantau-watcher-afk_laptop.local', 'laptop.local', 'afkstatus'),
         ],
         isMultidevice: false,
         isMobile: false,
@@ -127,7 +127,7 @@ describe('activityDiagnostic', () => {
     ).toEqual({
       kind: 'ambiguous-window',
       host: 'laptop',
-      bucketIds: ['aw-watcher-window_laptop.local'],
+      bucketIds: ['pantau-watcher-window_laptop.local'],
     });
   });
 
@@ -140,8 +140,8 @@ describe('activityDiagnostic', () => {
       activityDiagnostic({
         host: 'laptop',
         buckets: [
-          bucket('aw-watcher-window_laptop.local', 'laptop.local', 'currentwindow'),
-          bucket('aw-watcher-afk_laptop.local', 'laptop.local', 'afkstatus'),
+          bucket('pantau-watcher-window_laptop.local', 'laptop.local', 'currentwindow'),
+          bucket('pantau-watcher-afk_laptop.local', 'laptop.local', 'afkstatus'),
         ],
         isMultidevice: false,
         isMobile: false,
@@ -151,7 +151,7 @@ describe('activityDiagnostic', () => {
     ).toEqual({
       kind: 'ambiguous-window',
       host: 'laptop',
-      bucketIds: ['aw-watcher-window_laptop.local'],
+      bucketIds: ['pantau-watcher-window_laptop.local'],
     });
   });
 
@@ -160,10 +160,10 @@ describe('activityDiagnostic', () => {
       activityDiagnostic({
         host: 'laptop',
         buckets: [
-          bucket('aw-watcher-window_laptop', 'laptop', 'currentwindow'),
-          bucket('aw-watcher-window_laptop.local', 'laptop.local', 'currentwindow'),
-          bucket('aw-watcher-afk_laptop', 'laptop', 'afkstatus'),
-          bucket('aw-watcher-afk_laptop.local', 'laptop.local', 'afkstatus'),
+          bucket('pantau-watcher-window_laptop', 'laptop', 'currentwindow'),
+          bucket('pantau-watcher-window_laptop.local', 'laptop.local', 'currentwindow'),
+          bucket('pantau-watcher-afk_laptop', 'laptop', 'afkstatus'),
+          bucket('pantau-watcher-afk_laptop.local', 'laptop.local', 'afkstatus'),
         ],
         isMultidevice: false,
         isMobile: false,
@@ -173,7 +173,7 @@ describe('activityDiagnostic', () => {
     ).toEqual({
       kind: 'ambiguous-window',
       host: 'laptop',
-      bucketIds: ['aw-watcher-window_laptop', 'aw-watcher-window_laptop.local'],
+      bucketIds: ['pantau-watcher-window_laptop', 'pantau-watcher-window_laptop.local'],
     });
   });
 
@@ -182,9 +182,9 @@ describe('activityDiagnostic', () => {
       activityDiagnostic({
         host: 'laptop',
         buckets: [
-          bucket('aw-watcher-window_laptop', 'laptop', 'currentwindow'),
-          bucket('aw-watcher-window_laptop.local', 'laptop.local', 'currentwindow'),
-          bucket('aw-watcher-afk_laptop', 'laptop', 'afkstatus'),
+          bucket('pantau-watcher-window_laptop', 'laptop', 'currentwindow'),
+          bucket('pantau-watcher-window_laptop.local', 'laptop.local', 'currentwindow'),
+          bucket('pantau-watcher-afk_laptop', 'laptop', 'afkstatus'),
         ],
         isMultidevice: false,
         isMobile: false,
@@ -201,8 +201,8 @@ describe('activityDiagnostic', () => {
       activityDiagnostic({
         host: 'laptop',
         buckets: [
-          bucket('aw-watcher-window_laptop', 'laptop', 'currentwindow'),
-          bucket('aw-watcher-afk_laptop', 'laptop', 'afkstatus'),
+          bucket('pantau-watcher-window_laptop', 'laptop', 'currentwindow'),
+          bucket('pantau-watcher-afk_laptop', 'laptop', 'afkstatus'),
         ],
         isMultidevice: false,
         isMobile: false,
@@ -219,9 +219,9 @@ describe('activityDiagnostic', () => {
       activityDiagnostic({
         host: 'laptop',
         buckets: [
-          bucket('aw-watcher-window_laptop', 'laptop', 'currentwindow'),
-          bucket('aw-watcher-window_laptop.local', 'laptop.local', 'currentwindow'),
-          bucket('aw-watcher-afk_laptop', 'laptop', 'afkstatus'),
+          bucket('pantau-watcher-window_laptop', 'laptop', 'currentwindow'),
+          bucket('pantau-watcher-window_laptop.local', 'laptop.local', 'currentwindow'),
+          bucket('pantau-watcher-afk_laptop', 'laptop', 'afkstatus'),
         ],
         isMultidevice: false,
         isMobile: false,
@@ -236,9 +236,9 @@ describe('activityDiagnostic', () => {
       activityDiagnostic({
         host: 'laptop',
         buckets: [
-          bucket('aw-watcher-window_laptop', 'laptop', 'currentwindow'),
-          bucket('aw-watcher-afk_laptop', 'laptop', 'afkstatus'),
-          bucket('aw-watcher-window_other', 'other', 'currentwindow'),
+          bucket('pantau-watcher-window_laptop', 'laptop', 'currentwindow'),
+          bucket('pantau-watcher-afk_laptop', 'laptop', 'afkstatus'),
+          bucket('pantau-watcher-window_other', 'other', 'currentwindow'),
         ],
         isMultidevice: false,
         isMobile: false,
@@ -254,7 +254,7 @@ describe('activityDiagnostic', () => {
     expect(
       activityDiagnostic({
         host: 'phone',
-        buckets: [bucket('aw-watcher-android_phone', 'phone', 'currentwindow')],
+        buckets: [bucket('pantau-watcher-android_phone', 'phone', 'currentwindow')],
         isMultidevice: false,
         isMobile: true,
         queryComplete: true,
@@ -267,8 +267,8 @@ describe('activityDiagnostic', () => {
     const input = {
       host: 'laptop',
       buckets: [
-        bucket('aw-watcher-window_laptop', 'laptop', 'currentwindow'),
-        bucket('aw-watcher-afk_laptop', 'laptop', 'afkstatus'),
+        bucket('pantau-watcher-window_laptop', 'laptop', 'currentwindow'),
+        bucket('pantau-watcher-afk_laptop', 'laptop', 'afkstatus'),
       ],
       isMultidevice: false,
       isMobile: false,

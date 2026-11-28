@@ -80,7 +80,7 @@ div
 
 <script lang="ts">
 import moment from 'moment';
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 import { useCategoryStore } from '~/stores/categories';
 import { useSettingsStore } from '~/stores/settings';
 import { useBucketsStore } from '~/stores/buckets';

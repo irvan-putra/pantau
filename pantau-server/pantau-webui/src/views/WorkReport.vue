@@ -86,7 +86,7 @@ div
 
 <script lang="ts">
 import moment from 'moment';
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 import { useCategoryStore } from '~/stores/categories';
 import { useSettingsStore } from '~/stores/settings';
 import { useBucketsStore } from '~/stores/buckets';
@@ -243,7 +243,7 @@ export default {
         const breakTimeSeconds = this.breakTime * 60;
         // Auto-expand the selection to include subcategories. Selecting
         // "Work" should also match "Work > Programming", "Work > Email",
-        // etc., which is what users intuitively expect — aw-query's
+        // etc., which is what users intuitively expect — pantau-query's
         // filter_keyvals only does exact-array matches on $category.
         const allCategories = (this.categoryStore.all_categories || []) as string[][];
         const selected: string[][] = this.selectedCategories.map(c => JSON.parse(c));
@@ -283,7 +283,7 @@ export default {
           const events = result.events || [];
           const baseDuration = result.duration || 0;
           // Bridge sub-breakTime gaps between adjacent events so a quick
-          // context-switch still counts as continuous work time. aw-query's
+          // context-switch still counts as continuous work time. pantau-query's
           // flood() only deduplicates overlap, so we add the bridging here.
           const { bridgedSeconds, sessions } = summarizeWorkSessions(events, breakTimeSeconds);
           const bridged = baseDuration + bridgedSeconds;

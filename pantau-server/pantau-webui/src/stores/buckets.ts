@@ -2,7 +2,7 @@ import _ from 'lodash';
 
 import { IBucket } from '~/util/interfaces';
 import { defineStore } from 'pinia';
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 import { useServerStore } from '~/stores/server';
 import { deviceHostnames } from '~/util/hostnames';
 
@@ -79,7 +79,7 @@ export const useBucketsStore = defineStore('buckets', {
       // Returns a map of which kinds of buckets are available
       //
       // 'window' requires ((currentwindow + afkstatus) or android) buckets
-      // 'browser' requires browser buckets (aw-watcher-web); independent of window/afk
+      // 'browser' requires browser buckets (pantau-watcher-web); independent of window/afk
       // 'editor' requires editor buckets
       return hostname => {
         const windowAvail =
@@ -117,28 +117,28 @@ export const useBucketsStore = defineStore('buckets', {
     bucketsWindow(): (host: string) => string[] {
       return host =>
         this.bucketsByType(host, 'currentwindow').filter(
-          (id: string) => !id.startsWith('aw-watcher-android')
+          (id: string) => !id.startsWith('pantau-watcher-android')
         );
     },
     // The window/afk bucket ids to query for a desktop host. Buckets synced
     // from another device carry a "-synced-from-<device>" suffix, so the
-    // "aw-watcher-window_<host>" id only exists for local buckets. Falls back
+    // "pantau-watcher-window_<host>" id only exists for local buckets. Falls back
     // to that conventional id when no matching bucket is loaded.
     desktopBucketIds(): (host: string) => { bid_window: string; bid_afk: string } {
       return host => ({
-        bid_window: this.bucketsWindow(host)[0] || 'aw-watcher-window_' + host,
-        bid_afk: this.bucketsAFK(host)[0] || 'aw-watcher-afk_' + host,
+        bid_window: this.bucketsWindow(host)[0] || 'pantau-watcher-window_' + host,
+        bid_afk: this.bucketsAFK(host)[0] || 'pantau-watcher-afk_' + host,
       });
     },
     bucketsAndroid(): (host: string) => string[] {
       return host => {
         const android = this.bucketsByType(host, 'currentwindow').filter((id: string) =>
-          id.startsWith('aw-watcher-android')
+          id.startsWith('pantau-watcher-android')
         );
         // aw-import-screentime uses bucket type 'app'; filter by name prefix to avoid
         // matching unrelated 'app'-type buckets from other sources.
         const ios = this.bucketsByType(host, 'app').filter((id: string) =>
-          id.startsWith('aw-import-screentime')
+          id.startsWith('pantau-import-screentime')
         );
         return [...android, ...ios];
       };

@@ -4,7 +4,7 @@ import { createPinia, setActivePinia, PiniaVuePlugin } from 'pinia';
 import { createTestingPinia } from '@pinia/testing';
 import { createLocalVue, shallowMount } from '@vue/test-utils';
 import { useSettingsStore } from '~/stores/settings';
-import { getClient as getClientImpl } from '~/util/awclient';
+import { getClient as getClientImpl } from '~/util/pantauclient';
 import WorkReportComponent from '~/views/WorkReport.vue';
 import BillingViewComponent from '~/views/BillingView.vue';
 const getClient = getClientImpl as jest.Mock;
@@ -13,7 +13,7 @@ const getClient = getClientImpl as jest.Mock;
 const WorkReport: any = WorkReportComponent;
 const BillingView: any = BillingViewComponent;
 
-jest.mock('~/util/awclient', () => ({ getClient: jest.fn() }));
+jest.mock('~/util/pantauclient', () => ({ getClient: jest.fn() }));
 
 function reportPeriods(dateRange = 'thisWeek') {
   const ctx = { settingsStore: useSettingsStore(), dateRange };

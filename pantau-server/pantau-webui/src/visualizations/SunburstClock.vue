@@ -106,7 +106,7 @@ import moment from 'moment';
 import _ from 'lodash';
 
 export default {
-  name: 'aw-sunburst-clock',
+  name: 'pantau-sunburst-clock',
   props: {
     date: { type: String },
     afkBucketId: { type: String },
@@ -139,7 +139,7 @@ export default {
   methods: {
     todaysEvents: async function (bucket_id) {
       const querystr = [`RETURN = flood(query_bucket("${bucket_id}"));`];
-      const data = await this.$aw.query(
+      const data = await this.$pantau.query(
         [`${this.starttime.format()}/${this.endtime.format()}`],
         querystr
       );

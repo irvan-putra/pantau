@@ -29,7 +29,7 @@ interface StaleWatcher {
 }
 
 export default Vue.extend({
-  name: 'aw-watcher-liveness-banner',
+  name: 'pantau-watcher-liveness-banner',
   props: {
     host: {
       type: String,
@@ -55,10 +55,10 @@ export default Vue.extend({
       const pairs = [
         {
           type: 'window',
-          name: 'aw-watcher-window',
+          name: 'pantau-watcher-window',
           ids: this.bucketsStore.bucketsWindow(this.host),
         },
-        { type: 'afk', name: 'aw-watcher-afk', ids: this.bucketsStore.bucketsAFK(this.host) },
+        { type: 'afk', name: 'pantau-watcher-afk', ids: this.bucketsStore.bucketsAFK(this.host) },
       ];
 
       // Only show banner when at least one core bucket on this host is current.
@@ -114,7 +114,7 @@ export default Vue.extend({
   },
   mounted() {
     try {
-      const saved = JSON.parse(sessionStorage.getItem('aw-watcher-dismissals') || '[]');
+      const saved = JSON.parse(sessionStorage.getItem('pantau-watcher-dismissals') || '[]');
       if (Array.isArray(saved)) this.dismissed = saved.filter(key => typeof key === 'string');
     } catch {
       // Storage may be unavailable; in-memory dismissal still works.
@@ -143,7 +143,7 @@ export default Vue.extend({
     dismiss(type: string) {
       this.dismissed.push(`${this.host}:${type}`);
       try {
-        sessionStorage.setItem('aw-watcher-dismissals', JSON.stringify(this.dismissed));
+        sessionStorage.setItem('pantau-watcher-dismissals', JSON.stringify(this.dismissed));
       } catch {
         // Keep the in-memory dismissal when storage is unavailable.
       }

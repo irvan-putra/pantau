@@ -1,6 +1,6 @@
 <template lang="pug">
 div
-  div.aw-summary-container
+  div.pantau-summary-container
   // Use visibility to make sure elements don't skip when data finishes loading
   div(:style='{"visibility": visible_more ? "visible" : "hidden"}')
     b-button.mt-1.mr-2(v-if="fields && (limit_ < fields.length)", size="sm", variant="outline-secondary", @click="limit_ += 5")
@@ -11,7 +11,7 @@ div
 </template>
 
 <style scoped lang="scss">
-.aw-summary-container > svg {
+.pantau-summary-container > svg {
   border: 1px solid #999;
   border-radius: 0.5em;
 }
@@ -26,7 +26,7 @@ import 'vue-awesome/icons/angle-double-down';
 import 'vue-awesome/icons/angle-double-up';
 
 export default {
-  name: 'aw-summary',
+  name: 'pantau-summary',
   props: {
     fields: Array,
     namefunc: Function,

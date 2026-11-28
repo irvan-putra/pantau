@@ -11,7 +11,7 @@ const baseContext = {
 };
 
 const baseSources = [
-  { bid_afk: 'aw-watcher-afk_hostA', bid_window: 'aw-watcher-window_hostA', bid_browsers: ['b1'] },
+  { bid_afk: 'pantau-watcher-afk_hostA', bid_window: 'pantau-watcher-window_hostA', bid_browsers: ['b1'] },
 ];
 
 const key = (ctx = {}, sources = baseSources) =>
@@ -39,27 +39,27 @@ describe('activeHistoryCacheKey', () => {
       'afk bucket',
       [
         {
-          bid_afk: 'aw-watcher-afk_other',
-          bid_window: 'aw-watcher-window_hostA',
+          bid_afk: 'pantau-watcher-afk_other',
+          bid_window: 'pantau-watcher-window_hostA',
           bid_browsers: ['b1'],
         },
       ],
     ],
     [
       'window bucket',
-      [{ bid_afk: 'aw-watcher-afk_hostA', bid_window: 'other', bid_browsers: ['b1'] }],
+      [{ bid_afk: 'pantau-watcher-afk_hostA', bid_window: 'other', bid_browsers: ['b1'] }],
     ],
     [
       'browser bucket set',
       [
         {
-          bid_afk: 'aw-watcher-afk_hostA',
-          bid_window: 'aw-watcher-window_hostA',
+          bid_afk: 'pantau-watcher-afk_hostA',
+          bid_window: 'pantau-watcher-window_hostA',
           bid_browsers: ['b2'],
         },
       ],
     ],
-    ['added source', [...baseSources, { bid_afk: 'aw-watcher-afk_hostB' }]],
+    ['added source', [...baseSources, { bid_afk: 'pantau-watcher-afk_hostB' }]],
     ['removed source', []],
   ])('a different %s produces a different key', (_label, sources) => {
     expect(key({}, sources as any)).not.toBe(key());
