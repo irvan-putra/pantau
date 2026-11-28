@@ -440,8 +440,8 @@ mod tests {
         ids
     }
 
-    const OWN: &str = "aw-watcher-window_erb-m2";
-    const REEXPORT: &str = "aw-watcher-window_erb-main3-synced-from-erb-main3";
+    const OWN: &str = "pantau-watcher-window_erb-m2";
+    const REEXPORT: &str = "pantau-watcher-window_erb-main3-synced-from-erb-main3";
 
     #[test]
     fn prunes_own_staging_in_both_layouts_and_never_touches_peers() {
@@ -451,7 +451,7 @@ mod tests {
         let peer = root.join("erb-main3").join(PEER).join("test.db");
         staging_db(&own_two_level, &[OWN, REEXPORT], 20);
         staging_db(&own_three_level, &[OWN, REEXPORT], 5);
-        staging_db(&peer, &["aw-watcher-afk_x-synced-from-x"], 5);
+        staging_db(&peer, &["pantau-watcher-afk_x-synced-from-x"], 5);
 
         let (targets, errors) = find_prune_targets(&root, LOCAL).unwrap();
         assert!(errors.is_empty(), "{errors:?}");
@@ -470,7 +470,7 @@ mod tests {
         assert_eq!(bucket_ids(&own_three_level), vec![OWN.to_string()]);
         assert_eq!(
             bucket_ids(&peer),
-            vec!["aw-watcher-afk_x-synced-from-x".to_string()]
+            vec!["pantau-watcher-afk_x-synced-from-x".to_string()]
         );
         let own_info = inspect_sync_db(&own_two_level).unwrap();
         assert_eq!(own_info.event_count, 20, "first-hand events survive");

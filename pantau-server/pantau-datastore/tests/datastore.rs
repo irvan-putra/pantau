@@ -160,8 +160,8 @@ mod datastore_tests {
     #[test]
     fn test_migrate_test_bucket_names_renames_bucket_and_preserves_events() {
         let ds = Datastore::new_in_memory(false);
-        let old_id = "aw-watcher-android-test_phone";
-        let new_id = "aw-watcher-android_phone";
+        let old_id = "pantau-watcher-android-test_phone";
+        let new_id = "pantau-watcher-android_phone";
         create_named_test_bucket(&ds, old_id);
         let event = test_event(Utc::now(), Duration::seconds(30));
         ds.insert_events(old_id, std::slice::from_ref(&event))
@@ -176,8 +176,8 @@ mod datastore_tests {
     #[test]
     fn test_migrate_test_bucket_names_merges_non_overlapping_buckets() {
         let ds = Datastore::new_in_memory(false);
-        let old_id = "aw-watcher-android-test_phone";
-        let new_id = "aw-watcher-android_phone";
+        let old_id = "pantau-watcher-android-test_phone";
+        let new_id = "pantau-watcher-android_phone";
         create_named_test_bucket(&ds, old_id);
         create_named_test_bucket(&ds, new_id);
         let now = Utc::now();
@@ -197,8 +197,8 @@ mod datastore_tests {
     #[test]
     fn test_migrate_test_bucket_names_keeps_overlapping_buckets_separate() {
         let ds = Datastore::new_in_memory(false);
-        let old_id = "aw-watcher-android-test_phone";
-        let new_id = "aw-watcher-android_phone";
+        let old_id = "pantau-watcher-android-test_phone";
+        let new_id = "pantau-watcher-android_phone";
         create_named_test_bucket(&ds, old_id);
         create_named_test_bucket(&ds, new_id);
         let now = Utc::now();
@@ -222,8 +222,8 @@ mod datastore_tests {
     #[test]
     fn test_migrate_test_bucket_names_moves_disjoint_events_when_some_overlap() {
         let ds = Datastore::new_in_memory(false);
-        let old_id = "aw-watcher-android-test_phone";
-        let new_id = "aw-watcher-android_phone";
+        let old_id = "pantau-watcher-android-test_phone";
+        let new_id = "pantau-watcher-android_phone";
         create_named_test_bucket(&ds, old_id);
         create_named_test_bucket(&ds, new_id);
         let now = Utc::now();
@@ -253,8 +253,8 @@ mod datastore_tests {
     #[test]
     fn test_migrate_test_bucket_names_keeps_overlapping_legacy_events_together() {
         let ds = Datastore::new_in_memory(false);
-        let old_id = "aw-watcher-android-test_phone";
-        let new_id = "aw-watcher-android_phone";
+        let old_id = "pantau-watcher-android-test_phone";
+        let new_id = "pantau-watcher-android_phone";
         create_named_test_bucket(&ds, old_id);
         create_named_test_bucket(&ds, new_id);
         let now = Utc::now();
@@ -284,8 +284,8 @@ mod datastore_tests {
         // Strict overlap semantics: a zero-duration legacy event that starts exactly
         // where a destination event starts is inside that event's open interval.
         let ds = Datastore::new_in_memory(false);
-        let old_id = "aw-watcher-android-test_phone";
-        let new_id = "aw-watcher-android_phone";
+        let old_id = "pantau-watcher-android-test_phone";
+        let new_id = "pantau-watcher-android_phone";
         create_named_test_bucket(&ds, old_id);
         create_named_test_bucket(&ds, new_id);
         let now = Utc::now();
@@ -309,8 +309,8 @@ mod datastore_tests {
         // with a couple of years of history and wedged the datastore worker. The
         // sorted sweep must handle six-figure histories in seconds.
         let ds = Datastore::new_in_memory(false);
-        let old_id = "aw-watcher-android-test_phone";
-        let new_id = "aw-watcher-android_phone";
+        let old_id = "pantau-watcher-android-test_phone";
+        let new_id = "pantau-watcher-android_phone";
         create_named_test_bucket(&ds, old_id);
         create_named_test_bucket(&ds, new_id);
         let legacy_count = 100_000;
@@ -363,8 +363,8 @@ mod datastore_tests {
         // Each event starts 1s later and outlives every later start, so the
         // open heap grows to n; scanning it per event would be ~n².
         let ds = Datastore::new_in_memory(false);
-        let old_id = "aw-watcher-android-test_phone";
-        let new_id = "aw-watcher-android_phone";
+        let old_id = "pantau-watcher-android-test_phone";
+        let new_id = "pantau-watcher-android_phone";
         create_named_test_bucket(&ds, old_id);
         create_named_test_bucket(&ds, new_id);
         let n = 20_000;
@@ -395,8 +395,8 @@ mod datastore_tests {
     #[test]
     fn test_migrate_test_bucket_names_merges_interleaved_non_overlapping_events() {
         let ds = Datastore::new_in_memory(false);
-        let old_id = "aw-watcher-android-test_phone";
-        let new_id = "aw-watcher-android_phone";
+        let old_id = "pantau-watcher-android-test_phone";
+        let new_id = "pantau-watcher-android_phone";
         create_named_test_bucket(&ds, old_id);
         create_named_test_bucket(&ds, new_id);
         let now = Utc::now();

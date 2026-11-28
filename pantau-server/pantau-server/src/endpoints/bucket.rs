@@ -45,7 +45,7 @@ pub fn bucket_get(
 /// Create a new bucket
 ///
 /// If hostname is "!local", the hostname and device_id will be set from the server info.
-/// This is useful for watchers which are known/assumed to run locally but might not know their hostname (like aw-watcher-web).
+/// This is useful for watchers which are known/assumed to run locally but might not know their hostname (like pantau-watcher-web).
 #[post("/<bucket_id>", data = "<message>", format = "application/json")]
 pub fn bucket_new(
     bucket_id: &str,

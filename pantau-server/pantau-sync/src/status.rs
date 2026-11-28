@@ -412,9 +412,9 @@ mod tests {
         // be sanitized at build time or legacy imports look "not imported".
         let mut local_buckets = HashMap::new();
         local_buckets.insert(
-            "aw-watcher-window_POCO F8 Ultra-synced-from-POCO F8 Ultra".to_string(),
+            "pantau-watcher-window_POCO F8 Ultra-synced-from-POCO F8 Ultra".to_string(),
             bucket_with_origin(
-                "aw-watcher-window_POCO F8 Ultra-synced-from-POCO F8 Ultra",
+                "pantau-watcher-window_POCO F8 Ultra-synced-from-POCO F8 Ultra",
                 "local-host",
                 Some("POCO F8 Ultra"),
             ),
@@ -566,8 +566,8 @@ mod tests {
     fn build_imported_origins_ignores_buckets_without_origin_markers() {
         let mut local_buckets = HashMap::new();
         local_buckets.insert(
-            "aw-watcher-window".to_string(),
-            bucket_with_origin("aw-watcher-window", "local-host", None),
+            "pantau-watcher-window".to_string(),
+            bucket_with_origin("pantau-watcher-window", "local-host", None),
         );
 
         let imported_origins = build_imported_origins(&local_buckets);

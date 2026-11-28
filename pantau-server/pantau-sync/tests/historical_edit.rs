@@ -99,7 +99,7 @@ fn sync_pull(src: &Datastore, dest: &Datastore) {
 #[test]
 fn historical_title_edit_reaches_staging() {
     let (src, dest) = memory_pair();
-    let bucket = create_bucket(&src, "aw-watcher-android-test", "phone");
+    let bucket = create_bucket(&src, "pantau-watcher-android-test", "phone");
     let t0 = Utc::now() - Duration::hours(2);
     let t1 = t0 + Duration::minutes(30);
     src.insert_events(
@@ -138,7 +138,7 @@ fn historical_title_edit_reaches_staging() {
 #[test]
 fn latest_title_edit_reaches_staging() {
     let (src, dest) = memory_pair();
-    let bucket = create_bucket(&src, "aw-watcher-android-latest", "phone");
+    let bucket = create_bucket(&src, "pantau-watcher-android-latest", "phone");
     let t0 = Utc::now() - Duration::hours(1);
     let t1 = t0 + Duration::minutes(40);
     src.insert_events(
@@ -173,7 +173,7 @@ fn latest_title_edit_reaches_staging() {
 fn historical_title_edit_reaches_peer() {
     let (src, staging) = memory_pair();
     let peer = Datastore::new_in_memory(false);
-    let bucket = create_bucket(&src, "aw-watcher-android-peer", "phone");
+    let bucket = create_bucket(&src, "pantau-watcher-android-peer", "phone");
     let t0 = Utc::now() - Duration::hours(3);
     let t1 = t0 + Duration::hours(1);
     src.insert_events(
@@ -223,7 +223,7 @@ fn same_identity_siblings_survive_noop_sync() {
     // per-source-row pass against a frozen dest snapshot treated every other
     // sibling as stale and deleted them all, including on a no-op second sync.
     let (src, dest) = memory_pair();
-    let bucket = create_bucket(&src, "aw-watcher-android-identity-sib", "phone");
+    let bucket = create_bucket(&src, "pantau-watcher-android-identity-sib", "phone");
     let t0 = Utc::now() - Duration::hours(2);
     let t1 = t0 + Duration::minutes(40);
     src.insert_events(
@@ -253,7 +253,7 @@ fn same_identity_siblings_survive_noop_sync() {
 #[test]
 fn same_identity_sibling_edit_keeps_the_other() {
     let (src, dest) = memory_pair();
-    let bucket = create_bucket(&src, "aw-watcher-android-identity-edit", "phone");
+    let bucket = create_bucket(&src, "pantau-watcher-android-identity-edit", "phone");
     let t0 = Utc::now() - Duration::hours(2);
     let t1 = t0 + Duration::minutes(40);
     src.insert_events(
@@ -310,7 +310,7 @@ fn far_behind_dest_still_copies_post_cursor_backlog() {
     // Reconcile must not load the post-cursor source backlog (end=resume).
     // Those events belong to the bounded incremental copy.
     let (src, dest) = memory_pair();
-    let bucket = create_bucket(&src, "aw-watcher-android-far-behind", "phone");
+    let bucket = create_bucket(&src, "pantau-watcher-android-far-behind", "phone");
     let t_old = Utc::now() - Duration::days(10);
     let t_cursor = t_old + Duration::hours(2);
     src.insert_events(
@@ -352,7 +352,7 @@ fn far_behind_dest_still_copies_post_cursor_backlog() {
 #[test]
 fn same_timestamp_sibling_is_not_clobbered() {
     let (src, dest) = memory_pair();
-    let bucket = create_bucket(&src, "aw-watcher-android-sibling", "phone");
+    let bucket = create_bucket(&src, "pantau-watcher-android-sibling", "phone");
     let t0 = Utc::now() - Duration::hours(2);
     let t1 = t0 + Duration::minutes(40);
     src.insert_events(
@@ -403,7 +403,7 @@ fn same_timestamp_sibling_is_not_clobbered() {
 fn edits_older_than_lookback_are_not_reconciled() {
     // Peak-memory bound: only the 7 days before the resume cursor are compared.
     let (src, dest) = memory_pair();
-    let bucket = create_bucket(&src, "aw-watcher-android-lookback", "phone");
+    let bucket = create_bucket(&src, "pantau-watcher-android-lookback", "phone");
     let t_old = Utc::now() - Duration::days(10);
     let t_new = Utc::now() - Duration::minutes(5);
     src.insert_events(
@@ -434,7 +434,7 @@ fn wiping_destination_reexports_source_edits() {
     // from the beginning. Deleting only the Android SAF mirror does not do this.
     let src = Datastore::new_in_memory(false);
     let dest = Datastore::new_in_memory(false);
-    let bucket = create_bucket(&src, "aw-watcher-android-wipe", "phone");
+    let bucket = create_bucket(&src, "pantau-watcher-android-wipe", "phone");
     let t0 = Utc::now() - Duration::hours(2);
     let t1 = t0 + Duration::minutes(30);
     src.insert_events(

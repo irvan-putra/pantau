@@ -1303,8 +1303,8 @@ impl Datastore {
         }
     }
 
-    /// Migrates all buckets whose name starts with `aw-watcher-android-test` to use
-    /// `aw-watcher-android` instead (e.g. debug-build buckets from older app versions).
+    /// Migrates all buckets whose name starts with `pantau-watcher-android-test` to use
+    /// `pantau-watcher-android` instead (e.g. debug-build buckets from older app versions).
     /// Returns the number of buckets updated.
     pub fn migrate_test_bucket_names(&self) -> Result<usize, DatastoreError> {
         let cmd = Command::MigrateTestBucketNames();
@@ -1335,8 +1335,8 @@ mod sqlite_readonly_uri_tests {
     #[test]
     fn posix_absolute() {
         assert_eq!(
-            sqlite_readonly_uri("/var/lib/activitywatch/peer.db"),
-            "file:/var/lib/activitywatch/peer.db?mode=ro&immutable=1"
+            sqlite_readonly_uri("/var/lib/pantau/peer.db"),
+            "file:/var/lib/pantau/peer.db?mode=ro&immutable=1"
         );
     }
 

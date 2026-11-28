@@ -429,9 +429,9 @@ mod tests {
     fn make_bucket() -> Bucket {
         Bucket {
             bid: None,
-            id: "aw-watcher-window_test-host".to_string(),
+            id: "pantau-watcher-window_test-host".to_string(),
             _type: "currentwindow".to_string(),
-            client: "aw-watcher-window".to_string(),
+            client: "pantau-watcher-window".to_string(),
             hostname: "test-host".to_string(),
             created: Some(Utc::now()),
             data: serde_json::Map::new(),
@@ -469,7 +469,7 @@ mod tests {
         // Line 1 is the header
         let header: serde_json::Value = serde_json::from_str(lines[0]).unwrap();
         assert_eq!(header["v"], 1);
-        assert_eq!(header["bucket_id"], "aw-watcher-window_test-host");
+        assert_eq!(header["bucket_id"], "pantau-watcher-window_test-host");
         assert_eq!(header["generation"], 1);
         assert!(header["replaces"].is_null());
     }

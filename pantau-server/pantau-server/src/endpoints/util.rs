@@ -142,8 +142,8 @@ fn export_filename(
         }
     };
     Ok(match name {
-        Some(id) => content_disposition(&format!("aw-bucket-export_{id}.json")),
-        None => content_disposition("aw-buckets-export.json"),
+        Some(id) => content_disposition(&format!("pantau-bucket-export_{id}.json")),
+        None => content_disposition("pantau-buckets-export.json"),
     })
 }
 
@@ -312,7 +312,7 @@ impl BucketEventsCsvRocket {
                 format!("Failed to create CSV staging file: {err}"),
             )
         })?;
-        let filename = content_disposition(&format!("aw-events-export-{bucket_id}.csv"));
+        let filename = content_disposition(&format!("pantau-events-export-{bucket_id}.csv"));
         Ok(Self {
             datastore: datastore.clone(),
             bucket_id: bucket_id.to_owned(),
@@ -403,20 +403,20 @@ mod tests {
         // Spaces are legal in bucket ids; an unquoted filename= parameter with a
         // space is malformed and clients may drop it.
         assert_eq!(
-            content_disposition("aw-events-export-my bucket.csv"),
-            "attachment; filename=\"aw-events-export-my bucket.csv\""
+            content_disposition("pantau-events-export-my bucket.csv"),
+            "attachment; filename=\"pantau-events-export-my bucket.csv\""
         );
         assert_eq!(
-            content_disposition("aw-buckets-export.json"),
-            "attachment; filename=\"aw-buckets-export.json\""
+            content_disposition("pantau-buckets-export.json"),
+            "attachment; filename=\"pantau-buckets-export.json\""
         );
     }
 
     #[test]
     fn sanitize_header_value_strips_header_metacharacters() {
         assert_eq!(
-            sanitize_header_value("aw-watcher-window_host"),
-            "aw-watcher-window_host"
+            sanitize_header_value("pantau-watcher-window_host"),
+            "pantau-watcher-window_host"
         );
         // CR/LF would split the header; quote/backslash/semicolon would end or
         // re-parameterize the filename value.

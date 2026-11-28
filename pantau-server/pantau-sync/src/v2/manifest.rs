@@ -220,22 +220,22 @@ mod tests {
 
     #[test]
     fn test_bucket_slug_length() {
-        let slug = bucket_slug("aw-watcher-window_my-desktop");
+        let slug = bucket_slug("pantau-watcher-window_my-desktop");
         assert_eq!(slug.len(), 16, "slug must be exactly 16 hex chars");
     }
 
     #[test]
     fn test_bucket_slug_stable() {
         // Same input must always produce the same slug.
-        let s1 = bucket_slug("aw-watcher-window_test");
-        let s2 = bucket_slug("aw-watcher-window_test");
+        let s1 = bucket_slug("pantau-watcher-window_test");
+        let s2 = bucket_slug("pantau-watcher-window_test");
         assert_eq!(s1, s2);
     }
 
     #[test]
     fn test_bucket_slug_distinct() {
-        let s1 = bucket_slug("aw-watcher-window_host-a");
-        let s2 = bucket_slug("aw-watcher-afk_host-a");
+        let s1 = bucket_slug("pantau-watcher-window_host-a");
+        let s2 = bucket_slug("pantau-watcher-afk_host-a");
         assert_ne!(s1, s2);
     }
 
@@ -251,11 +251,11 @@ mod tests {
 
         // Upsert a bucket entry
         m.upsert_bucket(
-            "aw-watcher-window_test-host",
+            "pantau-watcher-window_test-host",
             BucketEntry {
-                slug: bucket_slug("aw-watcher-window_test-host"),
+                slug: bucket_slug("pantau-watcher-window_test-host"),
                 _type: "currentwindow".to_string(),
-                client: "aw-watcher-window".to_string(),
+                client: "pantau-watcher-window".to_string(),
                 hostname: hostname.to_string(),
                 created: None,
                 latest_generation: 1,
@@ -277,7 +277,7 @@ mod tests {
         // Reload and verify
         let m2 = Manifest::load_or_default(dir.path(), device_id, hostname).unwrap();
         assert_eq!(m2.buckets.len(), 1);
-        let entry = m2.buckets.get("aw-watcher-window_test-host").unwrap();
+        let entry = m2.buckets.get("pantau-watcher-window_test-host").unwrap();
         assert_eq!(entry.latest_generation, 1);
         assert_eq!(entry.total_events, 42);
         assert_eq!(entry.segments.len(), 1);

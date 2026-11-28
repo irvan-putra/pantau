@@ -1,23 +1,23 @@
 //! Endpoint scoping for the blanket `moz-extension://` CORS origin.
 //!
 //! Firefox gives every install of every extension its own random origin, so
-//! there is no way to allowlist *only* `aw-watcher-web` up front — hence the
+//! there is no way to allowlist *only* `pantau-watcher-web` up front — hence the
 //! `moz-extension://.*` wildcard in [`crate::endpoints::cors`]. The cost is
 //! that any installed extension can talk to the local API, with no host
 //! permission and therefore no install-time prompt naming ActivityWatch.
 //!
-//! This fairing narrows that blanket trust to the endpoints `aw-watcher-web`
+//! This fairing narrows that blanket trust to the endpoints `pantau-watcher-web`
 //! actually uses:
 //!
 //! - `GET /api/0/info` — hostname/version detection
-//! - `POST /api/0/buckets/aw-watcher-web-<id>` — ensure its web-watcher bucket
-//! - `POST /api/0/buckets/aw-watcher-web-<id>/heartbeat` — heartbeats
+//! - `POST /api/0/buckets/pantau-watcher-web-<id>` — ensure its web-watcher bucket
+//! - `POST /api/0/buckets/pantau-watcher-web-<id>/heartbeat` — heartbeats
 //!
 //! # Accepted limitation
 //!
 //! The bucket prefix is a coarse scope, not an origin-to-bucket ownership
 //! boundary. Any wildcard-matched Firefox extension can still create or send
-//! heartbeats to another existing `aw-watcher-web-*` bucket. This preserves
+//! heartbeats to another existing `pantau-watcher-web-*` bucket. This preserves
 //! the official watcher's zero-configuration flow while blocking writes to
 //! other watcher types; eliminating web-bucket poisoning requires pairing an
 //! extension origin with its bucket in a future protocol.
@@ -155,17 +155,17 @@ fn effective_method(request: &Request) -> Option<Method> {
     }
 }
 
-/// The endpoints `aw-watcher-web` needs, as decoded path segments.
+/// The endpoints `pantau-watcher-web` needs, as decoded path segments.
 ///
 /// The prefix blocks writes to other watcher types, but deliberately does not
-/// bind an extension origin to one `aw-watcher-web-*` bucket. See the accepted
+/// bind an extension origin to one `pantau-watcher-web-*` bucket. See the accepted
 /// limitation in the module documentation.
 fn is_watcher_endpoint(method: Method, segments: &[&str]) -> bool {
     match (method, segments) {
         (Method::Get, ["api", "0", "info"]) => true,
         (Method::Post, ["api", "0", "buckets", bucket_id])
         | (Method::Post, ["api", "0", "buckets", bucket_id, "heartbeat"]) => {
-            bucket_id.starts_with("aw-watcher-web-")
+            bucket_id.starts_with("pantau-watcher-web-")
         }
         _ => false,
     }
@@ -309,7 +309,7 @@ mod tests {
         assert_eq!(res.headers().get_one("Access-Control-Allow-Methods"), None);
     }
 
-    /// Everything aw-watcher-web needs must keep working, unchanged.
+    /// Everything pantau-watcher-web needs must keep working, unchanged.
     #[test]
     fn test_watcher_endpoints_still_allowed() {
         let client = client();
@@ -323,17 +323,17 @@ mod tests {
         assert_eq!(allow_origin(&res).as_deref(), Some(EXT_ORIGIN));
 
         let res = client
-            .post("/api/0/buckets/aw-watcher-web-firefox_testhost")
+            .post("/api/0/buckets/pantau-watcher-web-firefox_testhost")
             .header(ContentType::JSON)
             .header(Header::new("Host", "localhost:5600"))
             .header(Header::new("Origin", EXT_ORIGIN))
-            .body(r#"{"type":"web.tab.current","client":"aw-client-web","hostname":"testhost"}"#)
+            .body(r#"{"type":"web.tab.current","client":"pantau-client-web","hostname":"testhost"}"#)
             .dispatch();
         assert_ne!(res.status(), Status::Forbidden, "ensureBucket blocked");
         assert_eq!(allow_origin(&res).as_deref(), Some(EXT_ORIGIN));
 
         let res = client
-            .post("/api/0/buckets/aw-watcher-web-firefox_testhost/heartbeat?pulsetime=60")
+            .post("/api/0/buckets/pantau-watcher-web-firefox_testhost/heartbeat?pulsetime=60")
             .header(ContentType::JSON)
             .header(Header::new("Host", "localhost:5600"))
             .header(Header::new("Origin", EXT_ORIGIN))
@@ -355,17 +355,17 @@ mod tests {
         let client = client();
 
         let res = client
-            .post("/api/0/buckets/aw-watcher-window_testhost")
+            .post("/api/0/buckets/pantau-watcher-window_testhost")
             .header(ContentType::JSON)
             .header(Header::new("Host", "localhost:5600"))
             .header(Header::new("Origin", EXT_ORIGIN))
-            .body(r#"{"type":"currentwindow","client":"aw-client","hostname":"testhost"}"#)
+            .body(r#"{"type":"currentwindow","client":"pantau-client","hostname":"testhost"}"#)
             .dispatch();
         assert_eq!(res.status(), Status::Forbidden, "foreign bucket created");
         assert_eq!(allow_origin(&res), None);
 
         let res = client
-            .post("/api/0/buckets/aw-watcher-window_testhost/heartbeat?pulsetime=60")
+            .post("/api/0/buckets/pantau-watcher-window_testhost/heartbeat?pulsetime=60")
             .header(ContentType::JSON)
             .header(Header::new("Host", "localhost:5600"))
             .header(Header::new("Origin", EXT_ORIGIN))
@@ -378,13 +378,13 @@ mod tests {
         assert_eq!(allow_origin(&res), None);
     }
 
-    /// Preflight for a watcher endpoint must still succeed — aw-client-js
+    /// Preflight for a watcher endpoint must still succeed — pantau-client-js
     /// sends JSON, which is always preflighted.
     #[test]
     fn test_watcher_preflight_still_allowed() {
         let client = client();
         let res = client
-            .options("/api/0/buckets/aw-watcher-web-firefox_testhost/heartbeat")
+            .options("/api/0/buckets/pantau-watcher-web-firefox_testhost/heartbeat")
             .header(Header::new("Host", "localhost:5600"))
             .header(Header::new("Origin", EXT_ORIGIN))
             .header(Header::new("Access-Control-Request-Method", "POST"))
@@ -403,14 +403,14 @@ mod tests {
         let client = client();
 
         let res = client
-            .delete("/api/0/buckets/aw-watcher-web-firefox_testhost")
+            .delete("/api/0/buckets/pantau-watcher-web-firefox_testhost")
             .header(Header::new("Host", "localhost:5600"))
             .header(Header::new("Origin", EXT_ORIGIN))
             .dispatch();
         assert_eq!(res.status(), Status::Forbidden, "bucket deletable");
 
         let res = client
-            .get("/api/0/buckets/aw-watcher-web-firefox_testhost/events")
+            .get("/api/0/buckets/pantau-watcher-web-firefox_testhost/events")
             .header(Header::new("Host", "localhost:5600"))
             .header(Header::new("Origin", EXT_ORIGIN))
             .dispatch();

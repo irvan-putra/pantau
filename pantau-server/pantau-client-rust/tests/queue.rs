@@ -314,10 +314,10 @@ fn reopening_skips_delivered_and_partial_lines() {
 
 #[test]
 fn default_queue_path_separates_testing() {
-    let prod = pantau_client_rust::queue::default_queue_path("aw-watcher-x", false).unwrap();
-    let testing = pantau_client_rust::queue::default_queue_path("aw-watcher-x", true).unwrap();
-    assert!(prod.ends_with("aw-client/queued/aw-watcher-x.v1.jsonl"));
-    assert!(testing.ends_with("aw-client/queued/aw-watcher-x-testing.v1.jsonl"));
+    let prod = pantau_client_rust::queue::default_queue_path("pantau-watcher-x", false).unwrap();
+    let testing = pantau_client_rust::queue::default_queue_path("pantau-watcher-x", true).unwrap();
+    assert!(prod.ends_with("pantau-client/queued/pantau-watcher-x.v1.jsonl"));
+    assert!(testing.ends_with("pantau-client/queued/pantau-watcher-x-testing.v1.jsonl"));
 }
 
 #[test]

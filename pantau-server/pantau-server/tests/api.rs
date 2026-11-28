@@ -54,7 +54,7 @@ mod api_tests {
             assert_eq!(response.content_type(), Some(ContentType::JSON));
             assert_eq!(
                 response.headers().get_one("Content-Disposition"),
-                Some("attachment; filename=\"aw-bucket-export_live.json\"")
+                Some("attachment; filename=\"pantau-bucket-export_live.json\"")
             );
             let body: Value = serde_json::from_str(&response.into_string().unwrap()).unwrap();
             assert_eq!(
@@ -83,7 +83,7 @@ mod api_tests {
         assert_eq!(response.content_type(), Some(ContentType::JSON));
         assert_eq!(
             response.headers().get_one("Content-Disposition"),
-            Some("attachment; filename=\"aw-buckets-export.json\"")
+            Some("attachment; filename=\"pantau-buckets-export.json\"")
         );
         let body: Value = serde_json::from_str(&response.into_string().unwrap()).unwrap();
         assert_eq!(body["buckets"], json!({}));
@@ -173,7 +173,7 @@ mod api_tests {
         );
         assert_eq!(
             response.headers().get_one("Content-Disposition"),
-            Some("attachment; filename=\"aw-events-export-testbucket.csv\"")
+            Some("attachment; filename=\"pantau-events-export-testbucket.csv\"")
         );
         let body = response.into_string().unwrap();
         // Header row
@@ -841,9 +841,9 @@ mod api_tests {
             .header(ContentType::JSON)
             .header(host.clone())
             .body(
-                r#"{"buckets":{"aw-watcher-window_test":{
-                    "id":"aw-watcher-window_test","type":"currentwindow",
-                    "client":"aw-watcher-window","hostname":"test",
+                r#"{"buckets":{"pantau-watcher-window_test":{
+                    "id":"pantau-watcher-window_test","type":"currentwindow",
+                    "client":"pantau-watcher-window","hostname":"test",
                     "events":[
                         {"timestamp":"2001-01-01T00:00:00Z","duration":1.0,
                          "data":{"title":"my secret file","app":"Firefox"}},
@@ -856,7 +856,7 @@ mod api_tests {
         assert_eq!(res.status(), rocket::http::Status::Ok);
 
         let res = client
-            .get("/api/0/buckets/aw-watcher-window_test/events")
+            .get("/api/0/buckets/pantau-watcher-window_test/events")
             .header(host)
             .dispatch();
         let events: Vec<serde_json::Value> =
@@ -893,7 +893,7 @@ mod api_tests {
                 .body(
                     r#"{"buckets":{"redact-b":{
                         "id":"redact-b","type":"currentwindow",
-                        "client":"aw-watcher-window","hostname":"test",
+                        "client":"pantau-watcher-window","hostname":"test",
                         "events":[
                             {"id":42,"timestamp":"2001-01-01T00:00:00Z","duration":1.0,
                              "data":{"title":"my secret file","app":"Firefox"}},
@@ -941,7 +941,7 @@ mod api_tests {
                 .body(format!(
                     r#"{{"buckets":{{"stale-b":{{
                         "id":"stale-b","type":"currentwindow",
-                        "client":"aw-watcher-window","hostname":"test",
+                        "client":"pantau-watcher-window","hostname":"test",
                         "events":[
                             {{"id":{id},"timestamp":"2001-01-01T00:00:00Z","duration":{duration},
                              "data":{{"title":"my secret file","app":"Firefox"}}}}

@@ -23,8 +23,8 @@
 //!         filter_afk: true,
 //!         include_audible: true,
 //!     },
-//!     bid_window: "aw-watcher-window_example".to_string(),
-//!     bid_afk: "aw-watcher-afk_example".to_string(),
+//!     bid_window: "pantau-watcher-window_example".to_string(),
+//!     bid_afk: "pantau-watcher-afk_example".to_string(),
 //!     always_active_pattern: None,
 //! };
 //!
@@ -430,8 +430,8 @@ mod tests {
                 filter_afk: true,
                 include_audible: true,
             },
-            bid_window: "aw-watcher-window_".to_string(),
-            bid_afk: "aw-watcher-afk_".to_string(),
+            bid_window: "pantau-watcher-window_".to_string(),
+            bid_afk: "pantau-watcher-afk_".to_string(),
             always_active_pattern: None,
         };
 

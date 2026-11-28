@@ -1562,7 +1562,7 @@ mod scan_tests {
                     data TEXT NOT NULL
                 );
                 INSERT INTO buckets (name, type, client, hostname, created, data)
-                    VALUES ('aw-watcher-android', 'currentwindow', 'aw-android',
+                    VALUES ('pantau-watcher-android', 'currentwindow', 'aw-android',
                             'POCO F8 Ultra', '2021-01-01T00:00:00Z', '{}');
                 INSERT INTO events (bucketrow, starttime, endtime, data)
                     VALUES (1, 1000000000, 2000000000, '{}');",

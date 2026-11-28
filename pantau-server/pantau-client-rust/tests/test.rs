@@ -51,7 +51,7 @@ mod test {
             } else {
                 dirs::config_dir()
             })?
-            .join("activitywatch")
+            .join("pantau")
             .join("pantau-server"),
         )
     }
@@ -161,7 +161,7 @@ mod test {
             std::process::id(),
             unique
         ));
-        let config_dir = config_home.join("activitywatch").join("pantau-server");
+        let config_dir = config_home.join("pantau").join("pantau-server");
         fs::create_dir_all(&config_dir).unwrap();
 
         let mut content = format!("port = {port}\n");
@@ -400,10 +400,10 @@ RETURN = events;",
             std::process::id(),
             unique
         ));
-        let config_dir = config_home.join("activitywatch").join("aw-client");
+        let config_dir = config_home.join("pantau").join("pantau-client");
         fs::create_dir_all(&config_dir).unwrap();
         fs::write(
-            config_dir.join("aw-client.toml"),
+            config_dir.join("pantau-client.toml"),
             "[server]\nport = \"5701\"\n[server-testing]\nhostname = \"localhost\"\nport = 5702\n",
         )
         .unwrap();

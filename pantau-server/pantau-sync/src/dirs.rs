@@ -47,7 +47,7 @@ pub fn get_config_dir() -> Result<PathBuf, Box<dyn Error>> {
     Ok(pantau_server::dirs::module_dir(
         root,
         &pantau_server::dirs::appname(),
-        "aw-sync",
+        "pantau-sync",
     ))
 }
 
@@ -63,7 +63,7 @@ pub fn config_dir_path() -> Result<PathBuf, Box<dyn Error>> {
     Ok(pantau_server::dirs::module_dir_readonly(
         root,
         &pantau_server::dirs::appname(),
-        "aw-sync",
+        "pantau-sync",
     ))
 }
 
@@ -155,7 +155,7 @@ pub fn get_server_config_path(testing: bool) -> Result<PathBuf, ()> {
         profile
     };
     let filename = pantau_server::config::config_filename(effective);
-    // Desktop: honour profile isolation (`activitywatch-<profile>/aw-server-rust`).
+    // Desktop: honour profile isolation (`pantau-<profile>/pantau-server`).
     // Android: stay on filesDir — sibling XDG roots do not exist there, and
     // master already reads this path for the embedded server's api_key (#666).
     #[cfg(not(target_os = "android"))]
@@ -164,11 +164,11 @@ pub fn get_server_config_path(testing: bool) -> Result<PathBuf, ()> {
         // Windows this is the v0.14.0 Roaming dir while that still holds the
         // server's data (before the server migrated it, or if migration
         // failed and the server keeps using it), so both read the same file.
-        // aw-sync never moves the server's files.
+        // pantau-sync never moves the server's files.
         let dir = pantau_server::dirs::module_dir_readonly(
             pantau_server::dirs::user_config_root().ok_or(())?,
             &pantau_server::dirs::appname_for(effective),
-            "aw-server-rust",
+            "pantau-server",
         );
         Ok(dir.join(filename))
     }
@@ -234,7 +234,7 @@ mod tests {
         use pantau_server::dirs::appname_for_in;
         use std::fs;
         let root = std::env::temp_dir().join(format!(
-            "aw-sync-profile-tests-{}",
+            "pantau-sync-profile-tests-{}",
             crate::util::unique_test_suffix(),
         ));
         let data = root.join("data");
@@ -248,10 +248,10 @@ mod tests {
         let testing_app = appname_for_in("testing", &data, &config, &cache);
         let research_app = appname_for_in("research", &data, &config, &cache);
 
-        assert_eq!(default_app, "activitywatch");
+        assert_eq!(default_app, "pantau");
         // Fresh setup: testing is a sibling root, not the shared one.
-        assert_eq!(testing_app, "activitywatch-testing");
-        assert_eq!(research_app, "activitywatch-research");
+        assert_eq!(testing_app, "pantau-testing");
+        assert_eq!(research_app, "pantau-research");
         assert_ne!(testing_app, default_app);
         assert_ne!(research_app, default_app);
         let _ = fs::remove_dir_all(root);
@@ -265,7 +265,7 @@ mod tests {
         let server = pantau_server::dirs::get_config_dir().unwrap();
         assert_eq!(
             config_dir_path().unwrap(),
-            server.parent().unwrap().join("aw-sync")
+            server.parent().unwrap().join("pantau-sync")
         );
         assert_eq!(
             get_server_config_path(false).unwrap(),
@@ -360,7 +360,7 @@ mod tests {
     #[cfg(not(target_os = "android"))]
     fn temp_sync_config_dir(label: &str) -> PathBuf {
         std::env::temp_dir().join(format!(
-            "aw-sync-config-tests-{label}-{}",
+            "pantau-sync-config-tests-{label}-{}",
             crate::util::unique_test_suffix(),
         ))
     }

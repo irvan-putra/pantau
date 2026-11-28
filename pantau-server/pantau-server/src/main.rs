@@ -503,7 +503,7 @@ async fn main() -> Result<(), rocket::Error> {
     info!("Using DB at path {:?}", db_path);
 
     let asset_path = opts.webpath.map(PathBuf::from);
-    info!("Using aw-webui assets at path {:?}", asset_path);
+    info!("Using pantau-webui assets at path {:?}", asset_path);
 
     // Only use legacy import if opts.dbpath is not set and this is the
     // default profile (the python database it reads is the default one, so a

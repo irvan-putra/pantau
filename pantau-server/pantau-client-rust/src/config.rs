@@ -1,6 +1,6 @@
-//! Client configuration shared with aw-client-python.
+//! Client configuration shared with pantau-client-python.
 //!
-//! Both clients read `aw-client.toml` from the `aw-client` directory under the
+//! Both clients read `pantau-client.toml` from the `pantau-client` directory under the
 //! ActivityWatch config directory:
 //!
 //! ```toml
@@ -26,7 +26,7 @@ use std::path::PathBuf;
 
 const DEFAULT_HOSTNAME: &str = "127.0.0.1";
 
-/// Settings for one profile (`testing` or not) of `aw-client.toml`.
+/// Settings for one profile (`testing` or not) of `pantau-client.toml`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ClientConfig {
     pub hostname: String,
@@ -46,16 +46,16 @@ impl ClientConfig {
     }
 }
 
-/// Path of `aw-client.toml`, matching aw-core's `get_config_dir("aw-client")`, which
-/// uses platformdirs' `user_config_dir("activitywatch")`.
+/// Path of `pantau-client.toml`, matching aw-core's `get_config_dir("pantau-client")`, which
+/// uses platformdirs' `user_config_dir("pantau")`.
 pub fn config_path() -> Option<PathBuf> {
     #[cfg(target_os = "windows")]
     let root = dirs::data_local_dir()?
-        .join("activitywatch")
-        .join("activitywatch");
+        .join("pantau")
+        .join("pantau");
     #[cfg(not(target_os = "windows"))]
-    let root = dirs::config_dir()?.join("activitywatch");
-    Some(root.join("aw-client").join("aw-client.toml"))
+    let root = dirs::config_dir()?.join("pantau");
+    Some(root.join("pantau-client").join("pantau-client.toml"))
 }
 
 /// Load the config for the `testing` or production profile from [`config_path`].
@@ -82,7 +82,7 @@ pub fn load_config(testing: bool) -> ClientConfig {
     })
 }
 
-/// Parse `aw-client.toml` contents for one profile, filling unset values with defaults.
+/// Parse `pantau-client.toml` contents for one profile, filling unset values with defaults.
 pub fn parse_config(raw: &str, testing: bool) -> Result<ClientConfig, String> {
     let table: toml::Table = raw.parse().map_err(|err| format!("{err}"))?;
     let (server_key, client_key) = if testing {
@@ -224,6 +224,6 @@ commit_interval = 5
     #[test]
     fn config_path_is_under_activitywatch() {
         let path = config_path().unwrap();
-        assert!(path.ends_with("activitywatch/aw-client/aw-client.toml"));
+        assert!(path.ends_with("pantau/pantau-client/pantau-client.toml"));
     }
 }

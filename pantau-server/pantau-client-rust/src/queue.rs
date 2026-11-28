@@ -1,4 +1,4 @@
-//! Offline request queue, the counterpart of `RequestQueue` in aw-client-python.
+//! Offline request queue, the counterpart of `RequestQueue` in pantau-client-python.
 //!
 //! Heartbeats sent through a [`RequestQueue`] are written to a file and delivered by a
 //! background thread, so a watcher keeps recording while the server is down or
@@ -231,20 +231,20 @@ impl std::fmt::Debug for RequestQueue {
     }
 }
 
-/// Default queue file for a client, under the aw-client data directory (the one
-/// aw-core's `get_data_dir("aw-client")` returns): `queued/<name>[-testing].v1.jsonl`.
+/// Default queue file for a client, under the pantau-client data directory (the one
+/// aw-core's `get_data_dir("pantau-client")` returns): `queued/<name>[-testing].v1.jsonl`.
 pub fn default_queue_path(client_name: &str, testing: bool) -> Option<PathBuf> {
     #[cfg(target_os = "windows")]
     let root = dirs::data_local_dir()?
-        .join("activitywatch")
-        .join("activitywatch");
+        .join("pantau")
+        .join("pantau");
     #[cfg(not(target_os = "windows"))]
-    let root = dirs::data_dir()?.join("activitywatch");
+    let root = dirs::data_dir()?.join("pantau");
     let file = format!(
         "{client_name}{}.v{QUEUE_VERSION}.jsonl",
         if testing { "-testing" } else { "" }
     );
-    Some(root.join("aw-client").join("queued").join(file))
+    Some(root.join("pantau-client").join("queued").join(file))
 }
 
 impl RequestQueue {
@@ -286,7 +286,7 @@ impl RequestQueue {
         });
         let worker_shared = Arc::clone(&shared);
         let worker = std::thread::Builder::new()
-            .name(format!("aw-client-queue-{}", transport.name))
+            .name(format!("pantau-client-queue-{}", transport.name))
             .spawn(move || run_worker(worker_shared, transport))?;
         Ok(RequestQueue {
             shared,
@@ -403,7 +403,7 @@ impl RequestQueue {
         self.shared.notify(state);
         if let Some(worker) = self.worker.take() {
             if worker.join().is_err() {
-                log::error!("aw-client request queue worker panicked");
+                log::error!("pantau-client request queue worker panicked");
             }
         }
     }
@@ -474,7 +474,7 @@ fn run_worker(shared: Arc<Shared>, transport: Transport) {
     {
         Ok(runtime) => runtime,
         Err(err) => {
-            log::error!("aw-client request queue could not start a runtime: {err}");
+            log::error!("pantau-client request queue could not start a runtime: {err}");
             return;
         }
     };

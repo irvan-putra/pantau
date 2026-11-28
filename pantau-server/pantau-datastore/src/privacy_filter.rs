@@ -21,7 +21,7 @@ pub enum PrivacyFilterAction {
 pub struct PrivacyFilterRule {
     /// If true, this rule is active
     pub enabled: bool,
-    /// Only apply to buckets whose ID starts with this prefix (e.g. "aw-watcher-window")
+    /// Only apply to buckets whose ID starts with this prefix (e.g. "pantau-watcher-window")
     pub bucket_prefix: Option<String>,
     /// Dotted path to the event data field to check (e.g. "title")
     pub field: Option<String>,
@@ -118,7 +118,7 @@ impl PrivacyFilterEngine {
         let rules = vec![
             PrivacyFilterRule {
                 enabled: true,
-                bucket_prefix: Some("aw-watcher-window".to_string()),
+                bucket_prefix: Some("pantau-watcher-window".to_string()),
                 field: Some("title".to_string()),
                 pattern: r"(?i)(private browsing|incognito)".to_string(),
                 action: PrivacyFilterAction::Drop,
@@ -127,7 +127,7 @@ impl PrivacyFilterEngine {
             },
             PrivacyFilterRule {
                 enabled: true,
-                bucket_prefix: Some("aw-watcher-window".to_string()),
+                bucket_prefix: Some("pantau-watcher-window".to_string()),
                 field: Some("title".to_string()),
                 pattern: r"(?i).*banking.*".to_string(),
                 action: PrivacyFilterAction::Redact,
@@ -261,7 +261,7 @@ mod tests {
         let engine = PrivacyFilterEngine::with_defaults();
         let event = test_event("Private Browsing - Mozilla Firefox");
         let rule = &engine.rules[0];
-        assert!(rule.matches("aw-watcher-window", &event));
+        assert!(rule.matches("pantau-watcher-window", &event));
     }
 
     #[test]
@@ -269,7 +269,7 @@ mod tests {
         let engine = PrivacyFilterEngine::with_defaults();
         let event = test_event("GitHub - Mozilla Firefox");
         let rule = &engine.rules[0];
-        assert!(!rule.matches("aw-watcher-window", &event));
+        assert!(!rule.matches("pantau-watcher-window", &event));
     }
 
     #[test]
@@ -277,7 +277,7 @@ mod tests {
         let engine = PrivacyFilterEngine::with_defaults();
         let mut event = test_event("Online Banking - My Account Balance");
         let rule = &engine.rules[1];
-        assert!(rule.matches("aw-watcher-window", &event));
+        assert!(rule.matches("pantau-watcher-window", &event));
         let result = rule.apply(&mut event);
         assert!(result.is_some());
         assert_eq!(
@@ -290,7 +290,7 @@ mod tests {
     fn test_bucket_scoping() {
         let rule = PrivacyFilterRule {
             enabled: true,
-            bucket_prefix: Some("aw-watcher-window".to_string()),
+            bucket_prefix: Some("pantau-watcher-window".to_string()),
             field: Some("title".to_string()),
             pattern: r"(?i)(private browsing|incognito)".to_string(),
             action: PrivacyFilterAction::Drop,
@@ -298,15 +298,15 @@ mod tests {
             regex_cache: OnceLock::new(),
         };
         let event = test_event("Private Browsing - Mozilla Firefox");
-        assert!(rule.matches("aw-watcher-window", &event));
-        assert!(!rule.matches("aw-watcher-afk", &event));
+        assert!(rule.matches("pantau-watcher-window", &event));
+        assert!(!rule.matches("pantau-watcher-afk", &event));
     }
 
     #[test]
     fn test_disabled_rule() {
         let rule = PrivacyFilterRule {
             enabled: false,
-            bucket_prefix: Some("aw-watcher-window".to_string()),
+            bucket_prefix: Some("pantau-watcher-window".to_string()),
             field: Some("title".to_string()),
             pattern: ".*".to_string(),
             action: PrivacyFilterAction::Drop,
@@ -314,14 +314,14 @@ mod tests {
             regex_cache: OnceLock::new(),
         };
         let event = test_event("Anything at all");
-        assert!(!rule.matches("aw-watcher-window", &event));
+        assert!(!rule.matches("pantau-watcher-window", &event));
     }
 
     #[test]
     fn test_invalid_regex_no_panic() {
         let rule = PrivacyFilterRule {
             enabled: true,
-            bucket_prefix: Some("aw-watcher-window".to_string()),
+            bucket_prefix: Some("pantau-watcher-window".to_string()),
             field: Some("title".to_string()),
             pattern: r"[invalid".to_string(),
             action: PrivacyFilterAction::Drop,
@@ -329,7 +329,7 @@ mod tests {
             regex_cache: OnceLock::new(),
         };
         let event = test_event("test");
-        assert!(!rule.matches("aw-watcher-window", &event));
+        assert!(!rule.matches("pantau-watcher-window", &event));
     }
 
     #[test]
