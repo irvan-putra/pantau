@@ -88,9 +88,9 @@ jobs:
         JKS_STOREPASS: ${{ secrets.PANTAU_JKS_STOREPASS }}
         JKS_KEYPASS: ${{ secrets.PANTAU_JKS_KEYPASS }}
         JKS_ALIAS: pantau
-      run: make dist/aw-android.apk
+      run: make dist/pantau.apk
     - name: Rename APK
-      run: cp dist/aw-android.apk "dist/pantau-${{ env.PANTAU_TAG }}.apk"
+      run: cp dist/pantau.apk "dist/pantau-${{ env.PANTAU_TAG }}.apk"
     - name: Publish GitHub pre-release
       uses: softprops/action-gh-release@v2
       with:

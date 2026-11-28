@@ -23,31 +23,31 @@ BUNDLETOOL := java -jar ~/Downloads/bundletool-all-1.15.5.jar
 all: pantau-server
 build: all
 # builds an app bundle, puts it in dist
-build-bundle: dist/aw-android.aab
+build-bundle: dist/pantau.aab
 
 # builds a complete, signed apk, puts it in dist
-build-apk: dist/aw-android.apk
+build-apk: dist/pantau.apk
 
 # Attempts at working with bundletool to build device-specific APKs
-# See: https://github.com/ActivityWatch/aw-android/issues/61
-dist/aw-android.apks:
-	rm -rf dist/aw-android.apks
+# See: upstream issue https://github.com/ActivityWatch/aw-android/issues/61
+dist/pantau.apks:
+	rm -rf dist/pantau.apks
 	$(BUNDLETOOL) \
-		build-apks --bundle=dist/aw-android.aab --output=dist/aw-android.apks
+		build-apks --bundle=dist/pantau.aab --output=dist/pantau.apks
 
 # Extracts device-specific APKs from the apks bundle
 build-device-specific-apks:
-	@# For distributable per-ABI APKs, use build-apk-per-abi instead (aw-android#61).
+	@# For distributable per-ABI APKs, use build-apk-per-abi instead (upstream aw-android#61).
 	$(BUNDLETOOL) \
 		extract-apks \
-		--apks=dist/aw-android.apks \
+		--apks=dist/pantau.apks \
 		--output-dir=dist/splits/arm64 \
 		--device-spec=scripts/device-arm64.json
 
 # Useful for inspecting the contents of the apks
-unzip-apks: dist/aw-android.apks
+unzip-apks: dist/pantau.apks
 	rm -rf dist/apks
-	unzip -o dist/aw-android.apks -d dist/apks
+	unzip -o dist/pantau.apks -d dist/apks
 
 # builds debug and test apks (unsigned)
 build-apk-debug: $(APKDIR)/standard/debug/mobile-standard-debug.apk $(APKDIR)/androidTest/standard/debug/mobile-standard-debug-androidTest.apk
@@ -115,7 +115,7 @@ $(AABDIR)/standard$(RELEASE_TYPE_CAPS)/mobile-standard-$(RELEASE_TYPE).aab:
 	tree $(AABDIR)
 
 # Signed release bundle
-dist/aw-android.aab: $(AABDIR)/standard$(RELEASE_TYPE_CAPS)/mobile-standard-$(RELEASE_TYPE).aab
+dist/pantau.aab: $(AABDIR)/standard$(RELEASE_TYPE_CAPS)/mobile-standard-$(RELEASE_TYPE).aab
 	mkdir -p dist
 	@# Only sign if we have key secrets set ($JKS_KEYPASS and $JKS_STOREPASS)
 ifneq ($(HAS_SECRETS), true)
@@ -126,7 +126,7 @@ else
 endif
 
 # Signed release APK
-dist/aw-android.apk: $(APKDIR)/standard/$(RELEASE_TYPE)/mobile-standard-$(RELEASE_TYPE_UNSIGNED).apk
+dist/pantau.apk: $(APKDIR)/standard/$(RELEASE_TYPE)/mobile-standard-$(RELEASE_TYPE_UNSIGNED).apk
 	mkdir -p dist
 	@# Only sign if we have key secrets set ($JKS_KEYPASS and $JKS_STOREPASS)
 ifneq ($(HAS_SECRETS), true)
@@ -136,11 +136,11 @@ else
 	./scripts/sign_apk.sh $< $@
 endif
 
-# Per-ABI APKs, e.g. dist/aw-android-arm64-v8a.apk (aw-android#61).
+# Per-ABI APKs, e.g. dist/pantau-arm64-v8a.apk (upstream aw-android#61).
 # The universal APK carries native libs for every ABI, which puts it well over
 # 200MB. Each per-ABI APK is the same APK with the other ABIs' lib/ dirs (and
 # any stale v1 signature files listing them) removed, then signed the same way
-# as dist/aw-android.apk. With no release secrets a *debug* build is re-signed
+# as dist/pantau.apk. With no release secrets a *debug* build is re-signed
 # with the debug keystore instead: Gradle signed it before we rewrote the
 # archive, and a signature that no longer verifies cannot be installed.
 # ABIs are read from the APK itself, so debug builds (abiFilters) only yield
@@ -149,13 +149,13 @@ build-apk-per-abi: $(APKDIR)/standard/$(RELEASE_TYPE)/mobile-standard-$(RELEASE_
 	mkdir -p dist
 	@# Per-ABI outputs from an earlier build would otherwise survive a debug
 	@# build that only covers abiFilters, leaving two builds mixed in dist/.
-	@# The universal dist/aw-android.apk is spelled differently and stays.
-	rm -f dist/aw-android-*.apk
+	@# The universal dist/pantau.apk is spelled differently and stays.
+	rm -f dist/pantau-*.apk
 	@set -ef; \
 	abis=$$(unzip -Z1 $< 'lib/*' | cut -d/ -f2 | grep -v '^$$' | sort -u); \
 	if [ -z "$$abis" ]; then echo "No native libs found in $<"; exit 1; fi; \
 	for abi in $$abis; do \
-		out=dist/aw-android-$$abi.apk; tmp=dist/aw-android-$$abi.unsigned.apk; \
+		out=dist/pantau-$$abi.apk; tmp=dist/pantau-$$abi.unsigned.apk; \
 		cp $< $$tmp; \
 		others=$$(for a in $$abis; do [ "$$a" = "$$abi" ] || echo "lib/$$a/*"; done); \
 		if [ -n "$$others" ]; then \

@@ -7,7 +7,7 @@
 # Gradle already signed the debug APK with the debug keystore, and dropping the
 # other ABIs' lib/ entries rewrites the archive, which voids that signature. An
 # APK whose signature no longer verifies cannot be installed, so it has to be
-# re-signed (aw-android#308 review).
+# re-signed (upstream aw-android#308 review).
 #
 # Usage: sign_apk_debug.sh <input.apk> <output.apk> [reference.apk]
 #

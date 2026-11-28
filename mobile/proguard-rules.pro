@@ -22,10 +22,10 @@
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,Exceptions
 
 # ---------------------------------------------------------------------------
-# JNI: aw-server-rust (libaw_server.so)
+# JNI: pantau-server (libaw_server.so)
 # ---------------------------------------------------------------------------
 # The native symbols are Java_net_activitywatch_android_RustInterface_<method>
-# and Java_net_activitywatch_android_SyncInterface_<method> (aw-server-rust:
+# and Java_net_activitywatch_android_SyncInterface_<method> (pantau-server:
 # aw-server/src/android/mod.rs, aw-sync/src/android.rs). Both the *class* name
 # and the *method* name are encoded in the symbol, so neither may be renamed —
 # the `-keep class ... { native <methods>; }` form pins both.
@@ -47,9 +47,9 @@
 }
 
 # ---------------------------------------------------------------------------
-# WebView bridge (aw-webui -> app)
+# WebView bridge (pantau-webui -> app)
 # ---------------------------------------------------------------------------
-# aw-webui calls window.Android.beginExport/appendExport/finishExport/
+# pantau-webui calls window.Android.beginExport/appendExport/finishExport/
 # downloadCSV/downloadJSON by name (WebAppInterface in fragments/WebUIFragment.kt,
 # bound via addJavascriptInterface(..., "Android")). The class itself may be
 # renamed; the annotated methods may not.

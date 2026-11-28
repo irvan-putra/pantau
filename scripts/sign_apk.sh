@@ -44,7 +44,7 @@ fi
 # Using jarsigner for AABs since apksigner doesn't support them
 if [[ $input == *.apk ]]; then
     apksigner=$(find $ANDROID_HOME/build-tools -name "apksigner" -print | head -n 1)
-    $apksigner sign --ks android.jks --ks-key-alias "${JKS_ALIAS:-activitywatch}" \
+    $apksigner sign --ks android.jks --ks-key-alias "${JKS_ALIAS:-pantau}" \
         --ks-pass env:JKS_STOREPASS --key-pass env:JKS_KEYPASS \
         $input
 
@@ -55,7 +55,7 @@ if [[ $input == *.aab ]]; then
     jarsigner -verbose \
         -keystore android.jks \
         -storepass $JKS_STOREPASS -keypass $JKS_KEYPASS \
-        $input activitywatch
+        $input ${JKS_ALIAS:-pantau}
 fi
 
 # Move to output destination
