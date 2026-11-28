@@ -10,17 +10,17 @@ div
   div(v-if="vis_method == 'timeline'")
     vis-timeline(:buckets="[{'id': 'search', 'type': 'search', 'events': events}]")
   div(v-if="vis_method == 'eventlist'")
-    aw-eventlist(:events="events")
+    pantau-eventlist(:events="events")
   div(v-if="vis_method == 'summary'")
     input.form-control(type="text" v-model.lazy.trim="summaryKey" :placeholder="$t('ui.eventView.dataKey')" style="margin-bottom: 1em;")
-    aw-summary(:fields="events", :colorfunc="colorfunc", :namefunc="namefunc")
+    pantau-summary(:fields="events", :colorfunc="colorfunc", :namefunc="namefunc")
   div(v-if="vis_method == 'raw'")
     pre {{ events }}
 </template>
 
 <script lang="ts">
 export default {
-  name: 'aw-selectable-eventview',
+  name: 'pantau-selectable-eventview',
   props: {
     events: Array,
     event_type: { type: String, default: 'currentwindow' },

@@ -1,0 +1,62 @@
+package com.vanipy.pantau.workers
+
+import android.content.Context
+import android.util.Log
+import androidx.work.CoroutineWorker
+import androidx.work.WorkerParameters
+import kotlinx.coroutines.suspendCancellableCoroutine
+import com.vanipy.pantau.AWPreferences
+import com.vanipy.pantau.SYNC_INTERVAL_MS
+import com.vanipy.pantau.SyncInterface
+import com.vanipy.pantau.alarmSyncIsRedundant
+import kotlin.coroutines.resume
+
+private const val TAG = "SyncWorker"
+
+/** Keeps alarm-triggered sync and SAF mirroring inside WorkManager's process lifecycle. */
+class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+    override suspend fun doWork(): Result {
+        // Checked again here, not only when the alarm was delivered: a worker can start
+        // after a Handler pass that began or finished in between, and would then repeat it.
+        val lastHandlerPassAt = AWPreferences(applicationContext).getHandlerPassAt()
+        if (alarmSyncIsRedundant(lastHandlerPassAt, System.currentTimeMillis())) {
+            Log.i(TAG, "Scheduler synced since the alarm; skipping fallback sync")
+            return Result.success()
+        }
+        val syncInterface = SyncInterface(applicationContext)
+        return suspendCancellableCoroutine { continuation ->
+            // When WorkManager stops or cancels this worker, propagate the cancellation to the
+            // SyncInterface executor so the SAF mirror thread is also interrupted promptly.
+            // Without this, the executor continues copying files after the coroutine is cancelled,
+            // leaving a truncated SAF write running without WorkManager's lifecycle protection.
+            continuation.invokeOnCancellation { syncInterface.cancel() }
+
+            try {
+                syncInterface.syncBothAndMirrorAsync { success, message ->
+                    if (!continuation.isActive) return@syncBothAndMirrorAsync
+
+                    // The alarm-triggered path runs independently of SyncScheduler (whose in-process
+                    // Handler chain may be dead after a process kill) — re-anchor here too, or the
+                    // "Next sync" display gets stuck showing a stale/past time forever after a restart.
+                    AWPreferences(applicationContext).setSchedulerNextRunAt(
+                        System.currentTimeMillis() + SYNC_INTERVAL_MS
+                    )
+
+                    if (success) {
+                        Log.i(TAG, "Automatic sync completed successfully: $message")
+                        continuation.resume(Result.success())
+                    } else {
+                        Log.w(TAG, "Automatic sync failed: $message")
+                        continuation.resume(Result.failure())
+                    }
+                }
+            } catch (e: UnsatisfiedLinkError) {
+                Log.e(TAG, "pantau-sync native library unavailable; skipping sync", e)
+                continuation.resume(Result.failure())
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to perform sync", e)
+                continuation.resume(Result.failure())
+            }
+        }
+    }
+}

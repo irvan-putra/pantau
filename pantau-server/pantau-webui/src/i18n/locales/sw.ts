@@ -69,7 +69,7 @@ export default {
     requestFailed: 'Hitilafu imetokea.',
     all: 'Yote',
     uncategorized: 'Isiyopangwa',
-    requiresAfk: 'inahitaji aw-watcher-afk',
+    requiresAfk: 'inahitaji pantau-watcher-afk',
     unknown: 'haijulikani',
   },
   notFound: {
@@ -130,10 +130,6 @@ export default {
     language: {
       title: 'Lugha',
       help: 'Lugha ya kiolesura kwa UI ya wavuti.',
-    },
-    releaseNotification: {
-      title: 'Angalia matoleo mapya',
-      help: 'Inaposanidiwa, UI ya wavuti inakagua mara moja kwa siku toleo jipya la ActivityWatch na kuonyesha kidokezo ikiwa kinapatikana.',
     },
     color: {
       title: 'Tumia rangi mbadala',
@@ -226,13 +222,13 @@ export default {
     },
     notifications: {
       title: 'Arifa',
-      help: 'Sanidi vipimo vya tahadhari vya aw-notify vilivyoshirikiwa kwa Android na desktop.',
+      help: 'Sanidi vipimo vya tahadhari vya pantau-notify vilivyoshirikiwa kwa Android na desktop.',
       activityTitle: 'Arifa za Shughuli',
-      activityHelp: 'Sanidi tahadhari za aw-notify kwa Android na desktop',
+      activityHelp: 'Sanidi tahadhari za pantau-notify kwa Android na desktop',
       saving: 'Inahifadhi…',
       saved: 'Mipangilio imehifadhiwa.',
       alertsHelp:
-        'Tahadhari hukaguliwa mara kwa mara na aw-notify. Kila tahadhari hutoa arifa wakati muda uliokusanywa unavuka kizingiti. Usanidi sawa unafanya kazi kwenye Android na aw-tauri.',
+        'Tahadhari hukaguliwa mara kwa mara na pantau-notify. Kila tahadhari hutoa arifa wakati muda uliokusanywa unavuka kizingiti. Usanidi sawa unafanya kazi kwenye Android na aw-tauri.',
       noAlerts: 'Hakuna tahadhari zilizosanidiwa.',
       label: 'Lebo',
       labelPlaceholder: 'mfano Kazi',
@@ -249,7 +245,7 @@ export default {
       addAlert: 'Ongeza tahadhari',
       goalWarning: 'Onyo (limezidi kikomo)',
       goalReached: 'Lengo (limefikiwa)',
-      unsupportedFormat: 'Mpangilio uliohifadhiwa wa aw-notify una umbizo lisilotumika.',
+      unsupportedFormat: 'Mpangilio uliohifadhiwa wa pantau-notify una umbizo lisilotumika.',
       loadFailed: 'Imeshindwa kupakia mipangilio: {error}',
       saveFailed: 'Imeshindwa kuhifadhi mipangilio: {error}',
       thresholdsInvalid: 'Vizingiti lazima viwe dakika nzima chanya zilizotenganishwa na koma.',
@@ -281,46 +277,12 @@ export default {
     intro3:
       'Ikiwa wewe ni msanidi, tunatumai unaweza kuchangia kwa kuandika watcher, uonyeshaji, au kitu kingine, na kushiriki nasi kwenye jukwaa!',
     thanks: 'Asante kwa kutumia ActivityWatch!',
-    surveyFill: 'Jaza utafiti wetu wa watumiaji',
-    surveySuffix: 'kusaidia kuunda kinachokuja.',
-    surveyOr: 'au',
-    voteForum: 'piga kura kwa vipengele kwenye jukwaa',
-    spreadTitle: 'Eneza habari',
-    spread1:
-      'Hakuna kinachochochea zaidi kuliko kupata ActivityWatch mikononi mwa watumiaji. Kwa kuishiriki unatuwezesha kufanya ActivityWatch kuwa bora zaidi!',
-    spreadReview: 'Tupe like na ukaguzi kwenye',
-    spreadVote: 'Tupige kura kwenye',
-    spreadFollow: 'Tufuate na eneza habari kwenye',
-    spreadStar: 'Tupe nyota kwenye',
-    supportTitle: 'Tututie mkono!',
-    subscribeIntro:
-      'Njia bora ya kuweka ActivityWatch ikitunzwa ni usajili — kuanzia $5/mwezi, kila kipengele kinabaki bure, ghairi wakati wowote.',
-    subscribeCta: 'Unga mkono ActivityWatch →',
-    support1:
-      'Je, unapenda ActivityWatch? Je, imekusaidia? Tusaidie kukusaidia kwa kuchangia! Unaweza kutuchangia kupitia:',
-    support2: 'Kwa maelezo zaidi, tafadhali tembelea',
-    donationPage: 'ukurasa wa mchango kwenye tovuti',
-    otherDonationMethods: 'Njia nyingine (ikiwa ni pamoja na sarafu ya kidijitali)',
     resourcesTitle: 'Rasilimali',
-    website: 'Tovuti',
+    repository: 'Repository',
     documentation: 'Nyaraka',
-    forum: 'Jukwaa',
-    discord: 'Discord',
-    reddit: 'Reddit',
     apiBrowser: 'Kivinjari cha API',
-    workingOnTitle: 'Tunachofanya kazi nacho',
-    workingOnPrefix: 'Kuwa na habari mpya ya hivi karibuni na',
-    devUpdates: 'masasisho ya maendeleo',
-    workingOnMiddle: 'na ufuate mradi kwenye',
-    workingOnSuffix: 'kwa maelezo ya matoleo.',
     landingHint:
       'Unaweza kubadilisha ukurasa unaofunguka unapofungua ActivityWatch (badala ya ukurasa huu) katika',
-    supporterNudge: {
-      message:
-        'Umekuwa ukipata mengi kutoka ActivityWatch — je, ungefikiria kuunga mkono maendeleo yake?',
-      support: 'Unga mkono ActivityWatch →',
-      notNow: 'Si sasa',
-    },
   },
   buckets: {
     title: 'Buckets',
@@ -421,15 +383,15 @@ export default {
     intervalTooLong: 'An exact interval can be at most 92 days; use a date range for longer spans.',
     intervalEndAfterStart: 'The end time must be after the start time.',
     diagnosticMissingWindow:
-      'Hakuna bucket ya dirisha kwa {host}. Anzisha aw-watcher-window, kisha onyesha upya ukurasa huu.',
+      'Hakuna bucket ya dirisha kwa {host}. Anzisha pantau-watcher-window, kisha onyesha upya ukurasa huu.',
     diagnosticMissingAfk:
-      'Hakuna bucket ya AFK kwa {host}. Anzisha aw-watcher-afk, kisha onyesha upya ukurasa huu.',
+      'Hakuna bucket ya AFK kwa {host}. Anzisha pantau-watcher-afk, kisha onyesha upya ukurasa huu.',
     diagnosticAmbiguousWindow:
       'Buckets nyingi za dirisha zinaweza kuelezea {host}: {buckets}. Chagua kifaa sahihi hapo juu au angalia Data Ghafi.',
     diagnosticMismatchedHostnames:
-      'aw-watcher-window inaripoti {host} kama {windowHosts}, lakini aw-watcher-afk inaripoti kama {afkHosts}. Shughuli inahitaji zote mbili chini ya jina moja la mwenyeji: anzisha upya watchers wote wawili, kisha onyesha upya ukurasa huu.',
+      'pantau-watcher-window inaripoti {host} kama {windowHosts}, lakini pantau-watcher-afk inaripoti kama {afkHosts}. Shughuli inahitaji zote mbili chini ya jina moja la mwenyeji: anzisha upya watchers wote wawili, kisha onyesha upya ukurasa huu.',
     diagnosticNoWindowEvents:
-      'Hakuna shughuli ya dirisha iliyopatikana kwa kipindi hiki. Angalia kwamba aw-watcher-window inafanya kazi. Kwenye Wayland, jaribu awatcher.',
+      'Hakuna shughuli ya dirisha iliyopatikana kwa kipindi hiki. Angalia kwamba pantau-watcher-window inafanya kazi. Kwenye Wayland, jaribu awatcher.',
     diagnosticOpenRawData: 'Fungua Data Ghafi.',
     periodAllTime: 'wakati wote',
     previousPeriod: '{period} iliyopita',
@@ -738,9 +700,9 @@ export default {
       selectCategory: 'Chagua kategoria…',
       addCategory: 'Ongeza kategoria…',
       unsupportedHosts:
-        'Wenyeji waliochaguliwa hawana buckets za aw-watcher-afk na hawawezi kujumuishwa katika Ripoti ya Kazi: {hosts}',
+        'Wenyeji waliochaguliwa hawana buckets za pantau-watcher-afk na hawawezi kujumuishwa katika Ripoti ya Kazi: {hosts}',
       skippingHosts:
-        'Kuruka wenyeji wasio na buckets za aw-watcher-afk: {unsupported}. Ripoti ya Kazi itatumia: {supported}',
+        'Kuruka wenyeji wasio na buckets za pantau-watcher-afk: {unsupported}. Ripoti ya Kazi itatumia: {supported}',
       loadError: 'Hitilafu wakati wa kupakia data. Angalia console kwa maelezo.',
     },
     billing: {
@@ -760,7 +722,7 @@ export default {
       hours: 'Masaa',
       rate: 'Kiwango ($/s)',
       amount: 'Kiasi',
-      noSupportedHosts: 'Hakuna wenyeji wanaounga mkono (wanahitaji aw-watcher-afk): {hosts}',
+      noSupportedHosts: 'Hakuna wenyeji wanaounga mkono (wanahitaji pantau-watcher-afk): {hosts}',
       loadError: 'Hitilafu ya kupakia data: {error}',
     },
     aiSummary: {
@@ -926,15 +888,6 @@ export default {
       bucketTools: 'Sehemu hii bado ipo chini ya maendeleo',
       timelineExperiment: 'Haiko tayari kwa uzalishaji, bado inafanywa majaribio',
     },
-    release: {
-      newAvailable: 'Toleo jipya, v{version}, linapatikana kwa',
-      download: 'kupakua',
-      disablePrefix: 'unaweza pia',
-      disable: 'zima',
-      disableSuffix: 'ukumbusho wa siku zijazo na ukaguzi wa masasisho.',
-      disabled: 'Ukaguzi wa matoleo mapya umezimwa sasa, unaweza kuuwezesha tena katika',
-      settingsPage: 'ukurasa wa mipangilio',
-    },
     dev: {
       title: 'Eneo la msanidi',
       intro: 'Ni zana tu za kusaidia maendeleo na utatuzi.',
@@ -973,27 +926,6 @@ export default {
       editSavedTitle: 'Kumbuka',
     },
     buckets: { id: 'Kitambulisho' },
-    userPoll: {
-      question:
-        'Habari! Umekuwa ukitumia ActivityWatch kwa muda. Je, una uwezekano gani wa kuipendekeza kwa rafiki/mwenzako kwa kiwango cha 1-10? (10 ikiwa na uwezekano mkubwa zaidi)',
-      dontShowAgain: 'Usionyeshe tena',
-      submit: 'Wasilisha',
-      positiveIntro:
-        'Tunafurahi kusikia unafurahia kutumia ActivityWatch, lakini tunaweza kufanya vizuri zaidi!',
-      positiveHelp: 'Kutusaidia kukusaidia, hapa kuna mambo machache unayoweza kufanya:',
-      support: 'Tututie mkono kwenye',
-      tellFriends: 'Mwambie marafiki na wenzako!',
-      social: 'Chapisha kuhusu hilo kwenye mitandao ya kijamii; tuko kwenye',
-      rate: 'Tukadirie kwenye',
-      join: 'Jiunge na',
-      newsletter: 'Jiandikishe kwa',
-      negativeIntro:
-        'Tunasikitika kusikia hukupenda ActivityWatch, lakini tunataka kuboresha! Tungeshukuru sana ikiwa utatusaidia kwa:',
-      feedback: 'Jaza',
-      vote: 'Piga kura kwa vipengele vipya kwenye',
-      feedbackPrefix: 'Jaza',
-      feedbackForm: 'fomu ya maoni',
-    },
   },
   extraViews: {
     bucket: {
@@ -1036,7 +968,7 @@ export default {
     notifications: {
       enabled: 'Wezesha arifa',
       enabledHelp:
-        'aw-notify inafanya kazi tu ikiwa imewezeshwa. Kitufe cha menyu ya tray kinafuata mpangilio huu.',
+        'pantau-notify inafanya kazi tu ikiwa imewezeshwa. Kitufe cha menyu ya tray kinafuata mpangilio huu.',
     },
   },
 };

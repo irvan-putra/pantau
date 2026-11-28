@@ -1,7 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia';
 import moment from 'moment';
 import { useActivityStore } from '~/stores/activity';
-import { createClient, getClient } from '~/util/awclient';
+import { createClient, getClient } from '~/util/pantauclient';
 import { exactIntervalToTimeperiod } from '~/util/timeperiod';
 
 describe('category query for an exact interval', () => {
@@ -19,8 +19,8 @@ describe('category query for an exact interval', () => {
 
   test('requests clipped buckets that partition exactly the selected interval', async () => {
     const store = useActivityStore();
-    store.buckets.afk = ['aw-watcher-afk_test'];
-    store.buckets.window = ['aw-watcher-window_test'];
+    store.buckets.afk = ['pantau-watcher-afk_test'];
+    store.buckets.window = ['pantau-watcher-window_test'];
     const query = jest
       .spyOn(getClient(), 'query')
       .mockImplementation(async periods => periods.map(() => [{ cat_events: [] }]) as any);

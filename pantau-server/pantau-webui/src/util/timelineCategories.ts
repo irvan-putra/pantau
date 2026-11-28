@@ -20,19 +20,19 @@ export function categoryTimelineQuery(
   params: BaseQueryParams & { always_active_pattern?: string }
 ): string[] | null {
   const sources = visible.filter(
-    b => b.type === 'currentwindow' || (b.type === 'app' && b.id.startsWith('aw-import-screentime'))
+    b => b.type === 'currentwindow' || (b.type === 'app' && b.id.startsWith('pantau-import-screentime'))
   );
   if (!sources.length) return null;
   const queries = sources.map((bucket, i) => {
     const common = { ...params, filter_categories: [], return_variable_suffix: `timeline_${i}` };
     if (
-      bucket.id.startsWith('aw-watcher-android') ||
-      bucket.id.startsWith('aw-import-screentime')
+      bucket.id.startsWith('pantau-watcher-android') ||
+      bucket.id.startsWith('pantau-import-screentime')
     ) {
       return canonicalEvents({
         ...common,
         bid_android: bucket.id,
-        isIos: bucket.id.startsWith('aw-import-screentime'),
+        isIos: bucket.id.startsWith('pantau-import-screentime'),
         keep_event_timestamps: true,
       });
     }

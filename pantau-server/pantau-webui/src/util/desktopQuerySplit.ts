@@ -51,7 +51,7 @@ export interface FullDesktopQueryResult {
  * Axios `requestTimeout` is 30s *per request* (`settings.ts` default). The
  * month summary used to send the whole month as one TIMEINTERVAL and the
  * client aborted on large databases. Categorize is not the cost: on 50k
- * events it is 27–116 ms in release (aw-transform, 2026-08-28).
+ * events it is 27–116 ms in release (pantau-transform, 2026-08-28).
  *
  * Measured 2026-08-28 against a live 31 MB / 4-month aw-server v0.13.2
  * (41,806 window events, no browser buckets). Query shape: flood window +

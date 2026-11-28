@@ -14,24 +14,24 @@ function addWrapOpportunities(str: string): string {
   return str.replace(/([/_-])/g, '$1​');
 }
 
-// Strips the noisy aw-watcher- / aw- prefix and the trailing
+// Strips the noisy pantau-watcher- / aw- prefix and the trailing
 // _<hostname> segment so a bucket id like
-//   aw-watcher-window_erb-m2.localdomain
+//   pantau-watcher-window_erb-m2.localdomain
 // reads as just "window" in the timeline's row label. The full id is
 // still surfaced via the <title> tooltip on hover for unambiguity.
 // Returns null when the input doesn't match the conventional shape, so
 // callers can fall back to the original id.
 export function shortenBucketLabel(bucketId: string): string | null {
   // Drop the host suffix first (everything from the first underscore on).
-  // Some bucket ids have no host (e.g. "aw-stopwatch"), in which case we
+  // Some bucket ids have no host (e.g. "pantau-stopwatch"), in which case we
   // keep the full id.
   const sepIdx = bucketId.indexOf('_');
   const head = sepIdx === -1 ? bucketId : bucketId.slice(0, sepIdx);
 
   // Drop the conventional prefix.
   let body = head;
-  if (body.startsWith('aw-watcher-')) body = body.slice('aw-watcher-'.length);
-  else if (body.startsWith('aw-')) body = body.slice('aw-'.length);
+  if (body.startsWith('pantau-watcher-')) body = body.slice('pantau-watcher-'.length);
+  else if (body.startsWith('pantau-')) body = body.slice('pantau-'.length);
 
   if (!body || body === head) return null;
   return body;
@@ -54,7 +54,7 @@ export function formatTimelineBucketLabelHtml(
   // rather than using an underscore-split regex. The old regex
   //   /^([^_]+)_.*-synced-from-(.+)$/
   // failed for bucket ids where the origin hostname contains underscores
-  // (e.g. 'aw-watcher-android-synced-from-my_phone'), because [^_]+ stopped
+  // (e.g. 'pantau-watcher-android-synced-from-my_phone'), because [^_]+ stopped
   // at the underscore inside the hostname, leaving no room for '-synced-from-'
   // to match in the remaining string.
   const syncMarker = '-synced-from-';
@@ -62,11 +62,11 @@ export function formatTimelineBucketLabelHtml(
   if (syncIdx !== -1) {
     const basePart = bucketId.slice(0, syncIdx);
     const remotePart = bucketId.slice(syncIdx + syncMarker.length);
-    // Shorten the watcher name (strip aw-watcher- / aw- prefix and the
+    // Shorten the watcher name (strip pantau-watcher- / aw- prefix and the
     // optional _<hostname> suffix) so synced buckets use the same
     // "short @ host" format as local ones:
-    //   aw-watcher-afk_host-synced-from-remote → "afk @ remote"
-    //   aw-watcher-afk_host                    → "afk @ host"
+    //   pantau-watcher-afk_host-synced-from-remote → "afk @ remote"
+    //   pantau-watcher-afk_host                    → "afk @ host"
     const underscoreIdx = basePart.indexOf('_');
     const shortWatcher =
       shortenBucketLabel(basePart) ??

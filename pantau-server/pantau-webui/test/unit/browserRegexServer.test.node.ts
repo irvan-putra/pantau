@@ -29,9 +29,9 @@ describeWithServer('browser regex matching through the server', () => {
     ['chrome', 'DiaXexe', 0],
   ])('%s bucket with %s retains %i seconds', async (browser, app, expected) => {
     const suffix = `regex-${process.pid}-${Date.now()}-${browser}-${app}`;
-    const windowBucket = `aw-watcher-window_${suffix}`;
-    const afkBucket = `aw-watcher-afk_${suffix}`;
-    const browserBucket = `aw-watcher-web-${browser}_${suffix}`;
+    const windowBucket = `pantau-watcher-window_${suffix}`;
+    const afkBucket = `pantau-watcher-afk_${suffix}`;
+    const browserBucket = `pantau-watcher-web-${browser}_${suffix}`;
     const created: string[] = [];
     const timestamp = '2026-01-01T12:00:00Z';
     try {
@@ -41,7 +41,7 @@ describeWithServer('browser regex matching through the server', () => {
         [browserBucket, 'web.tab.current', { url: 'https://example.com/', title: 'Browser test' }],
       ] as const) {
         await request(`/buckets/${id}`, 'POST', {
-          client: 'aw-webui-regression-test',
+          client: 'pantau-webui-regression-test',
           type,
           hostname: suffix,
         });

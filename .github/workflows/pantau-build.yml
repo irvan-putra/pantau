@@ -8,6 +8,9 @@ name: Pantau APK
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 env:
   NDK_VERSION: '28.2.13676358'
   JAVA_VERSION: '17'
@@ -71,6 +74,10 @@ jobs:
       uses: android-actions/setup-android@v3
       with:
         packages: platform-tools
+    - name: Set up Android NDK
+      run: |
+        sdkmanager "ndk;${{ env.NDK_VERSION }}"
+        echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/${{ env.NDK_VERSION }}" >> $GITHUB_ENV
     - name: Download jniLibs artifact
       uses: actions/download-artifact@v4
       with:

@@ -3,7 +3,7 @@ import { setActivePinia, createPinia } from 'pinia';
 import { useActivityStore } from '~/stores/activity';
 import { selectPeriodsToQuery } from '~/util/activeHistory';
 import { useBucketsStore } from '~/stores/buckets';
-import { createClient } from '~/util/awclient';
+import { createClient } from '~/util/pantauclient';
 
 const bucket = (id: string, type: string, hostname: string) => ({
   id,
@@ -22,13 +22,13 @@ describe('activity store host selection', () => {
   const activityStore = useActivityStore();
   const bucketsStore = useBucketsStore();
   bucketsStore.buckets = [
-    bucket('aw-watcher-window_self', 'currentwindow', 'self'),
-    bucket('aw-watcher-afk_self', 'afkstatus', 'self'),
-    bucket('aw-watcher-window_laptop-synced-from-laptop', 'currentwindow', 'laptop'),
-    bucket('aw-watcher-afk_laptop-synced-from-laptop', 'afkstatus', 'laptop'),
-    bucket('aw-watcher-android-test-synced-from-phone', 'currentwindow', 'phone'),
-    bucket('aw-watcher-window_fakedata', 'currentwindow', 'fakedata'),
-    bucket('aw-watcher-afk_fakedata', 'afkstatus', 'fakedata'),
+    bucket('pantau-watcher-window_self', 'currentwindow', 'self'),
+    bucket('pantau-watcher-afk_self', 'afkstatus', 'self'),
+    bucket('pantau-watcher-window_laptop-synced-from-laptop', 'currentwindow', 'laptop'),
+    bucket('pantau-watcher-afk_laptop-synced-from-laptop', 'afkstatus', 'laptop'),
+    bucket('pantau-watcher-android-test-synced-from-phone', 'currentwindow', 'phone'),
+    bucket('pantau-watcher-window_fakedata', 'currentwindow', 'fakedata'),
+    bucket('pantau-watcher-afk_fakedata', 'afkstatus', 'fakedata'),
   ] as any;
 
   test('a single host is not a multidevice selection', () => {
@@ -61,11 +61,11 @@ describe('activity store host selection', () => {
     );
     expect(params.hosts).toEqual(['laptop', 'phone']);
     expect(params.host_params.laptop).toEqual({
-      bid_window: 'aw-watcher-window_laptop-synced-from-laptop',
-      bid_afk: 'aw-watcher-afk_laptop-synced-from-laptop',
+      bid_window: 'pantau-watcher-window_laptop-synced-from-laptop',
+      bid_afk: 'pantau-watcher-afk_laptop-synced-from-laptop',
     });
     expect(params.host_params.phone).toEqual({
-      bid_android: 'aw-watcher-android-test-synced-from-phone',
+      bid_android: 'pantau-watcher-android-test-synced-from-phone',
       isIos: false,
     });
   });
@@ -102,17 +102,17 @@ describe('multidevice availability flags', () => {
 
   test('titles are available when a desktop host is selected', async () => {
     bucketsStore.buckets = [
-      bucket('aw-watcher-window_self', 'currentwindow', 'self'),
-      bucket('aw-watcher-afk_self', 'afkstatus', 'self'),
-      bucket('aw-watcher-android-test', 'currentwindow', 'phone'),
+      bucket('pantau-watcher-window_self', 'currentwindow', 'self'),
+      bucket('pantau-watcher-afk_self', 'afkstatus', 'self'),
+      bucket('pantau-watcher-android-test', 'currentwindow', 'phone'),
     ] as any;
     expect(await flagsFor(['self', 'phone'])).toEqual({ window: true, android: false });
   });
 
   test('mobile-only selections behave like the Android view (no titles)', async () => {
     bucketsStore.buckets = [
-      bucket('aw-watcher-android-test', 'currentwindow', 'phone'),
-      bucket('aw-watcher-android-test-synced-from-tablet', 'currentwindow', 'tablet'),
+      bucket('pantau-watcher-android-test', 'currentwindow', 'phone'),
+      bucket('pantau-watcher-android-test-synced-from-tablet', 'currentwindow', 'tablet'),
     ] as any;
     expect(await flagsFor(['phone', 'tablet'])).toEqual({ window: false, android: true });
   });
@@ -139,9 +139,9 @@ describe('multidevice path for custom ranges and All time', () => {
   const activityStore = useActivityStore();
   const bucketsStore = useBucketsStore();
   bucketsStore.buckets = [
-    bucket('aw-watcher-window_self', 'currentwindow', 'self'),
-    bucket('aw-watcher-afk_self', 'afkstatus', 'self'),
-    bucket('aw-watcher-android-test', 'currentwindow', 'phone'),
+    bucket('pantau-watcher-window_self', 'currentwindow', 'self'),
+    bucket('pantau-watcher-afk_self', 'afkstatus', 'self'),
+    bucket('pantau-watcher-android-test', 'currentwindow', 'phone'),
   ] as any;
 
   afterEach(() => jest.restoreAllMocks());

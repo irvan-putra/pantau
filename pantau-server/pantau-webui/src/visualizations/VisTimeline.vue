@@ -386,7 +386,7 @@ export default {
 
         // We retrieve the full event to ensure if's not cut-off by the query range
         // See: https://github.com/ActivityWatch/aw-webui/pull/320#issuecomment-1056921587
-        this.editingEvent = await this.$aw.getEvent(bucketId, event.id);
+        this.editingEvent = await this.$pantau.getEvent(bucketId, event.id);
         this.editingEventBucket = bucketId;
 
         this.$nextTick(() => {
@@ -488,7 +488,7 @@ export default {
       // shortened label (e.g. two "window" buckets on different hosts),
       // every host-attributed row gets the "@ host" suffix for
       // consistency. Buckets without a real hostname (stopwatch /
-      // aw-watcher-web-*, which aren't per-host yet — see
+      // pantau-watcher-web-*, which aren't per-host yet — see
       // https://github.com/ActivityWatch/activitywatch/issues/ for
       // host attribution of these watchers) are always shown bare.
       // TODO: drop the hostnameless-exception branch once

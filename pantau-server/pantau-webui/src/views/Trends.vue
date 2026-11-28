@@ -34,7 +34,7 @@ div
   div(v-if="!host")
     b-alert(show variant="info")
       | {{ $t('ui.trends.noHost') }}
-      | #[a(href="https://docs.activitywatch.net/en/latest/watchers.html") aw-watcher-window and aw-watcher-afk]
+      | #[a(href="https://docs.activitywatch.net/en/latest/watchers.html") pantau-watcher-window and pantau-watcher-afk]
       | {{ $t('extraViews.trends.toUse') }}
 
   div(v-else-if="loading")
@@ -72,7 +72,7 @@ div
           @click="groupBy = opt.value"
           variant="outline-dark"
         ) {{ opt.text }}
-    aw-timeline-barchart(:datasets="datasets" :height="100" :timeperiod_start="barchartStart" :timeperiod_length="barchartLength")
+    pantau-timeline-barchart(:datasets="datasets" :height="100" :timeperiod_start="barchartStart" :timeperiod_length="barchartLength")
 
     h5.mt-4 {{ $t('ui.trends.topChanges') }}
     p.small.text-muted(v-if="categoryTrends.length === 0")
@@ -114,7 +114,7 @@ import {
 } from '~/util/time';
 import { buildBarchartDataset, groupDaysIntoWeeks } from '~/util/datasets';
 import { canonicalEvents, querystr_to_array } from '~/queries';
-import { getClient } from '~/util/awclient';
+import { getClient } from '~/util/pantauclient';
 import { useBucketsStore } from '~/stores/buckets';
 import { useCategoryStore } from '~/stores/categories';
 import { useSettingsStore } from '~/stores/settings';

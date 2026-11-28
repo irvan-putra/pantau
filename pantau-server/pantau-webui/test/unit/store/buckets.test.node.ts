@@ -30,7 +30,7 @@ describe('bucketsByDevice', () => {
 
   test('falls back to hostname when data.device_id is missing', () => {
     const store = useBucketsStore();
-    store.update_buckets([bucket({ id: 'aw-watcher-window_erb-m2' })]);
+    store.update_buckets([bucket({ id: 'pantau-watcher-window_erb-m2' })]);
 
     const device = Object.values(store.bucketsByDevice)[0];
     expect(device.hostname).toBe('erb-m2');
@@ -43,7 +43,7 @@ describe('bucketsByDevice', () => {
     const store = useBucketsStore();
     store.update_buckets([
       bucket({
-        id: 'aw-watcher-window_erb-m2',
+        id: 'pantau-watcher-window_erb-m2',
         data: { device_id: 'dev-uuid-1' },
       }),
     ]);
@@ -62,10 +62,10 @@ describe('bucketsByDevice', () => {
     const store = useBucketsStore();
     store.update_buckets([
       // Older bucket without device_id — would produce hostname fallback
-      bucket({ id: 'aw-watcher-afk_erb-m2', type: 'afkstatus' }),
+      bucket({ id: 'pantau-watcher-afk_erb-m2', type: 'afkstatus' }),
       // Newer bucket with a real UUID
       bucket({
-        id: 'aw-watcher-window_erb-m2',
+        id: 'pantau-watcher-window_erb-m2',
         data: { device_id: 'real-uuid-xyz' },
       }),
     ]);
@@ -82,12 +82,12 @@ describe('bucketsByDevice', () => {
     const store = useBucketsStore();
     store.update_buckets([
       bucket({
-        id: 'aw-watcher-afk_erb-m2',
+        id: 'pantau-watcher-afk_erb-m2',
         type: 'afkstatus',
         data: { hostname: 'ERB-M2' }, // case-mismatched data.hostname
       }),
       bucket({
-        id: 'aw-watcher-window_erb-m2',
+        id: 'pantau-watcher-window_erb-m2',
         data: { device_id: 'real-uuid-xyz' },
       }),
     ]);
@@ -101,12 +101,12 @@ describe('bucketsByDevice', () => {
     const store = useBucketsStore();
     store.update_buckets([
       bucket({
-        id: 'aw-watcher-afk_erb-m2',
+        id: 'pantau-watcher-afk_erb-m2',
         type: 'afkstatus',
         data: { device_id: 'other-host' }, // hostname-like, but not this group's hostname
       }),
       bucket({
-        id: 'aw-watcher-window_erb-m2',
+        id: 'pantau-watcher-window_erb-m2',
         data: { device_id: 'f81d4fae-7dec-11d0-a765-00a0c91e6bf6' },
       }),
     ]);
@@ -119,11 +119,11 @@ describe('bucketsByDevice', () => {
     const store = useBucketsStore();
     store.update_buckets([
       bucket({
-        id: 'aw-watcher-window_erb-m2',
+        id: 'pantau-watcher-window_erb-m2',
         data: { device_id: 'uuid-a' },
       }),
       bucket({
-        id: 'aw-watcher-afk_erb-m2',
+        id: 'pantau-watcher-afk_erb-m2',
         type: 'afkstatus',
         data: { device_id: 'uuid-b' },
       }),
@@ -143,34 +143,34 @@ describe('desktopBucketIds', () => {
   test('returns the real ids of buckets synced from another device', () => {
     const store = useBucketsStore();
     store.update_buckets([
-      bucket({ id: 'aw-watcher-window_erb-m2' }),
-      bucket({ id: 'aw-watcher-afk_erb-m2', type: 'afkstatus' }),
+      bucket({ id: 'pantau-watcher-window_erb-m2' }),
+      bucket({ id: 'pantau-watcher-afk_erb-m2', type: 'afkstatus' }),
       bucket({
-        id: 'aw-watcher-window_home-desktop-synced-from-home-desktop',
+        id: 'pantau-watcher-window_home-desktop-synced-from-home-desktop',
         hostname: 'home-desktop',
       }),
       bucket({
-        id: 'aw-watcher-afk_home-desktop-synced-from-home-desktop',
+        id: 'pantau-watcher-afk_home-desktop-synced-from-home-desktop',
         hostname: 'home-desktop',
         type: 'afkstatus',
       }),
     ]);
 
     expect(store.desktopBucketIds('home-desktop')).toEqual({
-      bid_window: 'aw-watcher-window_home-desktop-synced-from-home-desktop',
-      bid_afk: 'aw-watcher-afk_home-desktop-synced-from-home-desktop',
+      bid_window: 'pantau-watcher-window_home-desktop-synced-from-home-desktop',
+      bid_afk: 'pantau-watcher-afk_home-desktop-synced-from-home-desktop',
     });
     expect(store.desktopBucketIds('erb-m2')).toEqual({
-      bid_window: 'aw-watcher-window_erb-m2',
-      bid_afk: 'aw-watcher-afk_erb-m2',
+      bid_window: 'pantau-watcher-window_erb-m2',
+      bid_afk: 'pantau-watcher-afk_erb-m2',
     });
   });
 
   test('falls back to the conventional ids when no bucket is loaded', () => {
     const store = useBucketsStore();
     expect(store.desktopBucketIds('laptop')).toEqual({
-      bid_window: 'aw-watcher-window_laptop',
-      bid_afk: 'aw-watcher-afk_laptop',
+      bid_window: 'pantau-watcher-window_laptop',
+      bid_afk: 'pantau-watcher-afk_laptop',
     });
   });
 });

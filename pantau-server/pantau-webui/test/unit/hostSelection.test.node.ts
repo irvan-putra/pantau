@@ -173,20 +173,20 @@ describe('toggleHostInSelection', () => {
 
 describe('eligibleMultideviceHosts', () => {
   const windowBuckets: Record<string, string[]> = {
-    self: ['aw-watcher-window_self'],
-    synced: ['aw-watcher-window_synced-synced-from-synced'],
-    noafk: ['aw-watcher-window_noafk'],
-    fakedata: ['aw-watcher-window_fakedata'],
-    unknown: ['aw-watcher-window_unknown'],
+    self: ['pantau-watcher-window_self'],
+    synced: ['pantau-watcher-window_synced-synced-from-synced'],
+    noafk: ['pantau-watcher-window_noafk'],
+    fakedata: ['pantau-watcher-window_fakedata'],
+    unknown: ['pantau-watcher-window_unknown'],
   };
   const afk: Record<string, string[]> = {
-    self: ['aw-watcher-afk_self'],
-    synced: ['aw-watcher-afk_synced-synced-from-synced'],
-    fakedata: ['aw-watcher-afk_fakedata'],
-    unknown: ['aw-watcher-afk_unknown'],
+    self: ['pantau-watcher-afk_self'],
+    synced: ['pantau-watcher-afk_synced-synced-from-synced'],
+    fakedata: ['pantau-watcher-afk_fakedata'],
+    unknown: ['pantau-watcher-afk_unknown'],
   };
   const android: Record<string, string[]> = {
-    phone: ['aw-watcher-android-test-synced-from-phone'],
+    phone: ['pantau-watcher-android-test-synced-from-phone'],
   };
   const hosts = ['self', 'synced', 'noafk', 'phone', 'fakedata', 'unknown', ''];
   const f = (m: Record<string, string[]>) => (h: string) => m[h] || [];

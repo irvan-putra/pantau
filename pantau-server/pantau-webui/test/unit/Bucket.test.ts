@@ -9,7 +9,7 @@ const mockCountEvents = jest.fn();
 const mockGetBucketWithEvents = jest.fn();
 const mockLoadBuckets = jest.fn();
 const knownBucket = {
-  id: 'aw-watcher-window_host',
+  id: 'pantau-watcher-window_host',
   type: 'currentwindow',
   hostname: 'host',
   client: 'test',
@@ -17,7 +17,7 @@ const knownBucket = {
 // Reactive like the real Pinia store, so the view's `bucket` computed sees a refresh.
 const mockState = Vue.observable({ buckets: [] });
 
-jest.mock('~/util/awclient', () => ({
+jest.mock('~/util/pantauclient', () => ({
   getClient: () => ({ countEvents: mockCountEvents }),
 }));
 
@@ -47,7 +47,7 @@ function mountBucket(id): any {
       'router-link': { template: '<a><slot /></a>' },
       'input-timeinterval': InputTimeIntervalStub,
       'vis-timeline': true,
-      'aw-eventlist': true,
+      'pantau-eventlist': true,
     },
     filters: { iso8601: v => v },
   });
@@ -67,38 +67,38 @@ describe('Bucket view', () => {
 
   test('shows the event count returned by countEvents', async () => {
     mockCountEvents.mockResolvedValue(49828);
-    const wrapper = mountBucket('aw-watcher-window_host');
+    const wrapper = mountBucket('pantau-watcher-window_host');
     await flush();
 
-    expect(mockCountEvents).toHaveBeenCalledWith('aw-watcher-window_host');
+    expect(mockCountEvents).toHaveBeenCalledWith('pantau-watcher-window_host');
     expect(wrapper.vm.eventcount).toBe(49828);
     expect(wrapper.text()).toContain('49828');
     expect(wrapper.find('.alert').exists()).toBe(false);
     expect(mockGetBucketWithEvents).toHaveBeenCalledWith(
-      expect.objectContaining({ id: 'aw-watcher-window_host' })
+      expect.objectContaining({ id: 'pantau-watcher-window_host' })
     );
   });
 
   test('shows a count of 0 when aw-client returns the raw response', async () => {
     mockCountEvents.mockResolvedValue({ data: 0, status: 200 });
-    const wrapper = mountBucket('aw-watcher-window_host');
+    const wrapper = mountBucket('pantau-watcher-window_host');
     await flush();
 
     expect(wrapper.vm.eventcount).toBe(0);
   });
 
   test('refreshes a stale bucket list before calling a bucket missing', async () => {
-    const newBucket = { ...knownBucket, id: 'aw-watcher-new_host' };
+    const newBucket = { ...knownBucket, id: 'pantau-watcher-new_host' };
     mockLoadBuckets.mockImplementation(async () => {
       mockState.buckets = [knownBucket, newBucket];
     });
     mockCountEvents.mockResolvedValue(3);
-    const wrapper = mountBucket('aw-watcher-new_host');
+    const wrapper = mountBucket('pantau-watcher-new_host');
     await flush();
 
     expect(mockLoadBuckets).toHaveBeenCalled();
     expect(wrapper.find('.alert').exists()).toBe(false);
-    expect(mockCountEvents).toHaveBeenCalledWith('aw-watcher-new_host');
+    expect(mockCountEvents).toHaveBeenCalledWith('pantau-watcher-new_host');
     expect(wrapper.vm.eventcount).toBe(3);
   });
 

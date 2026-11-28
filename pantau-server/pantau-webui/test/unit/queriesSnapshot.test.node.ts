@@ -2,8 +2,8 @@ import * as queries from '~/queries';
 
 // test data
 const hostname = 'testhost';
-const bid_window = 'aw-watcher-window_' + hostname;
-const bid_afk = 'aw-watcher-afk_' + hostname;
+const bid_window = 'pantau-watcher-window_' + hostname;
+const bid_afk = 'pantau-watcher-afk_' + hostname;
 const bid_browsers: string[] = [];
 const filter_afk = true;
 const always_active_pattern = /meow|nyaan|specials: \w(\\)/.toString().substring(1).slice(0, -1);
@@ -45,12 +45,12 @@ test('browserSearchQuery with no buckets returns empty array', () => {
 });
 
 test('browserSearchQuery with browser bucket generates valid query', () => {
-  const buckets = ['aw-watcher-web-firefox_testhost'];
+  const buckets = ['pantau-watcher-web-firefox_testhost'];
   const query = queries.browserSearchQuery(buckets, 'github\\.com').join('\n');
   expect(query).toMatchSnapshot();
   expectBracketsClosed(query);
   // Must query the bucket, split urls, filter on both url and title
-  expect(query).toContain('query_bucket("aw-watcher-web-firefox_testhost")');
+  expect(query).toContain('query_bucket("pantau-watcher-web-firefox_testhost")');
   expect(query).toContain('split_url_events');
   expect(query).toContain('"url"');
   expect(query).toContain('"title"');
@@ -58,7 +58,7 @@ test('browserSearchQuery with browser bucket generates valid query', () => {
 });
 
 test('browserSearchQuery ignores case in both URL and title searches', () => {
-  const query = queries.browserSearchQuery(['aw-watcher-web-firefox_testhost'], 'github\\.com');
+  const query = queries.browserSearchQuery(['pantau-watcher-web-firefox_testhost'], 'github\\.com');
   expect(query).toContain('url_b0 = filter_keyvals_regex(events_b0, "url", "(?i)github\\.com");');
   expect(query).toContain(
     'title_b0 = filter_keyvals_regex(events_b0, "title", "(?i)github\\.com");'

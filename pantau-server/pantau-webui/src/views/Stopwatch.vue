@@ -102,7 +102,7 @@ export default {
       requestedHistoryLimit: 100,
       hasMoreRunning: false,
       hasMoreHistory: false,
-      bucket_id: 'aw-stopwatch',
+      bucket_id: 'pantau-stopwatch',
       events: [],
       label: '',
       now: moment(),
@@ -124,7 +124,7 @@ export default {
     //this.getBuckets();
 
     // Create default timer bucket
-    await this.$aw.ensureBucket(this.bucket_id, 'general.stopwatch', 'unknown');
+    await this.$pantau.ensureBucket(this.bucket_id, 'general.stopwatch', 'unknown');
 
     await this.getEvents();
 
@@ -139,7 +139,7 @@ export default {
           label: label,
         },
       };
-      await this.$aw.heartbeat(this.bucket_id, 1, event);
+      await this.$pantau.heartbeat(this.bucket_id, 1, event);
       await this.getEvents();
     },
 
@@ -181,7 +181,7 @@ export default {
         // Stay within older Rust servers' nanosecond timestamp range. A broad interval
         // keeps real stopwatch timestamps/durations intact instead of clipping a page.
         // Use POST directly: aw-client 0.3.x's query(cache:false) returns no results.
-        const response = await this.$aw.req.post('/0/query/', {
+        const response = await this.$pantau.req.post('/0/query/', {
           timeperiods: ['1677-09-22T00:00:00Z/2262-04-11T00:00:00Z'],
           query: [query],
         });

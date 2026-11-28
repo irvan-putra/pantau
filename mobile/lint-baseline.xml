@@ -204,7 +204,7 @@
 
     <issue
         id="StaticFieldLeak"
-        message="This `AsyncTask` class should be static or leaks might occur (net.activitywatch.android.watcher.SessionEventWatcher.SendSessionEventTask)"
+        message="This `AsyncTask` class should be static or leaks might occur (com.vanipy.pantau.watcher.SessionEventWatcher.SendSessionEventTask)"
         errorLine1="    private inner class SendSessionEventTask : AsyncTask&lt;Void, AppSession, Int>() {"
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -215,7 +215,7 @@
 
     <issue
         id="StaticFieldLeak"
-        message="This `AsyncTask` class should be static or leaks might occur (net.activitywatch.android.watcher.UsageStatsWatcher.SendHeartbeatsTask)"
+        message="This `AsyncTask` class should be static or leaks might occur (com.vanipy.pantau.watcher.UsageStatsWatcher.SendHeartbeatsTask)"
         errorLine1="    private inner class SendHeartbeatsTask : AsyncTask&lt;URL, Instant, Int>() {"
         errorLine2="                        ~~~~~~~~~~~~~~~~~~">
         <location

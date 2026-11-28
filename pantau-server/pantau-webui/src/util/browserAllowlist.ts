@@ -3,7 +3,7 @@
  * query finished, and the window-event intersection came back empty.
  *
  * This is the Chromium-fork failure mode (aw-webui#927): events land in
- * `aw-watcher-web-chrome_*` but `app` is "Dia"/"Arc"/… and matches nothing.
+ * `pantau-watcher-web-chrome_*` but `app` is "Dia"/"Arc"/… and matches nothing.
  * It is also the honest "didn't browse this period" case, so the UI copy
  * must cover both.
  *

@@ -1,6 +1,6 @@
 const mockGet = jest.fn();
 
-jest.mock('~/util/awclient', () => ({
+jest.mock('~/util/pantauclient', () => ({
   getClient: () => ({ get: mockGet, req: { get: mockGet } }),
 }));
 

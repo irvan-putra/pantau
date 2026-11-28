@@ -85,8 +85,8 @@ assert_cargo_invocations() {
 
 run_compile arm64
 assert_cargo_invocations 2
-grep -F -- "-p aw-server" "$TEST_DIR/cargo_args.txt" >/dev/null
-grep -F -- "-p aw-sync" "$TEST_DIR/cargo_args.txt" >/dev/null
+grep -F -- "-p pantau-server" "$TEST_DIR/cargo_args.txt" >/dev/null
+grep -F -- "-p pantau-sync" "$TEST_DIR/cargo_args.txt" >/dev/null
 grep -F -- "--target aarch64-linux-android" "$TEST_DIR/cargo_args.txt" >/dev/null
 if grep -F -- "--target armv7-linux-androideabi" "$TEST_DIR/cargo_args.txt" >/dev/null; then
     echo "arm64 should not match the arm target"

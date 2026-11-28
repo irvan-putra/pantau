@@ -6,20 +6,20 @@ import queries from '~/queries';
 // bucket IDs carry an "-synced-from-<host>" suffix while the hostname
 // (which the store groups by) stays the original.
 const windowBuckets: { [host: string]: string[] } = {
-  myhost: ['aw-watcher-window_myhost'],
-  otherhost: ['aw-watcher-window_otherhost-synced-from-otherhost'],
-  noafkhost: ['aw-watcher-window_noafkhost'],
+  myhost: ['pantau-watcher-window_myhost'],
+  otherhost: ['pantau-watcher-window_otherhost-synced-from-otherhost'],
+  noafkhost: ['pantau-watcher-window_noafkhost'],
   nowindowhost: [],
 };
 const afkBuckets: { [host: string]: string[] } = {
-  myhost: ['aw-watcher-afk_myhost'],
-  otherhost: ['aw-watcher-afk_otherhost-synced-from-otherhost'],
+  myhost: ['pantau-watcher-afk_myhost'],
+  otherhost: ['pantau-watcher-afk_otherhost-synced-from-otherhost'],
   noafkhost: [],
-  nowindowhost: ['aw-watcher-afk_nowindowhost'],
+  nowindowhost: ['pantau-watcher-afk_nowindowhost'],
 };
 const androidBuckets: { [host: string]: string[] } = {
-  phonehost: ['aw-watcher-android-synced-from-phonehost'],
-  ioshost: ['aw-import-screentime_ioshost'],
+  phonehost: ['pantau-watcher-android-synced-from-phonehost'],
+  ioshost: ['pantau-import-screentime_ioshost'],
 };
 
 describe('buildMultideviceHostParams', () => {
@@ -31,12 +31,12 @@ describe('buildMultideviceHostParams', () => {
     );
     expect(hosts_with_buckets).toEqual(['myhost', 'otherhost']);
     expect(host_params['myhost']).toEqual({
-      bid_window: 'aw-watcher-window_myhost',
-      bid_afk: 'aw-watcher-afk_myhost',
+      bid_window: 'pantau-watcher-window_myhost',
+      bid_afk: 'pantau-watcher-afk_myhost',
     });
     expect(host_params['otherhost']).toEqual({
-      bid_window: 'aw-watcher-window_otherhost-synced-from-otherhost',
-      bid_afk: 'aw-watcher-afk_otherhost-synced-from-otherhost',
+      bid_window: 'pantau-watcher-window_otherhost-synced-from-otherhost',
+      bid_afk: 'pantau-watcher-afk_otherhost-synced-from-otherhost',
     });
   });
 
@@ -59,7 +59,7 @@ describe('buildMultideviceHostParams', () => {
     );
     expect(hosts_with_buckets).toEqual(['phonehost']);
     expect(host_params['phonehost']).toEqual({
-      bid_android: 'aw-watcher-android-synced-from-phonehost',
+      bid_android: 'pantau-watcher-android-synced-from-phonehost',
       isIos: false,
     });
     expect(host_params['noafkhost']).toBeUndefined();
@@ -74,7 +74,7 @@ describe('buildMultideviceHostParams', () => {
     );
     expect(hosts_with_buckets).toEqual(['ioshost']);
     expect(host_params['ioshost']).toEqual({
-      bid_android: 'aw-import-screentime_ioshost',
+      bid_android: 'pantau-import-screentime_ioshost',
       isIos: true,
     });
   });
@@ -84,12 +84,12 @@ describe('buildMultideviceHostParams', () => {
       ['myhost'],
       host => windowBuckets[host] || [],
       host => afkBuckets[host] || [],
-      () => ['aw-watcher-android-synced-from-myhost']
+      () => ['pantau-watcher-android-synced-from-myhost']
     );
     expect(hosts_with_buckets).toEqual(['myhost']);
     expect(host_params['myhost']).toEqual({
-      bid_window: 'aw-watcher-window_myhost',
-      bid_afk: 'aw-watcher-afk_myhost',
+      bid_window: 'pantau-watcher-window_myhost',
+      bid_afk: 'pantau-watcher-afk_myhost',
     });
   });
 });
@@ -109,19 +109,19 @@ describe('multideviceQuery with host_params overrides', () => {
         hosts: ['otherhost'],
         host_params: {
           otherhost: {
-            bid_window: 'aw-watcher-window_otherhost-synced-from-otherhost',
-            bid_afk: 'aw-watcher-afk_otherhost-synced-from-otherhost',
+            bid_window: 'pantau-watcher-window_otherhost-synced-from-otherhost',
+            bid_afk: 'pantau-watcher-afk_otherhost-synced-from-otherhost',
           },
         },
       })
       .join('\n');
-    expect(q).toContain('query_bucket("aw-watcher-window_otherhost-synced-from-otherhost")');
-    expect(q).toContain('query_bucket("aw-watcher-afk_otherhost-synced-from-otherhost")');
+    expect(q).toContain('query_bucket("pantau-watcher-window_otherhost-synced-from-otherhost")');
+    expect(q).toContain('query_bucket("pantau-watcher-afk_otherhost-synced-from-otherhost")');
     // The reconstructed ID (without the -synced-from- suffix) must not be
     // queried — it does not exist in the local datastore and would fail
     // with BucketNotFound.
-    expect(q).not.toContain('query_bucket("aw-watcher-window_otherhost")');
-    expect(q).not.toContain('query_bucket("aw-watcher-afk_otherhost")');
+    expect(q).not.toContain('query_bucket("pantau-watcher-window_otherhost")');
+    expect(q).not.toContain('query_bucket("pantau-watcher-afk_otherhost")');
   });
 
   it('falls back to reconstructed IDs when no override is given', () => {
@@ -132,8 +132,8 @@ describe('multideviceQuery with host_params overrides', () => {
         host_params: {},
       })
       .join('\n');
-    expect(q).toContain('query_bucket("aw-watcher-window_myhost")');
-    expect(q).toContain('query_bucket("aw-watcher-afk_myhost")');
+    expect(q).toContain('query_bucket("pantau-watcher-window_myhost")');
+    expect(q).toContain('query_bucket("pantau-watcher-afk_myhost")');
   });
 
   it('queries an android-only host without an afk bucket', () => {
@@ -142,14 +142,14 @@ describe('multideviceQuery with host_params overrides', () => {
         ...baseParams,
         hosts: ['phonehost'],
         host_params: {
-          phonehost: { bid_android: 'aw-watcher-android-synced-from-phonehost' },
+          phonehost: { bid_android: 'pantau-watcher-android-synced-from-phonehost' },
         },
       })
       .join('\n');
-    expect(q).toContain('query_bucket("aw-watcher-android-synced-from-phonehost")');
+    expect(q).toContain('query_bucket("pantau-watcher-android-synced-from-phonehost")');
     // No afkstatus bucket exists for this host, so nothing should reference
-    // a reconstructed 'aw-watcher-afk_phonehost' bucket.
-    expect(q).not.toContain('aw-watcher-afk_phonehost');
+    // a reconstructed 'pantau-watcher-afk_phonehost' bucket.
+    expect(q).not.toContain('pantau-watcher-afk_phonehost');
     // The per-host not_afk return variable must still be assigned so the
     // union across hosts doesn't reference an undefined variable.
     expect(q).toContain('not_afk_phonehost_0 = not_afk;');
@@ -165,7 +165,7 @@ describe('multideviceQuery with host_params overrides', () => {
         ...baseParams,
         hosts: ['phonehost'],
         host_params: {
-          phonehost: { bid_android: 'aw-watcher-android-synced-from-phonehost' },
+          phonehost: { bid_android: 'pantau-watcher-android-synced-from-phonehost' },
         },
       })
       .join('\n');
@@ -182,12 +182,12 @@ describe('multideviceQuery with host_params overrides', () => {
         ...baseParams,
         hosts: ['phonehost'],
         host_params: {
-          phonehost: { bid_android: 'aw-watcher-android-synced-from-phonehost' },
+          phonehost: { bid_android: 'pantau-watcher-android-synced-from-phonehost' },
         },
       })
       .join('\n');
     // app_events must merge on "app" directly from `events`, not be
-    // derived from title_events: aw-watcher-android events lack "title",
+    // derived from title_events: pantau-watcher-android events lack "title",
     // so merge_events_by_keys(events, ["app", "title"]) drops them, and
     // chaining app_events off that result would silently exclude every
     // Android host's app-level breakdown.
@@ -201,11 +201,11 @@ describe('buildMultideviceHostParams ScreenTime priority', () => {
       ['hybridhost'],
       () => [],
       () => [],
-      () => ['aw-watcher-android-synced-from-hybridhost', 'aw-import-screentime_hybridhost']
+      () => ['pantau-watcher-android-synced-from-hybridhost', 'pantau-import-screentime_hybridhost']
     );
     expect(hosts_with_buckets).toEqual(['hybridhost']);
     expect(host_params['hybridhost']).toEqual({
-      bid_android: 'aw-import-screentime_hybridhost',
+      bid_android: 'pantau-import-screentime_hybridhost',
       isIos: true,
     });
   });
@@ -231,8 +231,8 @@ describe('multideviceQuery android events', () => {
           ...baseParams,
           hosts: ['myhost', 'phonehost'],
           host_params: {
-            myhost: { bid_window: 'aw-watcher-window_myhost', bid_afk: 'aw-watcher-afk_myhost' },
-            phonehost: { bid_android: 'aw-watcher-android-test', isIos },
+            myhost: { bid_window: 'pantau-watcher-window_myhost', bid_afk: 'pantau-watcher-afk_myhost' },
+            phonehost: { bid_android: 'pantau-watcher-android-test', isIos },
           },
         })
         .join('\n');
@@ -244,7 +244,7 @@ describe('multideviceQuery android events', () => {
   });
 
   it('still pre-merges in the single-device android query', () => {
-    const q = queries.appQuery('aw-watcher-android-test', [], []).join('\n');
+    const q = queries.appQuery('pantau-watcher-android-test', [], []).join('\n');
     expect(q).toContain('events = merge_events_by_keys(events, ["app"]);');
   });
 });
@@ -253,14 +253,14 @@ describe('multideviceActivityQuery', () => {
   it('unions desktop not-afk periods with mobile app usage', () => {
     const q = queries
       .multideviceActivityQuery(
-        ['aw-watcher-afk_a', 'aw-watcher-afk_b-synced-from-b'],
-        ['aw-watcher-android-test-synced-from-phone']
+        ['pantau-watcher-afk_a', 'pantau-watcher-afk_b-synced-from-b'],
+        ['pantau-watcher-android-test-synced-from-phone']
       )
       .join('\n');
-    expect(q).toContain('query_bucket("aw-watcher-afk_a")');
-    expect(q).toContain('query_bucket("aw-watcher-afk_b-synced-from-b")');
+    expect(q).toContain('query_bucket("pantau-watcher-afk_a")');
+    expect(q).toContain('query_bucket("pantau-watcher-afk_b-synced-from-b")');
     expect(q).toContain(
-      'not_afk = period_union(not_afk, query_bucket("aw-watcher-android-test-synced-from-phone"));'
+      'not_afk = period_union(not_afk, query_bucket("pantau-watcher-android-test-synced-from-phone"));'
     );
     expect(q).toContain('filter_keyvals(not_afk_curr, "status", ["not-afk"])');
     expect(q).toContain('RETURN = sum_durations(not_afk);');
@@ -303,8 +303,8 @@ describe('ScreenTime names in combined views', () => {
   });
 
   it('builds a name lookup query over the ScreenTime buckets', () => {
-    const q = queries.screentimeNamesQuery(['aw-import-screentime_a']).join('\n');
-    expect(q).toContain('query_bucket("aw-import-screentime_a")');
+    const q = queries.screentimeNamesQuery(['pantau-import-screentime_a']).join('\n');
+    expect(q).toContain('query_bucket("pantau-import-screentime_a")');
     expect(q).toContain('RETURN = merge_events_by_keys(events, ["app", "title"]);');
   });
 });

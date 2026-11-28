@@ -2,7 +2,7 @@ import { setActivePinia, createPinia } from 'pinia';
 
 import { chunkPeriodsBySpan, useActivityStore } from '~/stores/activity';
 import { useCategoryStore } from '~/stores/categories';
-import { createClient, getClient } from '~/util/awclient';
+import { createClient, getClient } from '~/util/pantauclient';
 
 describe('activity store', () => {
   setActivePinia(createPinia());
@@ -49,7 +49,7 @@ describe('activity store', () => {
     ['year', [1, 'year'], null], // one request per (past) year
   ])('bounds active history requests to ~1 year each (%s)', async (_name, periodLength, calls) => {
     activityStore.active.history = {};
-    activityStore.buckets.afk = ['aw-watcher-afk_test'];
+    activityStore.buckets.afk = ['pantau-watcher-afk_test'];
     const querySpy = jest
       .spyOn(getClient(), 'query')
       .mockImplementation(async periods => periods.map(() => []));
@@ -69,7 +69,7 @@ describe('activity store', () => {
   // per-chunk results must be flattened so every period keeps its own data.
   test('keeps active history aligned with its period across chunks', async () => {
     activityStore.active.history = {};
-    activityStore.buckets.afk = ['aw-watcher-afk_test'];
+    activityStore.buckets.afk = ['pantau-watcher-afk_test'];
     const eventFor = (period: string) => ({
       timestamp: period.split('/')[0],
       duration: 1,
@@ -119,7 +119,7 @@ describe('activity store', () => {
 
     test('populates browser state from API response', async () => {
       activityStore.$patch(s => {
-        s.buckets.browser = ['aw-watcher-firefox_test'];
+        s.buckets.browser = ['pantau-watcher-firefox_test'];
       });
       const browserData = {
         domains: [{ data: { $domain: 'example.com' }, duration: 300 }],
@@ -142,7 +142,7 @@ describe('activity store', () => {
 
     test('clears browser state when API returns empty result', async () => {
       activityStore.$patch(s => {
-        s.buckets.browser = ['aw-watcher-firefox_test'];
+        s.buckets.browser = ['pantau-watcher-firefox_test'];
       });
       activityStore.$patch(s => {
         s.browser.top_domains = [{ data: { $domain: 'old.example.com' }, duration: 999 }] as any;
@@ -162,7 +162,7 @@ describe('activity store', () => {
 
     test('passes all browser bucket IDs to the query', async () => {
       activityStore.$patch(s => {
-        s.buckets.browser = ['aw-watcher-chrome_test', 'aw-watcher-firefox_test'];
+        s.buckets.browser = ['pantau-watcher-chrome_test', 'pantau-watcher-firefox_test'];
       });
       const querySpy = jest
         .spyOn(getClient(), 'query')
@@ -172,8 +172,8 @@ describe('activity store', () => {
 
       expect(querySpy).toHaveBeenCalledTimes(1);
       const queryStr = (querySpy.mock.calls[0][1] as string[]).join('\n');
-      expect(queryStr).toContain('aw-watcher-chrome_test');
-      expect(queryStr).toContain('aw-watcher-firefox_test');
+      expect(queryStr).toContain('pantau-watcher-chrome_test');
+      expect(queryStr).toContain('pantau-watcher-firefox_test');
     });
   });
 });

@@ -4,9 +4,9 @@ import { createLocalVue, shallowMount } from '@vue/test-utils';
 import { createTestingPinia } from '@pinia/testing';
 import TrendsComponent from '~/views/Trends.vue';
 import { useBucketsStore } from '~/stores/buckets';
-import { getClient as getClientImpl } from '~/util/awclient';
+import { getClient as getClientImpl } from '~/util/pantauclient';
 
-jest.mock('~/util/awclient', () => ({ getClient: jest.fn() }));
+jest.mock('~/util/pantauclient', () => ({ getClient: jest.fn() }));
 
 // Tests call Options API members directly, which the Vue constructor type doesn't expose.
 const Trends: any = TrendsComponent;
@@ -26,7 +26,7 @@ const STUBS = [
   'b-col',
   'b-card',
   'b-table',
-  'aw-timeline-barchart',
+  'pantau-timeline-barchart',
 ];
 
 const flush = async () => {
@@ -45,7 +45,7 @@ const deferred = () => {
 };
 
 const bucket = (host, type) => ({
-  id: `aw-watcher-${type}_${host}`,
+  id: `pantau-watcher-${type}_${host}`,
   type: type === 'window' ? 'currentwindow' : 'afkstatus',
   hostname: host,
   last_updated: '2026-10-19T10:00:00+00:00',
@@ -206,8 +206,8 @@ describe('Trends refresh ownership', () => {
 
   const hostOf = call => {
     const query = (call.query || []).join(' ');
-    if (query.includes('aw-watcher-window_b')) return 'b';
-    if (query.includes('aw-watcher-window_a')) return 'a';
+    if (query.includes('pantau-watcher-window_b')) return 'b';
+    if (query.includes('pantau-watcher-window_a')) return 'a';
     return undefined;
   };
 

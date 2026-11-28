@@ -79,7 +79,7 @@ import { periodReadable } from '~/util/timeperiod';
 // TODO: Maybe add a "Category Tree"-style visualization?
 
 export default {
-  name: 'aw-score',
+  name: 'pantau-score',
   computed: {
     categories_with_score: function (): IEvent[] {
       // FIXME: Does this get all category time? Or just top ones?

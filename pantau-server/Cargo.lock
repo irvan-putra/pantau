@@ -185,162 +185,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
 
 [[package]]
-name = "aw-client-rust"
-version = "0.1.0"
-dependencies = [
- "aw-datastore",
- "aw-models",
- "aw-server",
- "aw-transform",
- "chrono",
- "clap",
- "dirs",
- "fs4",
- "gethostname",
- "libc",
- "log",
- "phf",
- "reqwest",
- "rocket",
- "serde",
- "serde_json",
- "thiserror 2.0.12",
- "tokio",
- "tokio-test",
- "toml 0.9.6",
-]
-
-[[package]]
-name = "aw-datastore"
-version = "0.1.0"
-dependencies = [
- "aw-models",
- "aw-transform",
- "chrono",
- "criterion",
- "dirs",
- "log",
- "mpsc_requests",
- "regex",
- "rusqlite",
- "serde",
- "serde_json",
- "tempfile",
- "zeroize",
-]
-
-[[package]]
-name = "aw-models"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "log",
- "schemars",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "aw-query"
-version = "0.1.0"
-dependencies = [
- "aw-datastore",
- "aw-models",
- "aw-transform",
- "chrono",
- "criterion",
- "fancy-regex",
- "log",
- "plex",
- "proptest",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "aw-server"
-version = "0.14.0"
-dependencies = [
- "android_logger",
- "aw-client-rust",
- "aw-datastore",
- "aw-models",
- "aw-query",
- "aw-transform",
- "chrono",
- "clap",
- "criterion",
- "dirs",
- "fern",
- "gethostname",
- "jemallocator",
- "jni 0.20.0",
- "lazy_static",
- "libc",
- "log",
- "log-panics",
- "openssl-sys",
- "regex",
- "reqwest",
- "rocket",
- "rocket_cors",
- "rusqlite",
- "rust-embed",
- "sd-notify",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "subtle",
- "tempfile",
- "tokio",
- "toml 0.9.6",
- "uuid",
-]
-
-[[package]]
-name = "aw-sync"
-version = "0.1.0"
-dependencies = [
- "android_logger",
- "aw-client-rust",
- "aw-datastore",
- "aw-models",
- "aw-server",
- "chrono",
- "clap",
- "ctrlc",
- "dirs",
- "gethostname",
- "jni 0.21.1",
- "log",
- "openssl",
- "reqwest",
- "rusqlite",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "toml 0.9.6",
- "windows-sys 0.59.0",
- "zstd",
-]
-
-[[package]]
-name = "aw-transform"
-version = "0.1.0"
-dependencies = [
- "aw-models",
- "chrono",
- "criterion",
- "fancy-regex",
- "log",
- "lru",
- "serde",
- "serde_json",
- "url",
-]
-
-[[package]]
 name = "backtrace"
 version = "0.3.75"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2021,6 +1865,162 @@ checksum = "30d5b2194ed13191c1999ae0704b7839fb18384fa22e49b57eeaa97d79ce40da"
 dependencies = [
  "libc",
  "winapi",
+]
+
+[[package]]
+name = "pantau-client-rust"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "clap",
+ "dirs",
+ "fs4",
+ "gethostname",
+ "libc",
+ "log",
+ "pantau-datastore",
+ "pantau-models",
+ "pantau-server",
+ "pantau-transform",
+ "phf",
+ "reqwest",
+ "rocket",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.12",
+ "tokio",
+ "tokio-test",
+ "toml 0.9.6",
+]
+
+[[package]]
+name = "pantau-datastore"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "criterion",
+ "dirs",
+ "log",
+ "mpsc_requests",
+ "pantau-models",
+ "pantau-transform",
+ "regex",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "zeroize",
+]
+
+[[package]]
+name = "pantau-models"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "log",
+ "schemars",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "pantau-query"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "criterion",
+ "fancy-regex",
+ "log",
+ "pantau-datastore",
+ "pantau-models",
+ "pantau-transform",
+ "plex",
+ "proptest",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "pantau-server"
+version = "0.1.0"
+dependencies = [
+ "android_logger",
+ "chrono",
+ "clap",
+ "criterion",
+ "dirs",
+ "fern",
+ "gethostname",
+ "jemallocator",
+ "jni 0.20.0",
+ "lazy_static",
+ "libc",
+ "log",
+ "log-panics",
+ "openssl-sys",
+ "pantau-client-rust",
+ "pantau-datastore",
+ "pantau-models",
+ "pantau-query",
+ "pantau-transform",
+ "regex",
+ "reqwest",
+ "rocket",
+ "rocket_cors",
+ "rusqlite",
+ "rust-embed",
+ "sd-notify",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "subtle",
+ "tempfile",
+ "tokio",
+ "toml 0.9.6",
+ "uuid",
+]
+
+[[package]]
+name = "pantau-sync"
+version = "0.1.0"
+dependencies = [
+ "android_logger",
+ "chrono",
+ "clap",
+ "ctrlc",
+ "dirs",
+ "gethostname",
+ "jni 0.21.1",
+ "log",
+ "openssl",
+ "pantau-client-rust",
+ "pantau-datastore",
+ "pantau-models",
+ "pantau-server",
+ "reqwest",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "toml 0.9.6",
+ "windows-sys 0.59.0",
+ "zstd",
+]
+
+[[package]]
+name = "pantau-transform"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "criterion",
+ "fancy-regex",
+ "log",
+ "lru",
+ "pantau-models",
+ "serde",
+ "serde_json",
+ "url",
 ]
 
 [[package]]

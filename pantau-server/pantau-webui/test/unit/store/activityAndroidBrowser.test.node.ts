@@ -1,7 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia';
 
 import { useActivityStore } from '~/stores/activity';
-import { createClient, getClient } from '~/util/awclient';
+import { createClient, getClient } from '~/util/pantauclient';
 
 createClient();
 
@@ -17,8 +17,8 @@ describe('Android browser completion', () => {
 
   test('keeps browser-only querying for ScreenTime imports', async () => {
     const store = useActivityStore();
-    store.buckets.android = ['aw-import-screentime_device'];
-    store.buckets.browser = ['aw-watcher-web-chrome'];
+    store.buckets.android = ['pantau-import-screentime_device'];
+    store.buckets.browser = ['pantau-watcher-web-chrome'];
     store.browser.available = true;
     const queryBrowserOnly = jest.spyOn(store, 'query_browser_only').mockResolvedValue();
     const query = jest
@@ -39,8 +39,8 @@ describe('Android browser completion', () => {
 
   test('completes browser state when the app query returns no result', async () => {
     const store = useActivityStore();
-    store.buckets.android = ['aw-watcher-android_device'];
-    store.buckets.browser = ['aw-watcher-web-chrome'];
+    store.buckets.android = ['pantau-watcher-android_device'];
+    store.buckets.browser = ['pantau-watcher-web-chrome'];
     store.browser.available = true;
     store.browser.top_domains = null;
     store.browser.top_urls = null;
@@ -59,8 +59,8 @@ describe('Android browser completion', () => {
 
   test('completes empty browser state when a browser chunk fails', async () => {
     const store = useActivityStore();
-    store.buckets.android = ['aw-watcher-android_device'];
-    store.buckets.browser = ['aw-watcher-web-chrome'];
+    store.buckets.android = ['pantau-watcher-android_device'];
+    store.buckets.browser = ['pantau-watcher-web-chrome'];
     store.browser.available = true;
     store.browser.top_domains = null;
     store.browser.top_urls = null;
@@ -86,8 +86,8 @@ describe('Android browser completion', () => {
 
   test('ranks a shared domain above chunk-local leaders after merging', async () => {
     const store = useActivityStore();
-    store.buckets.android = ['aw-watcher-android_device'];
-    store.buckets.browser = ['aw-watcher-web-chrome'];
+    store.buckets.android = ['pantau-watcher-android_device'];
+    store.buckets.browser = ['pantau-watcher-web-chrome'];
     store.browser.available = true;
     const chunks = [0, 1].map(chunk => [
       ...Array.from({ length: 100 }, (_, i) => event(`chunk${chunk}-${i}.example`, 11)),

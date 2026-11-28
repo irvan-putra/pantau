@@ -2,7 +2,7 @@
 
 exports[`browserSearchQuery with browser bucket generates valid query 1`] = `
 "browser_results = [];
-events_b0 = flood(query_bucket("aw-watcher-web-firefox_testhost"));
+events_b0 = flood(query_bucket("pantau-watcher-web-firefox_testhost"));
 events_b0 = split_url_events(events_b0);
 url_b0 = filter_keyvals_regex(events_b0, "url", "(?i)github\\.com");
 title_b0 = filter_keyvals_regex(events_b0, "title", "(?i)github\\.com");
@@ -13,9 +13,9 @@ RETURN = browser_results;"
 `;
 
 exports[`generate fullDesktopQuery 1`] = `
-"events = flood(query_bucket("aw-watcher-window_testhost"));
+"events = flood(query_bucket("pantau-watcher-window_testhost"));
 raw_window_events = events;
-not_afk = flood(query_bucket("aw-watcher-afk_testhost"));
+not_afk = flood(query_bucket("pantau-watcher-afk_testhost"));
 not_afk = filter_keyvals(not_afk, "status", ["not-afk"]);
 not_treat_as_afk = filter_keyvals_regex(events, "app", "meow|nyaan|specials: \\w(\\\\)");
 not_afk = period_union(not_afk, not_treat_as_afk);
@@ -73,7 +73,7 @@ RETURN = {
 
 exports[`generate fullDesktopQuery 2`] = `
 "not_afk = [];
-not_afk_curr = query_bucket("aw-watcher-afk_testhost");
+not_afk_curr = query_bucket("pantau-watcher-afk_testhost");
 not_afk_curr = filter_keyvals(not_afk_curr, "status", ["not-afk"]);
 not_afk = union_no_overlap(not_afk, not_afk_curr);
 not_afk = merge_events_by_keys(not_afk, ["status"]);

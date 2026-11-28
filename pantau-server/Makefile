@@ -1,7 +1,7 @@
-.PHONY: all aw-server pantau-webui build install package set-version test test-coverage test-coverage-tarpaulin test-coverage-grcov coverage coverage-html coverage-lcov
+.PHONY: all pantau-server pantau-webui build install package set-version test test-coverage test-coverage-tarpaulin test-coverage-grcov coverage coverage-html coverage-lcov
 
 all: build
-build: aw-server aw-sync
+build: pantau-server pantau-sync
 
 DESTDIR :=
 ifeq ($(SUDO_USER),)
@@ -20,11 +20,11 @@ else
 	targetdir := release
 endif
 
-aw-server: set-version pantau-webui
-	cargo build $(cargoflag) --bin aw-server
+pantau-server: set-version pantau-webui
+	cargo build $(cargoflag) --bin pantau-server
 
-aw-sync: set-version
-	cargo build $(cargoflag) --bin aw-sync
+pantau-sync: set-version
+	cargo build $(cargoflag) --bin pantau-sync
 
 pantau-webui:
 ifeq ($(SKIP_WEBUI),true) # Skip building webui if SKIP_WEBUI is true
@@ -53,7 +53,7 @@ set-version:
 	@if [ "$(GITHUB_REF_TYPE)" = "tag" ] && [ -n "$(GITHUB_REF_NAME)" ]; then \
 		VERSION_SEMVER=$(shell echo $(GITHUB_REF_NAME:v%=%) | sed -E 's/([0-9]+)\.([0-9]+)\.([0-9]+)-?(a|alpha|b|beta|rc)([0-9]+)/\1.\2.\3-\4.\5/; s/-b(.[0-9]+)/-beta\1/; s/-a(.[0-9+])/-alpha\1/'); \
 		echo "Building release $(GITHUB_REF_NAME) ($$VERSION_SEMVER), setting version in Cargo.toml"; \
-	    perl -i -pe "s/^version = .*/version = \"$$VERSION_SEMVER\"/" aw-server/Cargo.toml; \
+	    perl -i -pe "s/^version = .*/version = \"$$VERSION_SEMVER\"/" pantau-server/Cargo.toml; \
 	fi
 
 test-coverage-grcov:
@@ -71,7 +71,7 @@ endif
 coverage-tarpaulin-html:
 	cargo tarpaulin -o html --output-dir coverage-html
 
-GRCOV_PARAMS=$(shell find .cov -name "grcov-*.profraw" -print) --binary-path=./target/debug/aw-server -s . --llvm --branch --ignore-not-existing
+GRCOV_PARAMS=$(shell find .cov -name "grcov-*.profraw" -print) --binary-path=./target/debug/pantau-server -s . --llvm --branch --ignore-not-existing
 
 coverage-grcov-html: test-coverage-grcov
 	grcov ${GRCOV_PARAMS} -t html -o ./target/debug/$@/
@@ -88,23 +88,23 @@ package:
 	rm -rf target/package
 	mkdir -p target/package
 	# Copy binaries
-	cp target/$(targetdir)/aw-server target/package/aw-server-rust
-	cp target/$(targetdir)/aw-sync target/package/aw-sync
+	cp target/$(targetdir)/pantau-server target/package/pantau-server
+	cp target/$(targetdir)/pantau-sync target/package/pantau-sync
 	# Copy service file
-	cp -f aw-server.service target/package/aw-server.service
-	# Copy everything into `dist/aw-server-rust`
+	cp -f pantau-server.service target/package/pantau-server.service
+	# Copy everything into `dist/pantau-server`
 	mkdir -p dist
-	rm -rf dist/aw-server-rust
-	cp -rf target/package dist/aw-server-rust
+	rm -rf dist/pantau-server
+	cp -rf target/package dist/pantau-server
 
 install:
-	# Install aw-server and aw-sync executables
+	# Install pantau-server and pantau-sync executables
 	mkdir -p $(DESTDIR)$(PREFIX)/bin/
-	install -m 755 target/$(targetdir)/aw-server $(DESTDIR)$(PREFIX)/bin/aw-server
-	install -m 755 target/$(targetdir)/aw-sync $(DESTDIR)$(PREFIX)/bin/aw-sync
+	install -m 755 target/$(targetdir)/pantau-server $(DESTDIR)$(PREFIX)/bin/pantau-server
+	install -m 755 target/$(targetdir)/pantau-sync $(DESTDIR)$(PREFIX)/bin/pantau-sync
 	# Install systemd user service
 	mkdir -p $(DESTDIR)$(PREFIX)/lib/systemd/user
-	install -m 644 aw-server.service $(DESTDIR)$(PREFIX)/lib/systemd/user/aw-server.service
+	install -m 644 pantau-server.service $(DESTDIR)$(PREFIX)/lib/systemd/user/pantau-server.service
 
 clean:
 	cargo clean

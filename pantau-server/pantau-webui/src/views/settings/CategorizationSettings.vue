@@ -233,7 +233,7 @@ export default {
       const activeSetId = this.categoryStore.active_set_ids[0] || 'default';
       const export_data = { id: activeSetId, categories: this.categoryStore.classes_clean };
       const text = JSON.stringify(export_data, null, 2);
-      await downloadFile(`aw-category-export-${export_data.id}.json`, text, 'application/json');
+      await downloadFile(`pantau-category-export-${export_data.id}.json`, text, 'application/json');
     },
     importCategories: async function (elem) {
       const file = elem.target.files[0];

@@ -16,7 +16,7 @@ svg {
 import timeline from './timeline';
 
 export default {
-  name: 'aw-timeline',
+  name: 'pantau-timeline',
   props: {
     chunks: { type: Object },
     show_afk: { type: Boolean },

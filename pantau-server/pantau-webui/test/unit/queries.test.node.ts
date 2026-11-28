@@ -313,8 +313,8 @@ describe('browser_appname_regex', () => {
 
 describe('chrome fork matching in generated query', () => {
   const params = {
-    bid_window: 'aw-watcher-window_testhost',
-    bid_afk: 'aw-watcher-afk_testhost',
+    bid_window: 'pantau-watcher-window_testhost',
+    bid_afk: 'pantau-watcher-afk_testhost',
     filter_afk: true,
     include_audible: false,
     categories: [],
@@ -324,7 +324,7 @@ describe('chrome fork matching in generated query', () => {
   test('chrome bucket query includes Dia bundle id and process-name regex', () => {
     const query = fullDesktopQuery({
       ...params,
-      bid_browsers: ['aw-watcher-web-chrome_testhost'],
+      bid_browsers: ['pantau-watcher-web-chrome_testhost'],
     }).join('\n');
     expect(query).toContain('company.thebrowser.dia');
     // After fix: JSON.stringify double-escaping is undone, so query has single \.
@@ -334,7 +334,7 @@ describe('chrome fork matching in generated query', () => {
   test('chrome-only bucket (no dedicated Helium bucket) still matches Helium app name (#898)', () => {
     const query = fullDesktopQuery({
       ...params,
-      bid_browsers: ['aw-watcher-web-chrome_testhost'],
+      bid_browsers: ['pantau-watcher-web-chrome_testhost'],
     }).join('\n');
     expect(query).toContain('helium(\\.exe)?$');
   });
@@ -342,7 +342,7 @@ describe('chrome fork matching in generated query', () => {
   test('mixed chrome and Helium buckets: Helium bucket owns Helium events, chrome stream excludes Helium', () => {
     const query = fullDesktopQuery({
       ...params,
-      bid_browsers: ['aw-watcher-web-chrome_testhost', 'aw-watcher-web-helium_testhost'],
+      bid_browsers: ['pantau-watcher-web-chrome_testhost', 'pantau-watcher-web-helium_testhost'],
     }).join('\n');
     const chromeWindowFilter = query.slice(
       query.indexOf('window_chrome_re ='),
@@ -364,7 +364,7 @@ describe('chrome fork matching in generated query', () => {
   test('mixed chrome and Arc buckets: Arc bucket owns Arc events, chrome stream excludes Arc', () => {
     const query = fullDesktopQuery({
       ...params,
-      bid_browsers: ['aw-watcher-web-chrome_testhost', 'aw-watcher-web-arc_testhost'],
+      bid_browsers: ['pantau-watcher-web-chrome_testhost', 'pantau-watcher-web-arc_testhost'],
     }).join('\n');
     const chromeWindowFilter = query.slice(
       query.indexOf('window_chrome_re ='),
@@ -386,7 +386,7 @@ describe('chrome fork matching in generated query', () => {
   test('unrelated browser buckets concat instead of dropping overlaps', () => {
     const query = fullDesktopQuery({
       ...params,
-      bid_browsers: ['aw-watcher-web-chrome_testhost', 'aw-watcher-web-firefox_testhost'],
+      bid_browsers: ['pantau-watcher-web-chrome_testhost', 'pantau-watcher-web-firefox_testhost'],
     }).join('\n');
     expect(query).toContain('browser_events = concat(browser_events, events_chrome);');
     expect(query).toContain('browser_events = concat(browser_events, events_firefox);');
@@ -399,9 +399,9 @@ describe('chrome fork matching in generated query', () => {
     const query = fullDesktopQuery({
       ...params,
       bid_browsers: [
-        'aw-watcher-web-chrome_testhost',
-        'aw-watcher-web-arc_testhost',
-        'aw-watcher-web-firefox_testhost',
+        'pantau-watcher-web-chrome_testhost',
+        'pantau-watcher-web-arc_testhost',
+        'pantau-watcher-web-firefox_testhost',
       ],
     }).join('\n');
     expect(query).toContain('browser_events = concat(browser_events, events_chrome);');
@@ -412,8 +412,8 @@ describe('chrome fork matching in generated query', () => {
 
 describe('browser regex escaping in generated query', () => {
   const params = {
-    bid_window: 'aw-watcher-window_testhost',
-    bid_afk: 'aw-watcher-afk_testhost',
+    bid_window: 'pantau-watcher-window_testhost',
+    bid_afk: 'pantau-watcher-afk_testhost',
     filter_afk: true,
     include_audible: false,
     categories: [],
@@ -427,7 +427,7 @@ describe('browser regex escaping in generated query', () => {
     // Windows never matched.
     const query = fullDesktopQuery({
       ...params,
-      bid_browsers: ['aw-watcher-web-arc_testhost'],
+      bid_browsers: ['pantau-watcher-web-arc_testhost'],
     }).join('\n');
     expect(query).toContain('window_arc_re =');
     // After fix: single backslash (\.exe), not double (\\. exe)
@@ -438,7 +438,7 @@ describe('browser regex escaping in generated query', () => {
   test('chrome bucket regex with embedded arc/dia patterns uses single backslash', () => {
     const query = fullDesktopQuery({
       ...params,
-      bid_browsers: ['aw-watcher-web-chrome_testhost'],
+      bid_browsers: ['pantau-watcher-web-chrome_testhost'],
     }).join('\n');
     expect(query).toContain('window_chrome_re =');
     // arc and dia are embedded in the chrome regex; both should have single backslash
@@ -451,10 +451,10 @@ describe('browser regex escaping in generated query', () => {
 
 describe('querystr_to_array', () => {
   test('splits simple multi-statement query correctly', () => {
-    const query = 'events = query_bucket("aw-watcher-window_host"); RETURN = {"events": events};';
+    const query = 'events = query_bucket("pantau-watcher-window_host"); RETURN = {"events": events};';
     const result = querystr_to_array(query);
     expect(result).toHaveLength(2);
-    expect(result[0]).toBe('events = query_bucket("aw-watcher-window_host");');
+    expect(result[0]).toBe('events = query_bucket("pantau-watcher-window_host");');
     expect(result[1]).toBe('RETURN = {"events": events};');
   });
 
@@ -497,10 +497,10 @@ describe('generated AQL contains no JavaScript comments', () => {
     [['Work'], { type: 'regex', regex: 'https://work|/\\*' }],
   ];
   const desktop: DesktopQueryParams = {
-    bid_window: 'aw-watcher-window_testhost',
-    bid_afk: 'aw-watcher-afk_testhost',
-    bid_browsers: ['aw-watcher-web-firefox_testhost'],
-    bid_stopwatch: 'aw-stopwatch',
+    bid_window: 'pantau-watcher-window_testhost',
+    bid_afk: 'pantau-watcher-afk_testhost',
+    bid_browsers: ['pantau-watcher-web-firefox_testhost'],
+    bid_stopwatch: 'pantau-stopwatch',
     filter_afk: true,
     include_audible: true,
     always_active_pattern: 'zoom',
@@ -509,7 +509,7 @@ describe('generated AQL contains no JavaScript comments', () => {
   };
   const multi: MultiQueryParams = {
     hosts: ['testhost', 'phone'],
-    host_params: { phone: { bid_android: 'aw-watcher-android-test' } },
+    host_params: { phone: { bid_android: 'pantau-watcher-android-test' } },
     filter_afk: true,
     always_active_pattern: '',
     categories,
@@ -522,9 +522,9 @@ describe('generated AQL contains no JavaScript comments', () => {
     ['analysisContextQuery', () => analysisContextQuery(desktop)],
     ['categoryQuery (desktop)', () => categoryQuery(desktop)],
     ['categoryQuery (multidevice)', () => categoryQuery(multi)],
-    ['appQuery', () => appQuery('aw-watcher-android-test', categories, [])],
-    ['editorActivityQuery', () => editorActivityQuery(['aw-watcher-vim_testhost'])],
-    ['activityQuery', () => activityQuery(['aw-watcher-afk_testhost'])],
+    ['appQuery', () => appQuery('pantau-watcher-android-test', categories, [])],
+    ['editorActivityQuery', () => editorActivityQuery(['pantau-watcher-vim_testhost'])],
+    ['activityQuery', () => activityQuery(['pantau-watcher-afk_testhost'])],
   ])('%s', (_name, build) => {
     const query = build().join('\n');
     const code = stripStringLiterals(query);
@@ -541,7 +541,7 @@ describe('generated AQL contains no JavaScript comments', () => {
 });
 
 // Regression guard for ActivityWatch/aw-webui#959:
-// aw-watcher-android events carry "app"/"package"/"classname" but NOT "title".
+// pantau-watcher-android events carry "app"/"package"/"classname" but NOT "title".
 // merge_events_by_keys skips events missing any requested key, so including
 // "title" in the Android (non-iOS) path collapsed all activity to 0s.
 describe('appQuery merge key regression', () => {
@@ -549,7 +549,7 @@ describe('appQuery merge key regression', () => {
   const filter_categories: string[][] = [];
 
   test('Android watcher path does NOT merge on "title"', () => {
-    const q = appQuery('aw-watcher-android_device', categories, filter_categories, false);
+    const q = appQuery('pantau-watcher-android_device', categories, filter_categories, false);
     const joined = q.join('\n');
     // The canonical-events step must not reference "title" for the non-iOS path
     expect(joined).not.toContain('merge_events_by_keys(events, ["app", "title"])');
@@ -559,7 +559,7 @@ describe('appQuery merge key regression', () => {
   });
 
   test('iOS ScreenTime path DOES merge on "title"', () => {
-    const q = appQuery('aw-import-screentime_device', categories, filter_categories, true);
+    const q = appQuery('pantau-import-screentime_device', categories, filter_categories, true);
     const joined = q.join('\n');
     // The canonical-events step must reference "title" for the iOS path
     expect(joined).toContain('merge_events_by_keys(events, ["app", "title"])');
@@ -581,7 +581,7 @@ describe('categoryQuery merge key regression (ScreenTime callers)', () => {
 
   test('Android watcher bucket does NOT merge on "title" in category query', () => {
     const q = categoryQuery({
-      bid_android: 'aw-watcher-android_device',
+      bid_android: 'pantau-watcher-android_device',
       categories,
       filter_categories,
       filter_afk: false,
@@ -592,7 +592,7 @@ describe('categoryQuery merge key regression (ScreenTime callers)', () => {
 
   test('iOS ScreenTime bucket DOES merge on "title" in category query when isIos=true', () => {
     const q = categoryQuery({
-      bid_android: 'aw-import-screentime_device',
+      bid_android: 'pantau-import-screentime_device',
       isIos: true,
       categories,
       filter_categories,
@@ -605,7 +605,7 @@ describe('categoryQuery merge key regression (ScreenTime callers)', () => {
 
 test('canonicalEvents serializes select_keys into categorize()', () => {
   const query = canonicalEvents({
-    bid_android: 'aw-watcher-android_test',
+    bid_android: 'pantau-watcher-android_test',
     categories: [[['Work'], { type: 'regex', regex: 'Firefox', select_keys: ['app'] }]],
     filter_categories: [],
   });
@@ -616,8 +616,8 @@ test('canonicalEvents serializes select_keys into categorize()', () => {
 describe('androidBrowserQuery', () => {
   test('matches mobile packages exactly without desktop substring regexes', () => {
     const joined = androidBrowserQuery(
-      'aw-watcher-android_device',
-      ['aw-watcher-web-firefox', 'aw-watcher-web-brave'],
+      'pantau-watcher-android_device',
+      ['pantau-watcher-web-firefox', 'pantau-watcher-web-brave'],
       [],
       []
     ).join('\n');
@@ -635,8 +635,8 @@ describe('androidBrowserQuery', () => {
     ['edge', 'com.microsoft.emmx.dev'],
   ])('matches the Android package for %s without losing URL events', (browser, androidPackage) => {
     const joined = androidBrowserQuery(
-      'aw-watcher-android_device',
-      [`aw-watcher-web-${browser}_phone`],
+      'pantau-watcher-android_device',
+      [`pantau-watcher-web-${browser}_phone`],
       [],
       []
     ).join('\n');
@@ -649,42 +649,42 @@ describe('androidBrowserQuery', () => {
 
   test('does not treat browser names in a hostname or profile as bucket identifiers', () => {
     const joined = androidBrowserQuery(
-      'aw-watcher-android_device',
-      ['aw-watcher-web-firefox_chromephone', 'aw-watcher-web-brave_firefox-profile'],
+      'pantau-watcher-android_device',
+      ['pantau-watcher-web-firefox_chromephone', 'pantau-watcher-web-brave_firefox-profile'],
       [],
       []
     ).join('\n');
     expect(joined.match(/filter_period_intersect/g)).toHaveLength(2);
     expect(joined).not.toContain('events_chrome =');
     expect(joined).toContain(
-      'events_firefox = flood(query_bucket("aw-watcher-web-firefox_chromephone"))'
+      'events_firefox = flood(query_bucket("pantau-watcher-web-firefox_chromephone"))'
     );
     expect(joined).toContain(
-      'events_brave = flood(query_bucket("aw-watcher-web-brave_firefox-profile"))'
+      'events_brave = flood(query_bucket("pantau-watcher-web-brave_firefox-profile"))'
     );
   });
 
   test('preserves browser-only data for unknown custom browser names', () => {
     const joined = androidBrowserQuery(
-      'aw-watcher-android_device',
-      ['aw-watcher-web-cromite_phone', 'aw-watcher-web-personal_phone', 'aw-watcher-web-arc_phone'],
+      'pantau-watcher-android_device',
+      ['pantau-watcher-web-cromite_phone', 'pantau-watcher-web-personal_phone', 'pantau-watcher-web-arc_phone'],
       [],
       []
     ).join('\n');
-    expect(joined).toContain('query_bucket("aw-watcher-web-cromite_phone")');
-    expect(joined).toContain('query_bucket("aw-watcher-web-personal_phone")');
-    expect(joined).toContain('query_bucket("aw-watcher-web-arc_phone")');
+    expect(joined).toContain('query_bucket("pantau-watcher-web-cromite_phone")');
+    expect(joined).toContain('query_bucket("pantau-watcher-web-personal_phone")');
+    expect(joined).toContain('query_bucket("pantau-watcher-web-arc_phone")');
     expect(joined).not.toContain('filter_period_intersect');
     expect(joined).toContain('split_url_events');
   });
 
   test('queries every bucket when a browser has multiple profiles', () => {
     const buckets = [
-      'aw-watcher-web-firefox_profile1',
-      'aw-watcher-web-firefox_profile2',
-      'aw-watcher-web-firefox-synced-from-phone',
+      'pantau-watcher-web-firefox_profile1',
+      'pantau-watcher-web-firefox_profile2',
+      'pantau-watcher-web-firefox-synced-from-phone',
     ];
-    const joined = androidBrowserQuery('aw-watcher-android_device', buckets, [], []).join('\n');
+    const joined = androidBrowserQuery('pantau-watcher-android_device', buckets, [], []).join('\n');
     for (const bucket of buckets) {
       expect(joined).toContain(`query_bucket("${bucket}")`);
     }
@@ -693,8 +693,8 @@ describe('androidBrowserQuery', () => {
 
   test('keeps all browser aggregates until chunks have been merged', () => {
     const joined = androidBrowserQuery(
-      'aw-watcher-android_device',
-      ['aw-watcher-web-chrome'],
+      'pantau-watcher-android_device',
+      ['pantau-watcher-web-chrome'],
       [],
       []
     ).join('\n');
@@ -703,8 +703,8 @@ describe('androidBrowserQuery', () => {
 
   test('keeps event timestamps so URL intersection uses real foreground periods', () => {
     const joined = androidBrowserQuery(
-      'aw-watcher-android_device',
-      ['aw-watcher-web-chrome'],
+      'pantau-watcher-android_device',
+      ['pantau-watcher-web-chrome'],
       [],
       [],
       false
@@ -718,8 +718,8 @@ describe('androidBrowserQuery', () => {
 
   test('does not apply category filter before selecting browser foreground periods', () => {
     const joined = androidBrowserQuery(
-      'aw-watcher-android_device',
-      ['aw-watcher-web-chrome'],
+      'pantau-watcher-android_device',
+      ['pantau-watcher-web-chrome'],
       [[['Work'], { type: 'regex', regex: 'Chrome' }]],
       [['Work']],
       false
@@ -730,8 +730,8 @@ describe('androidBrowserQuery', () => {
 
   test('returns browser domains, urls, and titles in RETURN', () => {
     const joined = androidBrowserQuery(
-      'aw-watcher-android_device',
-      ['aw-watcher-web-chrome'],
+      'pantau-watcher-android_device',
+      ['pantau-watcher-web-chrome'],
       [],
       [],
       false
@@ -745,19 +745,19 @@ describe('androidBrowserQuery', () => {
 
 describe('browserOnlyQuery', () => {
   test('returns a non-empty query array', () => {
-    const q = browserOnlyQuery(['aw-watcher-web-firefox']);
+    const q = browserOnlyQuery(['pantau-watcher-web-firefox']);
     expect(q.length).toBeGreaterThan(0);
   });
 
   test('queries all provided browser buckets', () => {
-    const buckets = ['aw-watcher-web-firefox', 'aw-watcher-web-chrome'];
+    const buckets = ['pantau-watcher-web-firefox', 'pantau-watcher-web-chrome'];
     const joined = browserOnlyQuery(buckets).join('\n');
-    expect(joined).toContain('"aw-watcher-web-firefox"');
-    expect(joined).toContain('"aw-watcher-web-chrome"');
+    expect(joined).toContain('"pantau-watcher-web-firefox"');
+    expect(joined).toContain('"pantau-watcher-web-chrome"');
   });
 
   test('returns browser domains, urls, and titles in RETURN', () => {
-    const joined = browserOnlyQuery(['aw-watcher-web-firefox']).join('\n');
+    const joined = browserOnlyQuery(['pantau-watcher-web-firefox']).join('\n');
     expect(joined).toContain('"domains"');
     expect(joined).toContain('"urls"');
     expect(joined).toContain('"titles"');
@@ -765,7 +765,7 @@ describe('browserOnlyQuery', () => {
   });
 
   test('no inline or block comments in generated query', () => {
-    const joined = browserOnlyQuery(['aw-watcher-web-firefox']).join('\n');
+    const joined = browserOnlyQuery(['pantau-watcher-web-firefox']).join('\n');
     const stripped = joined.replace(/"[^"]*"/g, '""');
     expect(stripped).not.toMatch(/\/\//);
     expect(stripped).not.toMatch(/\/\*/);

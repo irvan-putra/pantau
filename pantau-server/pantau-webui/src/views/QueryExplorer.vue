@@ -47,7 +47,7 @@ div
 
   hr
 
-  aw-selectable-eventview(:events="events", :event_type="event_type")
+  pantau-selectable-eventview(:events="events", :event_type="event_type")
 
   b-modal(
     v-model="showSaveQueryModal"
@@ -115,8 +115,8 @@ export default {
 
     if (_.isEmpty(this.$route.query.q)) {
       queryCode = `
-afk_events = query_bucket(find_bucket("aw-watcher-afk_"));
-window_events = query_bucket(find_bucket("aw-watcher-window_"));
+afk_events = query_bucket(find_bucket("pantau-watcher-afk_"));
+window_events = query_bucket(find_bucket("pantau-watcher-window_"));
 window_events = filter_period_intersect(window_events, filter_keyvals(afk_events, "status", ["not-afk"]));
 merged_events = merge_events_by_keys(window_events, ["app", "title"]);
 merged_events = categorize(merged_events, __CATEGORIES__);
@@ -323,7 +323,7 @@ RETURN = sort_by_duration(merged_events);
       const timeperiods = [moment(this.startdate).format() + '/' + moment(this.enddate).format()];
 
       try {
-        const data = await this.$aw.query(timeperiods, query);
+        const data = await this.$pantau.query(timeperiods, query);
         this.events = data[0];
         this.error = '';
       } catch (e) {

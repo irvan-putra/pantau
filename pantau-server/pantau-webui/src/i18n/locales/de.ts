@@ -66,7 +66,7 @@ export default {
     requestFailed: 'Die Anfrage ist fehlgeschlagen.',
     all: 'Alle',
     uncategorized: 'Nicht kategorisiert',
-    requiresAfk: 'erfordert aw-watcher-afk',
+    requiresAfk: 'erfordert pantau-watcher-afk',
     unknown: 'unbekannt',
   },
   notFound: {
@@ -122,13 +122,13 @@ export default {
     },
     notifications: {
       title: 'Benachrichtigungen',
-      help: 'Gemeinsame aw-notify-Schwellenwerte für Benachrichtigungen unter Android und Desktop konfigurieren.',
+      help: 'Gemeinsame pantau-notify-Schwellenwerte für Benachrichtigungen unter Android und Desktop konfigurieren.',
       activityTitle: 'Aktivitätsbenachrichtigungen',
-      activityHelp: 'aw-notify-Benachrichtigungen für Android und Desktop konfigurieren',
+      activityHelp: 'pantau-notify-Benachrichtigungen für Android und Desktop konfigurieren',
       saving: 'Speichern…',
       saved: 'Einstellungen gespeichert.',
       alertsHelp:
-        'Benachrichtigungen werden von aw-notify regelmäßig geprüft. Jede Benachrichtigung wird ausgelöst, wenn die aufgelaufene Zeit einen Schwellenwert überschreitet. Dieselbe Konfiguration funktioniert unter Android und in aw-tauri.',
+        'Benachrichtigungen werden von pantau-notify regelmäßig geprüft. Jede Benachrichtigung wird ausgelöst, wenn die aufgelaufene Zeit einen Schwellenwert überschreitet. Dieselbe Konfiguration funktioniert unter Android und in aw-tauri.',
       noAlerts: 'Keine Benachrichtigungen konfiguriert.',
       label: 'Bezeichnung',
       labelPlaceholder: 'z. B. Arbeit',
@@ -146,7 +146,7 @@ export default {
       goalWarning: 'Warnung (Limit überschritten)',
       goalReached: 'Ziel (Zielwert erreicht)',
       unsupportedFormat:
-        'Die gespeicherte aw-notify-Einstellung hat ein nicht unterstütztes Format.',
+        'Die gespeicherte pantau-notify-Einstellung hat ein nicht unterstütztes Format.',
       loadFailed: 'Einstellungen konnten nicht geladen werden: {error}',
       saveFailed: 'Einstellungen konnten nicht gespeichert werden: {error}',
       thresholdsInvalid:
@@ -182,10 +182,6 @@ export default {
       developer: 'Entwickler',
     },
     language: { title: 'Sprache', help: 'Sprache der Web-Oberfläche.' },
-    releaseNotification: {
-      title: 'Auf neue Versionen prüfen',
-      help: 'Wenn aktiviert, prüft die Weboberfläche einmal täglich auf eine neue ActivityWatch-Version und zeigt einen Hinweis an.',
-    },
     color: {
       title: 'Ersatzfarben verwenden',
       help: 'Alte Farbgebung für einige Visualisierungen ohne Kategorie oder Kategoriefarbe.',
@@ -275,45 +271,12 @@ export default {
     intro3:
       'Als Entwickler können Sie mit einem Watcher, einer Visualisierung o. Ä. beitragen und im Forum teilen!',
     thanks: 'Danke, dass Sie ActivityWatch nutzen!',
-    surveyFill: 'Nehmen Sie an unserer Nutzerumfrage teil',
-    surveySuffix: 'um mitzubestimmen, was als Nächstes kommt.',
-    surveyOr: 'oder',
-    voteForum: 'stimmen Sie im Forum für Funktionen ab',
-    spreadTitle: 'Weiterempfehlen',
-    spread1:
-      'Nichts motiviert mehr als Nutzer, die ActivityWatch ausprobieren. Teilen Sie es — wir machen es noch besser!',
-    spreadReview: 'Geben Sie uns eine Bewertung auf',
-    spreadVote: 'Stimmen Sie für uns ab auf',
-    spreadFollow: 'Folgen Sie uns und teilen Sie auf',
-    spreadStar: 'Geben Sie uns einen Stern auf',
-    supportTitle: 'Unterstützen Sie uns!',
-    subscribeIntro:
-      'Der beste Weg, ActivityWatch am Leben zu halten, ist ein Abonnement – ab 5 $/Monat, alle Funktionen bleiben kostenlos, jederzeit kündbar.',
-    subscribeCta: 'ActivityWatch unterstützen →',
-    support1: 'Gefällt Ihnen ActivityWatch? Helfen Sie uns, Ihnen zu helfen — spenden Sie über:',
-    support2: 'Mehr Infos auf der',
-    donationPage: 'Spendenseite der Website',
-    otherDonationMethods: 'Weitere Methoden (inkl. Kryptowährung)',
     resourcesTitle: 'Ressourcen',
-    website: 'Webseite',
+    repository: 'Repository',
     documentation: 'Dokumentation',
-    forum: 'Forum',
-    discord: 'Discord',
-    reddit: 'Reddit',
     apiBrowser: 'API-Browser',
-    workingOnTitle: 'Woran wir arbeiten',
-    workingOnPrefix: 'Bleiben Sie auf dem Laufenden mit den',
-    devUpdates: 'Entwicklungsupdates',
-    workingOnMiddle: 'und folgen Sie dem Projekt auf',
-    workingOnSuffix: 'für Release-Hinweise.',
     landingHint:
       'Welche Seite beim Öffnen von ActivityWatch erscheint (statt dieser), können Sie in den',
-    supporterNudge: {
-      message:
-        'Sie ziehen viel Nutzen aus ActivityWatch – möchten Sie die Entwicklung unterstützen?',
-      support: 'ActivityWatch unterstützen →',
-      notNow: 'Nicht jetzt',
-    },
   },
   buckets: {
     title: 'Buckets',
@@ -413,15 +376,15 @@ export default {
     intervalTooLong: 'An exact interval can be at most 92 days; use a date range for longer spans.',
     intervalEndAfterStart: 'The end time must be after the start time.',
     diagnosticMissingWindow:
-      'Kein Fenster-Bucket für {host}. Starten Sie aw-watcher-window und laden Sie die Seite neu.',
+      'Kein Fenster-Bucket für {host}. Starten Sie pantau-watcher-window und laden Sie die Seite neu.',
     diagnosticMissingAfk:
-      'Kein AFK-Bucket für {host}. Starten Sie aw-watcher-afk und laden Sie die Seite neu.',
+      'Kein AFK-Bucket für {host}. Starten Sie pantau-watcher-afk und laden Sie die Seite neu.',
     diagnosticAmbiguousWindow:
       'Mehrere Fenster-Buckets können {host} beschreiben: {buckets}. Wählen Sie oben das richtige Gerät oder prüfen Sie die Rohdaten.',
     diagnosticMismatchedHostnames:
-      'aw-watcher-window meldet {host} als {windowHosts}, aw-watcher-afk aber als {afkHosts}. Die Aktivitätsansicht benötigt beide unter demselben Hostnamen: Starten Sie beide Watcher neu und laden Sie diese Seite dann neu.',
+      'pantau-watcher-window meldet {host} als {windowHosts}, pantau-watcher-afk aber als {afkHosts}. Die Aktivitätsansicht benötigt beide unter demselben Hostnamen: Starten Sie beide Watcher neu und laden Sie diese Seite dann neu.',
     diagnosticNoWindowEvents:
-      'Für diesen Zeitraum wurden keine Fensteraktivitäten gefunden. Prüfen Sie, ob aw-watcher-window läuft. Unter Wayland versuchen Sie awatcher.',
+      'Für diesen Zeitraum wurden keine Fensteraktivitäten gefunden. Prüfen Sie, ob pantau-watcher-window läuft. Unter Wayland versuchen Sie awatcher.',
     diagnosticOpenRawData: 'Rohdaten öffnen.',
     periodAllTime: 'gesamter Zeitraum',
     previousPeriod: 'Vorheriger Zeitraum: {period}',
@@ -725,9 +688,9 @@ export default {
       selectCategory: 'Kategorie auswählen…',
       addCategory: 'Kategorie hinzufügen…',
       unsupportedHosts:
-        'Den ausgewählten Hosts fehlen aw-watcher-afk-Buckets, daher können sie nicht in den Arbeitsbericht aufgenommen werden: {hosts}',
+        'Den ausgewählten Hosts fehlen pantau-watcher-afk-Buckets, daher können sie nicht in den Arbeitsbericht aufgenommen werden: {hosts}',
       skippingHosts:
-        'Hosts ohne aw-watcher-afk-Buckets werden übersprungen: {unsupported}. Der Arbeitsbericht verwendet: {supported}',
+        'Hosts ohne pantau-watcher-afk-Buckets werden übersprungen: {unsupported}. Der Arbeitsbericht verwendet: {supported}',
       loadError: 'Fehler beim Laden der Daten. Details finden Sie in der Konsole.',
     },
     billing: {
@@ -746,7 +709,7 @@ export default {
       hours: 'Stunden',
       rate: 'Satz ($/Std.)',
       amount: 'Betrag',
-      noSupportedHosts: 'Keine unterstützten Hosts (erfordern aw-watcher-afk): {hosts}',
+      noSupportedHosts: 'Keine unterstützten Hosts (erfordern pantau-watcher-afk): {hosts}',
       loadError: 'Fehler beim Laden der Daten: {error}',
     },
     aiSummary: {
@@ -914,16 +877,6 @@ export default {
       bucketTools: 'Dieser Bereich befindet sich noch in Entwicklung',
       timelineExperiment: 'Noch nicht produktionsreif, wird noch erprobt',
     },
-    release: {
-      newAvailable: 'Eine neue Version, v{version}, ist verfügbar zum',
-      download: 'Download',
-      disablePrefix: 'oder',
-      disable: 'deaktivieren Sie',
-      disableSuffix: 'künftige Erinnerungen und Update-Prüfungen.',
-      disabled:
-        'Die Prüfung auf neue Versionen ist jetzt deaktiviert. Wieder aktivieren können Sie sie auf der',
-      settingsPage: 'Einstellungsseite',
-    },
     dev: {
       title: 'Entwicklerbereich',
       intro: 'Ein paar Werkzeuge zur Unterstützung von Entwicklung und Debugging.',
@@ -963,28 +916,6 @@ export default {
       editSavedTitle: 'Hinweis',
     },
     buckets: { id: 'ID' },
-    userPoll: {
-      question:
-        'Hallo! Sie nutzen ActivityWatch schon eine Weile. Wie wahrscheinlich ist es, dass Sie es einem Freund oder Kollegen weiterempfehlen, auf einer Skala von 1 bis 10? (10 bedeutet am wahrscheinlichsten)',
-      dontShowAgain: 'Nicht mehr anzeigen',
-      submit: 'Absenden',
-      positiveIntro:
-        'Wir freuen uns, dass Ihnen ActivityWatch gefällt, aber wir können es noch besser machen!',
-      positiveHelp:
-        'Damit wir Ihnen besser helfen können, hier ein paar Dinge, die Sie tun können:',
-      support: 'Unterstützen Sie uns auf',
-      tellFriends: 'Erzählen Sie Freunden und Kollegen davon!',
-      social: 'Schreiben Sie in sozialen Medien darüber; Sie finden uns auf',
-      rate: 'Bewerten Sie uns auf',
-      join: 'Kommen Sie zu unserem',
-      newsletter: 'Abonnieren Sie den',
-      negativeIntro:
-        'Es tut uns leid, dass Ihnen ActivityWatch nicht gefallen hat, aber wir möchten uns verbessern! Wir wären Ihnen sehr dankbar, wenn Sie uns helfen würden durch:',
-      feedback: 'Nutzen Sie das',
-      vote: 'Abstimmung über neue Funktionen im',
-      feedbackPrefix: 'Nutzen Sie das',
-      feedbackForm: 'Feedback-Formular',
-    },
   },
   extraViews: {
     bucket: {
@@ -1028,7 +959,7 @@ export default {
     notifications: {
       enabled: 'Benachrichtigungen aktivieren',
       enabledHelp:
-        'aw-notify läuft nur, solange diese Option aktiviert ist. Das Umschalten im Tray-Menü folgt dieser Einstellung.',
+        'pantau-notify läuft nur, solange diese Option aktiviert ist. Das Umschalten im Tray-Menü folgt dieser Einstellung.',
     },
   },
 };

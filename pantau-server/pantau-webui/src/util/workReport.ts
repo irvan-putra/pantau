@@ -9,7 +9,7 @@ export interface WorkReportHostOption {
 // Buckets are grouped by their hostname rather than by parsing bucket ids:
 // buckets synced from another device (via aw-sync) keep their original
 // hostname but carry a "-synced-from-<device>" suffix in their id, and
-// Android watcher buckets don't follow the "aw-watcher-window_<host>" scheme
+// Android watcher buckets don't follow the "pantau-watcher-window_<host>" scheme
 // at all. Querying the real bucket ids (like buildMultideviceHostParams does
 // for the Activity view) keeps synced devices working.
 function bucketHost(bucket: IBucket): string {
@@ -17,7 +17,7 @@ function bucketHost(bucket: IBucket): string {
 }
 
 function isDesktopWindowBucket(bucket: IBucket): boolean {
-  return bucket.type === 'currentwindow' && !bucket.id.startsWith('aw-watcher-android');
+  return bucket.type === 'currentwindow' && !bucket.id.startsWith('pantau-watcher-android');
 }
 
 export interface WorkReportHostBuckets {
@@ -47,7 +47,7 @@ export function getWorkReportHostOptions(buckets: IBucket[]): WorkReportHostOpti
     const supported = !!(entry.window && entry.afk);
     return {
       value: host,
-      text: supported ? host : `${host} (requires aw-watcher-afk)`,
+      text: supported ? host : `${host} (requires pantau-watcher-afk)`,
       disabled: !supported,
     };
   });
@@ -81,9 +81,9 @@ export function getSupportedWorkReportHosts(selectedHosts: string[], buckets: IB
   return getWorkReportHostBuckets(selectedHosts, buckets).map(h => h.host);
 }
 
-// Builds the aw-query string for the Work Time Report. Extracted from the
+// Builds the pantau-query string for the Work Time Report. Extracted from the
 // component so the generated query can be snapshot-tested — that's how we
-// catch arg-count regressions like flood(events, breakTime) which aw-query
+// catch arg-count regressions like flood(events, breakTime) which pantau-query
 // rejects with "Tried to call function flood with invalid amount of arguments".
 export function buildWorkReportQuery(
   hosts: WorkReportHostBuckets[],
@@ -113,7 +113,7 @@ export function buildWorkReportQuery(
           RETURN = {"events": events, "duration": duration};
         `;
   // Strip per-line trailing whitespace so the snapshot test stays stable
-  // under the trailing-whitespace pre-commit hook. aw-query is whitespace-
+  // under the trailing-whitespace pre-commit hook. pantau-query is whitespace-
   // tolerant so this has no runtime effect.
   return query
     .split('\n')

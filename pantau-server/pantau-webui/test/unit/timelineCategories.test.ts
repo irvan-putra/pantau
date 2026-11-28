@@ -7,7 +7,7 @@ const Timeline: any = TimelineComponent;
 
 const mockQuery = jest.fn().mockResolvedValue([[]]);
 const mockGetBucketsWithEvents = jest.fn();
-jest.mock('~/util/awclient', () => ({ getClient: () => ({ query: mockQuery }) }));
+jest.mock('~/util/pantauclient', () => ({ getClient: () => ({ query: mockQuery }) }));
 jest.mock('~/stores/buckets', () => ({
   useBucketsStore: () => ({
     getBucketsWithEvents: mockGetBucketsWithEvents,
@@ -217,15 +217,15 @@ test('an obsolete raw AFK response cannot replace the new range or its category 
 
 test('mobile canonical queries retain timestamps, use actual synced IDs, and omit AFK', () => {
   const sources = [
-    { id: 'aw-watcher-android-synced-from-phone', type: 'currentwindow', hostname: 'phone' },
-    { id: 'aw-import-screentime_phone', type: 'app', hostname: 'ios' },
+    { id: 'pantau-watcher-android-synced-from-phone', type: 'currentwindow', hostname: 'phone' },
+    { id: 'pantau-import-screentime_phone', type: 'app', hostname: 'ios' },
   ];
   const code = categoryTimelineQuery(sources, sources, {
     categories: [],
     filter_categories: [],
   }).join('\n');
-  expect(code).toContain('aw-watcher-android-synced-from-phone');
-  expect(code).toContain('aw-import-screentime_phone');
+  expect(code).toContain('pantau-watcher-android-synced-from-phone');
+  expect(code).toContain('pantau-import-screentime_phone');
   expect(code).not.toContain('filter_period_intersect');
   expect(code).not.toContain('merge_events_by_keys');
 });

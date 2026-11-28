@@ -15,7 +15,7 @@ div
           icon.mr-1(:name="opt.icon")
           | {{ $t(`settings.theme.${opt.value}`) }}
       span(v-else)
-        .aw-loading {{ $t('common.loading') }}
+        .pantau-loading {{ $t('common.loading') }}
   small.text-muted
     | {{ $t('settings.theme.help') }}
 </template>
