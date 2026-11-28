@@ -67,16 +67,16 @@ test-e2e: test-e2e-main test-e2e-upgrade
 
 test-e2e-main:
 	./gradlew connectedStandardDebugAndroidTest --stacktrace \
-		-Pandroid.testInstrumentationRunnerArguments.notClass=net.activitywatch.android.UpgradeWithHistoryTest
+		-Pandroid.testInstrumentationRunnerArguments.notClass=com.vanipy.pantau.UpgradeWithHistoryTest
 
 test-e2e-upgrade:
 	./gradlew connectedStandardDebugAndroidTest --stacktrace \
-		-Pandroid.testInstrumentationRunnerArguments.class=net.activitywatch.android.UpgradeWithHistoryTest
+		-Pandroid.testInstrumentationRunnerArguments.class=com.vanipy.pantau.UpgradeWithHistoryTest
 
 test-e2e-screenshot-only:
 	@# To only run screenshot test:
 	./gradlew connectedStandardDebugAndroidTest \
-		-Pandroid.testInstrumentationRunnerArguments.class=net.activitywatch.android.ScreenshotTest
+		-Pandroid.testInstrumentationRunnerArguments.class=com.vanipy.pantau.ScreenshotTest
 
 test-e2e-adb:
 	@# Requires that you have a device connected with the necessary APKs installed
@@ -87,8 +87,8 @@ test-e2e-adb:
 	@#
 	@# Run only screenshot test, for now
 	adb shell am instrument -w \
-		-e class net.activitywatch.android.ScreenshotTest
-		net.activitywatch.android.debug.test/androidx.test.runner.AndroidJUnitRunner
+		-e class com.vanipy.pantau.ScreenshotTest
+		com.vanipy.pantau.debug.test/androidx.test.runner.AndroidJUnitRunner
 
 install-apk-debug: $(APKDIR)/standard/debug/mobile-standard-debug.apk
 	adb install $(APKDIR)/standard/debug/mobile-standard-debug.apk
