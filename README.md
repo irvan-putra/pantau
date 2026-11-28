@@ -1,4 +1,4 @@
-> **Fork note — Pantau:** this repository is a fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android), kept under this account as Pantau. The upstream license (MPL-2.0) and attribution are unchanged; see LICENSE and the upstream project for authorship. This fork and any changes beyond upstream were made with AI assistance (Instinct), and not everything here has been reviewed by Irvan. `aw-server-rust/` is vendored as plain files (no submodule) from [ActivityWatch/aw-server-rust](https://github.com/ActivityWatch/aw-server-rust) — see `aw-server-rust/VENDORED.md` for the exact upstream commits.
+> **Fork note — Pantau:** this repository is a fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android), kept under this account as Pantau. The upstream license (MPL-2.0) and attribution are unchanged; see LICENSE and the upstream project for authorship. This fork and any changes beyond upstream were made with AI assistance (Instinct), and not everything here has been reviewed by Irvan. `pantau-server/` is vendored as plain files (no submodule) from [ActivityWatch/aw-server-rust](https://github.com/ActivityWatch/aw-server-rust) — see `pantau-server/VENDORED.md` for the exact upstream commits.
 
 aw-android
 ==========
@@ -34,25 +34,25 @@ It's available [on SideQuest](https://sidequestvr.com/#/app/201).
 
 ## Building
 
-To build this app you first need to build aw-server-rust (`./aw-server-rust`) and aw-webui (`./aw-server-rust/aw-webui`).
+To build this app you first need to build pantau-server (`./pantau-server`) and aw-webui (`./pantau-server/aw-webui`).
 
 If you haven't already, initialize the submodules with: `git submodule update --init --recursive`
 
-### Building aw-server-rust
+### Building pantau-server
 
 > **Note**
 > If you don't want to go through the hassle of getting Rust up and running, you can download the jniLibs from [aw-server-rust CI artifacts](https://github.com/ActivityWatch/aw-server-rust/actions/workflows/build.yml) and place them in `mobile/src/main/jniLibs` manually instead of following this section.
 
-To build aw-server-rust you need to have Rust nightly installed (with rustup). Then you can build it with:
+To build pantau-server you need to have Rust nightly installed (with rustup). Then you can build it with:
 
 ```sh
-export ANDROID_NDK_HOME=`pwd`/aw-server-rust/NDK  # The path to your NDK
-pushd aw-server-rust && ./install-ndk.sh; popd    # This configures the NDK for use with Rust, and installs the NDK if missing
-env RELEASE=false make aw-server-rust             # Set RELEASE=true to build in release mode (slower build, harder to debug)
+export ANDROID_NDK_HOME=`pwd`/pantau-server/NDK  # The path to your NDK
+pushd pantau-server && ./install-ndk.sh; popd    # This configures the NDK for use with Rust, and installs the NDK if missing
+env RELEASE=false make pantau-server             # Set RELEASE=true to build in release mode (slower build, harder to debug)
 ```
 
 > **Note**
-> The Android NDK will be downloaded by `install-ndk.sh` to `aw-server-rust/NDK` if `ANDROID_NDK_HOME` not set. You can create a symlink pointing to the real location if you already have it elsewhere (such as /opt/android-ndk/ on Arch Linux).
+> The Android NDK will be downloaded by `install-ndk.sh` to `pantau-server/NDK` if `ANDROID_NDK_HOME` not set. You can create a symlink pointing to the real location if you already have it elsewhere (such as /opt/android-ndk/ on Arch Linux).
 
 ### Building aw-webui
 
@@ -60,7 +60,7 @@ To build aw-webui you need a recent version of node/npm installed. You can then 
 
 ### Putting it all together
 
-Once both aw-server-rust and aw-webui is built, you can build the Android app as any other Android app using Android Studio.
+Once both pantau-server and aw-webui is built, you can build the Android app as any other Android app using Android Studio.
 
 ### Making a release
 

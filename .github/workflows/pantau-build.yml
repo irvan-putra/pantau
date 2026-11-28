@@ -16,7 +16,7 @@ env:
 
 jobs:
   build-rust:
-    name: Build aw-server-rust JNI libs
+    name: Build pantau-server JNI libs
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
@@ -36,18 +36,18 @@ jobs:
       id: toolchain
       uses: dtolnay/rust-toolchain@stable
     - name: Set up Rust toolchain for Android NDK
-      run: ./aw-server-rust/install-ndk.sh
+      run: ./pantau-server/install-ndk.sh
     - name: Cache cargo build
       uses: actions/cache@v4
       env:
         cache-name: cargo-build-target
       with:
-        path: aw-server-rust/target
+        path: pantau-server/target
         key: ${{ env.cache-name }}-${{ runner.os }}-release-${{ steps.toolchain.outputs.cachekey }}-${{ hashFiles('**/Cargo.lock') }}
         restore-keys: |
           ${{ env.cache-name }}-${{ runner.os }}-release-${{ steps.toolchain.outputs.cachekey }}-
-    - name: Build aw-server-rust
-      run: make aw-server-rust
+    - name: Build pantau-server
+      run: make pantau-server
     - name: Check that jniLibs present and valid ELF
       run: python3 scripts/check-jnilibs.py
     - name: Upload jniLibs artifact

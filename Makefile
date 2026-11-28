@@ -12,7 +12,7 @@ HAS_SECRETS = $(shell test -n "$$JKS_KEYPASS" && echo 'true' || echo 'false')
 APKDIR = mobile/build/outputs/apk
 AABDIR = mobile/build/outputs/bundle
 
-WEBUI_SRCDIR := aw-server-rust/aw-webui
+WEBUI_SRCDIR := pantau-server/aw-webui
 WEBUI_DISTDIR := $(WEBUI_SRCDIR)/dist
 
 # NOTE: you have to download bundletool manually and set this path
@@ -20,10 +20,8 @@ WEBUI_DISTDIR := $(WEBUI_SRCDIR)/dist
 BUNDLETOOL := java -jar ~/Downloads/bundletool-all-1.15.5.jar
 
 # Main targets
-all: aw-server-rust metadata
+all: pantau-server
 build: all
-metadata: fastlane/metadata/android/en-US/images/icon.png
-
 # builds an app bundle, puts it in dist
 build-bundle: dist/aw-android.aab
 
@@ -187,9 +185,9 @@ dist/$(RELEASE_TYPE)/%: $(APKDIR)/standard/$(RELEASE_TYPE)/%
 	mkdir -p dist
 	cp $< $@
 
-# aw-server-rust stuff
+# pantau-server stuff
 
-RS_SRCDIR := aw-server-rust
+RS_SRCDIR := pantau-server
 RS_OUTDIR := $(JNILIBS)
 RS_SOURCES := $(shell find $(RS_SRCDIR)/aw-* -type f -name '*.rs')
 
@@ -199,7 +197,7 @@ JNI_arm7 := $(JNILIBS)/armeabi-v7a
 JNI_x86 := $(JNILIBS)/x86
 JNI_x64 := $(JNILIBS)/x86_64
 
-TARGETDIR := aw-server-rust/target
+TARGETDIR := pantau-server/target
 TARGETDIR_arm7 := $(TARGETDIR)/armv7-linux-androideabi
 TARGETDIR_arm8 := $(TARGETDIR)/aarch64-linux-android
 TARGETDIR_x64 := $(TARGETDIR)/x86_64-linux-android
@@ -208,7 +206,7 @@ TARGETDIR_x86 := $(TARGETDIR)/i686-linux-android
 # Build webui specifically for Android (disabled update check, different default views, etc)
 export ON_ANDROID := -- --android
 
-aw-server-rust: $(JNILIBS)
+pantau-server: $(JNILIBS)
 
 .PHONY: $(JNILIBS)
 $(JNILIBS): $(JNI_arm7)/libaw_server.so $(JNI_arm8)/libaw_server.so $(JNI_x86)/libaw_server.so $(JNI_x64)/libaw_server.so \
@@ -247,7 +245,7 @@ $(JNI_x64)/libaw_sync.so: $(TARGETDIR_x64)/$(RELEASE_TYPE)/libaw_sync.so
 
 RUSTFLAGS_ANDROID="-C debuginfo=2 -Awarnings"
 # Explanation of RUSTFLAGS:
-#  `-Awarnings` allows all warnings, for cleaner output (warnings should be detected in aw-server-rust CI anyway)
+#  `-Awarnings` allows all warnings, for cleaner output (warnings should be detected in pantau-server CI anyway)
 #  `-C debuginfo=2` is to keep debug symbols, even in release builds (later stripped by gradle on production builds, non-stripped versions needed for stack resymbolizing with ndk-stack)
 #  `-g` is to keep debug symbols in the build, bloats the binary from 7M -> 60MB. Currently using profile.release.debug in Cargo.toml however as -g didn't work on the first try
 
@@ -257,14 +255,14 @@ $(RS_SRCDIR)/target/%/$(RELEASE_TYPE)/libaw_server.so: $(RS_SOURCES) $(WEBUI_DIS
 	@echo $@
 	@echo "Release type: $(RELEASE_TYPE)"
 	@# if we indicate in CI via USE_PREBUILT that we've
-	@# fetched prebuilt libaw_server.so from aw-server-rust repo,
+	@# fetched prebuilt libaw_server.so from pantau-server repo,
 	@# then don't rebuild it
 	@# also check libraries exist, if not, error
 	@if [ "$$USE_PREBUILT" == "true" ] && [ -f $@ ]; then \
 		echo "Using prebuilt libaw_server.so"; \
 	else \
-		echo "Building libaw_server.so from aw-server-rust repo"; \
-		env RUSTFLAGS=$(RUSTFLAGS_ANDROID) make -C aw-server-rust android; \
+		echo "Building libaw_server.so from pantau-server repo"; \
+		env RUSTFLAGS=$(RUSTFLAGS_ANDROID) make -C pantau-server android; \
 	fi
 
 # Same rule for libaw_sync.so (but without webui dependency)
@@ -274,8 +272,8 @@ $(RS_SRCDIR)/target/%/$(RELEASE_TYPE)/libaw_sync.so: $(RS_SOURCES)
 	@if [ "$$USE_PREBUILT" == "true" ] && [ -f $@ ]; then \
 		echo "Using prebuilt libaw_sync.so"; \
 	else \
-		echo "Building libaw_sync.so from aw-server-rust repo"; \
-		env RUSTFLAGS=$(RUSTFLAGS_ANDROID) make -C aw-server-rust android; \
+		echo "Building libaw_sync.so from pantau-server repo"; \
+		env RUSTFLAGS=$(RUSTFLAGS_ANDROID) make -C pantau-server android; \
 	fi
 
 # aw-webui
@@ -287,13 +285,10 @@ $(WEBUI_DISTDIR):
 		echo "Skipping aw-webui build, as SKIP_WEBUI is set"; \
 	else \
 		echo "Building aw-webui"; \
-		make --directory=aw-server-rust/aw-webui build; \
+		make --directory=pantau-server/aw-webui build; \
 	fi
 
 clean:
 	rm -rf mobile/src/main/assets/webui
 	rm -rf mobile/src/main/jniLibs
 
-.PHONY: fastlane/metadata/android/en-US/images/icon.png
-fastlane/metadata/android/en-US/images/icon.png: aw-server-rust/aw-webui/media/logo/logo.png
-	magick $< -resize 75% -gravity center -background white -extent 512x512 $@
