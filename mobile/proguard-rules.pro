@@ -22,11 +22,11 @@
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,Exceptions
 
 # ---------------------------------------------------------------------------
-# JNI: pantau-server (libaw_server.so)
+# JNI: pantau-server (libpantau_server.so)
 # ---------------------------------------------------------------------------
-# The native symbols are Java_net_activitywatch_android_RustInterface_<method>
-# and Java_net_activitywatch_android_SyncInterface_<method> (pantau-server:
-# aw-server/src/android/mod.rs, aw-sync/src/android.rs). Both the *class* name
+# The native symbols are Java_com_vanipy_pantau_RustInterface_<method>
+# and Java_com_vanipy_pantau_SyncInterface_<method> (pantau-server:
+# pantau-server/src/android/mod.rs, pantau-sync/src/android.rs). Both the *class* name
 # and the *method* name are encoded in the symbol, so neither may be renamed —
 # the `-keep class ... { native <methods>; }` form pins both.
 #

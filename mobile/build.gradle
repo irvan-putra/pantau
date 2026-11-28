@@ -179,13 +179,13 @@ cargo {
 }
 
 tasks.whenTaskAdded { task ->
-    // TODO: Build aw-server lib here instead of in Makefile?
+    // TODO: Build pantau-server lib here instead of in Makefile?
     // Doesn't work, chokes on building openssl-sys
     //if ((task.name == 'javaPreCompileDebug' || task.name == 'javaPreCompileRelease')) {
     //    task.dependsOn 'cargoBuild'
     //}
 
-    // TODO: Build aw-webui here?
+    // TODO: Build pantau-webui here?
     //if (task.name.contains("assembleRelease")) {
     //    task.getDependsOn().add({
     //        // add your logic here
