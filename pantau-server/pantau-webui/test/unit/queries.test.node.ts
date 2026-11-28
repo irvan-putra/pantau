@@ -65,7 +65,6 @@
  */
 
 import {
-  analysisContextQuery,
   appQuery,
   browser_appname_regex,
   browser_appnames,
@@ -519,7 +518,6 @@ describe('generated AQL contains no JavaScript comments', () => {
   test.each([
     ['fullDesktopQuery', () => fullDesktopQuery(desktop)],
     ['multideviceQuery', () => multideviceQuery(multi)],
-    ['analysisContextQuery', () => analysisContextQuery(desktop)],
     ['categoryQuery (desktop)', () => categoryQuery(desktop)],
     ['categoryQuery (multidevice)', () => categoryQuery(multi)],
     ['appQuery', () => appQuery('pantau-watcher-android-test', categories, [])],

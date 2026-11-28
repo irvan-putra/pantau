@@ -17,7 +17,6 @@ const CategoryBuilder = () => import('./views/settings/CategoryBuilder.vue');
 const Stopwatch = () => import('./views/Stopwatch.vue');
 const WorkReport = () => import('./views/WorkReport.vue');
 const BillingView = () => import('./views/BillingView.vue');
-const AISummaryView = () => import('./views/AISummaryView.vue');
 const Alerts = () => import('./views/Alerts.vue');
 const Search = () => import('./views/Search.vue');
 const Report = () => import('./views/Report.vue');
@@ -81,7 +80,6 @@ const router = new VueRouter({
     { path: '/stopwatch', component: Stopwatch },
     { path: '/work-report', component: WorkReport },
     { path: '/billing', component: BillingView },
-    { path: '/analysis/activity', component: AISummaryView },
     { path: '/search', component: Search },
     { path: '/graph', component: Graph },
     { path: '/dev', component: Dev },
