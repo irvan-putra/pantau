@@ -48,7 +48,7 @@ A multi-stage `scripts/Dockerfile` is included. It builds the web UI and the
 server, and produces a slim Debian-based image containing only the `aw-server`
 binary (the web UI assets are embedded into it at compile time).
 
-The `aw-webui` submodule must be initialized before building:
+`pantau-webui/` is vendored as plain files in this repository (no submodule):
 
 ```sh
 git submodule update --init --recursive

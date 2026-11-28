@@ -5,7 +5,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let path = if let Ok(var_path) = &webui_var {
         std::path::Path::new(var_path)
     } else {
-        let path = std::path::Path::new("../aw-webui/dist");
+        let path = std::path::Path::new("../pantau-webui/dist");
         // ensure folder exists, since macro requires it
         std::fs::create_dir_all(path)?;
         println!("cargo:rustc-env=AW_WEBUI_DIR={}", path.display());

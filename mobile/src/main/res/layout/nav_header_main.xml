@@ -17,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="50dp" android:gravity="bottom">
         <ImageView
-                app:srcCompat="@mipmap/aw_launcher_foreground"
+                app:srcCompat="@drawable/ic_launcher"
                 android:contentDescription="@string/nav_header_desc"
                 android:id="@+id/imageView" android:scaleX="1.5" android:scaleY="1.5"
                 android:layout_width="50dp" android:layout_height="50dp"
