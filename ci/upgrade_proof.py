@@ -11,7 +11,7 @@ import html, os, re, subprocess, sys, time
 
 PKG = os.environ["PKG"]
 DEFAULT = "Monday"
-SEEDED = ("Saturday", "Friday")  # the two last writes; the datastore commits one write late
+SEEDED = ("Saturday", "Sunday")  # the two last writes; the datastore commits one write late
 FIELD = "timeline-group-granularity"
 
 
@@ -119,7 +119,7 @@ def seed():
     # The datastore writer commits a settings write only when a LATER write arrives after its
     # 15 s batch window (worker.rs), so a kill right after one change loses it. Wait the window
     # out, then make a second change; that request makes the writer commit both.
-    for src, dst in (("Sunday", "Saturday"), ("Saturday", "Friday")):
+    for src, dst in (("Sunday", "Saturday"), ("Saturday", "Sunday")):
         time.sleep(20)
         nodes = dump("seed-before-" + dst)
         tap(find(nodes, text=src))
