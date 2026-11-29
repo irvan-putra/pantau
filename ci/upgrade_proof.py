@@ -141,8 +141,6 @@ def seed():
     print("seeded value reads", got)
     if got in SEEDED:
         open("ci/shots/seed_value.txt", "w").write(got)
-    log2 = adb("logcat", "-d").stdout.splitlines()
-    print("DIAG2", [l[-160:] for l in log2 if "settings/startOfWeek" in l or "Sunday" in l][-12:], flush=True)
     if got not in SEEDED:
         print("FAIL: the seeded value did not persist even before the upgrade")
         sys.exit(1)
