@@ -111,6 +111,8 @@ def seed():
     tap(opt)
     time.sleep(5)
     dump("seed-typed")
+    adb("shell", "input", "keyevent", "KEYCODE_HOME")  # background the app so the WebView flushes its storage
+    time.sleep(10)
     adb("shell", "am", "force-stop", PKG)
     time.sleep(3)
     nodes, _ = open_settings("seed-verify")
