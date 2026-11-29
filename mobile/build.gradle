@@ -17,9 +17,7 @@ android {
         // Set in CI by `bundle exec fastlane update_version`
         versionCode 50
 
-        // Default server port; overridden per product flavor below. Threaded
-        // through BuildConfig so a "research" build can run side by side with
-        // a normal install without contending for the same port.
+        // Default server port, threaded through BuildConfig.
         buildConfigField "int", "SERVER_PORT", "5600"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -35,17 +33,6 @@ android {
     productFlavors {
         standard {
             dimension "distribution"
-        }
-        research {
-            dimension "distribution"
-            // Own applicationId + port so a study participant's existing
-            // ActivityWatch install (own bundle id, own data dir, port 5600)
-            // is untouched by the research build (ethics-approval requirement:
-            // ActivityWatch/aw-android research flavor spec).
-            applicationIdSuffix ".research"
-            versionNameSuffix "-research"
-            buildConfigField "int", "SERVER_PORT", "5667"
-            resValue "string", "app_name", "Pantau Research"
         }
     }
     buildTypes {

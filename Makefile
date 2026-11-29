@@ -95,7 +95,7 @@ install-apk-debug: $(APKDIR)/standard/debug/mobile-standard-debug.apk
 	adb install $(APKDIR)/androidTest/standard/debug/mobile-standard-debug-androidTest.apk
 
 # APK targets
-# NOTE: the product flavors (standard / research, see mobile/build.gradle)
+# NOTE: the single product flavor (standard, see mobile/build.gradle)
 # make AGP emit per-flavor output dirs and variant-suffixed task names.
 # Distribution workflows below pin the *standard* flavor explicitly.
 $(APKDIR)/standard/$(RELEASE_TYPE)/mobile-standard-$(RELEASE_TYPE_UNSIGNED).apk:
