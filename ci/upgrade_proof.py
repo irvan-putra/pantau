@@ -15,7 +15,7 @@ FIELD = "timeline-group-granularity"
 
 
 def adb(*a):
-    return subprocess.run(["adb", *a], capture_output=True, text=True)
+    return subprocess.run(["adb", *a], capture_output=True, text=True, errors="replace")
 
 
 def dump(name):
