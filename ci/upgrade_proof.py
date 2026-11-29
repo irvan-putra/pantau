@@ -10,7 +10,7 @@ Everything runs through the release APK's UI and adb; no debug hooks. Emulator o
 import html, os, re, subprocess, sys, time
 
 PKG = os.environ["PKG"]
-VALUE = "Sunday"
+VALUE = "Saturday"
 FIELD = "timeline-group-granularity"
 
 
@@ -115,22 +115,20 @@ def seed():
         sys.exit(1)
     tap(opt)
     time.sleep(5)
-    # The datastore batches settings writes and commits on the next request after 15 s.
-    # Wait that out, then load another dashboard view so the commit really happens before the stop.
+    # The datastore writer commits a settings write only when a LATER write arrives after its
+    # 15 s batch window (worker.rs), so a kill right after one change loses it. Wait the window
+    # out, then make a second change; that request makes the writer commit both.
     time.sleep(20)
     nodes = dump("seed-typed")
-    burger = [n for n in nodes if n["id"] == "" and n["b"][2] > 900 and n["b"][3] < 300 and n["b"][1] > 100]
-    if burger:
-        tap(burger[0])
-        time.sleep(2)
-    nodes = dump("seed-menu")
-    print("MENU", [n["text"] for n in nodes if n["text"]][:20], flush=True)
-    for label in ("Activity", "Buckets", "Timeline", "Raw Data"):
-        n = find(nodes, text=label)
-        if n:
-            tap(n)
-            break
-    time.sleep(10)
+    tap(find(nodes, text="Sunday"))
+    time.sleep(2)
+    nodes = dump("seed-select-open2")
+    opt = find(nodes, text="Saturday")
+    if not opt:
+        print("FAIL: Saturday option not shown")
+        sys.exit(1)
+    tap(opt)
+    time.sleep(8)
     dump("seed-view")
     adb("shell", "input", "keyevent", "KEYCODE_HOME")  # background the app so the WebView flushes its storage
     time.sleep(10)
