@@ -16,10 +16,19 @@ env:
   NDK_VERSION: '28.2.13676358'
   JAVA_VERSION: '17'
   RELEASE: true
-  PANTAU_TAG: v0.1.2
+  PANTAU_TAG: v0.1.3
 
 jobs:
+  consistency:
+    # patuh pre-publish source gate: package, version format, label, permission/license drift,
+    # launcher icon rules and the badge reading the source version. A stale badge stops here.
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@cba9d10d86e01d7b9376f885a9f6feb8bb0b6651
+    with:
+      app: pantau
+      published: false
+
   build-rust:
+    needs: [consistency]
     name: Build pantau-server JNI libs
     runs-on: ubuntu-latest
     steps:
@@ -61,7 +70,7 @@ jobs:
         path: mobile/src/main/jniLibs/
 
   apk:
-    name: Assemble, sign and release APK
+    name: Assemble and sign APK
     runs-on: ubuntu-latest
     needs: [build-rust]
     steps:
@@ -99,17 +108,44 @@ jobs:
       run: make dist/pantau.apk
     - name: Rename APK
       run: cp dist/pantau.apk "dist/pantau-${{ env.PANTAU_TAG }}.apk"
+    - name: Upload candidate APK for the byte check
+      uses: actions/upload-artifact@v4
+      with:
+        name: candidate-apk
+        path: dist/pantau-${{ env.PANTAU_TAG }}.apk
+        retention-days: 1
+
+  candidate-bytes:
+    # patuh opens the built APK and checks the packaged launcher badge reads this version
+    # before anything is published (the check that would have stopped v0.1.2).
+    needs: [apk]
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@cba9d10d86e01d7b9376f885a9f6feb8bb0b6651
+    with:
+      app: pantau
+      published: false
+      candidate_apk_artifact: candidate-apk
+
+  publish:
+    name: Publish pre-release
+    runs-on: ubuntu-latest
+    needs: [apk, candidate-bytes]
+    steps:
+    - name: Download candidate APK
+      uses: actions/download-artifact@v4
+      with:
+        name: candidate-apk
+        path: dist
     - name: Publish GitHub pre-release
       uses: softprops/action-gh-release@v2
       with:
         tag_name: ${{ env.PANTAU_TAG }}
-        name: Pantau 0.1.2 (fork test build)
+        name: Pantau 0.1.3 (fork test build)
         body: |
-          Test build of **Pantau**, a fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android) (`versionName` 0.1.2, pantau's own version line; forked at upstream 0.14.4b1) with its own identity: app name pantau, application ID `com.vanipy.pantau`, original artwork, system fonts. Upstream ActivityWatch is credited in the README and in-app text; MPL-2.0 unchanged.
+          Test build of **Pantau**, a fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android) (`versionName` 0.1.3, pantau's own version line; forked at upstream 0.14.4b1) with its own identity: app name pantau, application ID `com.vanipy.pantau`, original artwork, system fonts. Upstream ActivityWatch is credited in the README and in-app text; MPL-2.0 unchanged.
 
           Signed with the Pantau test key, **not** the official ActivityWatch key. It installs next to the official app (`com.vanipy.pantau`), with its own separate, initially empty log.
 
-          Changes since 0.1.1: the unused research build variant and the debug-only on-device tests are removed; the app itself is unchanged. v0.1.1 stays published until this release passes the upgrade proof.
+          Changes since 0.1.1: the unused research build variant and the debug-only on-device tests are removed; the app itself is unchanged except its version labels (the in-app subtitle and citation file still said 0.1.1). 0.1.2 was withdrawn because its launcher icon still read 0.1.1; this release carries the correct icon and a pre-publish check for it. v0.1.1 stays published until this release passes the upgrade proof.
 
           Built with AI assistance (Instinct); built in CI, not yet verified on a device.
         prerelease: true
