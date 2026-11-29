@@ -89,8 +89,8 @@
         </LinearLayout>
 
         <!-- Help text -->
-        <!-- Text is set in AuthSettingsActivity so the URL carries the flavor's
-             actual server port (5600 standard, 5667 research). -->
+        <!-- Text is set in AuthSettingsActivity so the URL carries the
+             actual server port. -->
         <TextView
             android:id="@+id/tv_help"
             android:layout_width="match_parent"
