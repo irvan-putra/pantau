@@ -79,9 +79,10 @@ def field_value(nodes):
 
 
 def seed():
+    time.sleep(20)  # let the emulator settle after boot
     adb("shell", "appops", "set", PKG, "GET_USAGE_STATS", "allow")
     launch()
-    nodes, _ = wait_for("seed-first-launch", lambda ns: onboarding_shown(ns), tries=10)
+    nodes, _ = wait_for("seed-first-launch", lambda ns: onboarding_shown(ns), tries=24)
     tap(find(nodes, text="CONTINUE"))
     nodes, _ = wait_for("seed-permissions", lambda ns: find(ns, text="FINISH"))
     tap(find(nodes, text="FINISH"))
