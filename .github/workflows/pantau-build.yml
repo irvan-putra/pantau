@@ -1,6 +1,7 @@
 name: Pantau APK
 
-# Fork-local workflow: assembles the release APK, signs it with the Pantau
+# Fork-local workflow (each run publishes the tag in PANTAU_TAG; bump it per release and keep the previous release until the upgrade proof passes):
+# assembles the release APK, signs it with the Pantau
 # test key (PANTAU_JKS_* secrets) and attaches it to a GitHub pre-release.
 # Upstream's Build/Release/Rollout workflows (ubicloud runners, Play Store
 # pipeline) are disabled on this fork.
@@ -15,7 +16,7 @@ env:
   NDK_VERSION: '28.2.13676358'
   JAVA_VERSION: '17'
   RELEASE: true
-  PANTAU_TAG: v0.1.1
+  PANTAU_TAG: v0.1.2
 
 jobs:
   build-rust:
@@ -102,13 +103,13 @@ jobs:
       uses: softprops/action-gh-release@v2
       with:
         tag_name: ${{ env.PANTAU_TAG }}
-        name: Pantau 0.1.1 (fork test build)
+        name: Pantau 0.1.2 (fork test build)
         body: |
-          Test build of **Pantau**, a fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android) (`versionName` 0.1.1, pantau's own version line; forked at upstream 0.14.4b1) with its own identity: app name pantau, application ID `com.vanipy.pantau`, original artwork, system fonts. Upstream ActivityWatch is credited in the README and in-app text; MPL-2.0 unchanged.
+          Test build of **Pantau**, a fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android) (`versionName` 0.1.2, pantau's own version line; forked at upstream 0.14.4b1) with its own identity: app name pantau, application ID `com.vanipy.pantau`, original artwork, system fonts. Upstream ActivityWatch is credited in the README and in-app text; MPL-2.0 unchanged.
 
           Signed with the Pantau test key, **not** the official ActivityWatch key. It installs next to the official app (`com.vanipy.pantau`), with its own separate, initially empty log.
 
-          Changes since 0.1.0: the optional AI summary (OpenAI/Anthropic) is removed, so the app has no code path that calls an AI provider.
+          Changes since 0.1.1: the unused research build variant and the debug-only on-device tests are removed; the app itself is unchanged. v0.1.1 stays published until this release passes the upgrade proof.
 
           Built with AI assistance (Instinct); built in CI, not yet verified on a device.
         prerelease: true

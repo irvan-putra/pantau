@@ -18,7 +18,6 @@ object ServerPort {
     // android.os.UserHandle.PER_USER_RANGE: uid = userId * PER_USER_RANGE + appId
     private const val PER_USER_RANGE = 100_000
 
-    // Keep each flavor's last two digits (standard x00, research x67) distinct.
     // Non-main users start above Chromium/Fetch's highest restricted port,
     // 10080: the stride alone hit X11's 6000 and IRC's 6667. User 0 retains
     // the existing base port for backwards compatibility.

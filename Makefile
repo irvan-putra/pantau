@@ -49,50 +49,11 @@ unzip-apks: dist/pantau.apks
 	rm -rf dist/apks
 	unzip -o dist/pantau.apks -d dist/apks
 
-# builds debug and test apks (unsigned)
-build-apk-debug: $(APKDIR)/standard/debug/mobile-standard-debug.apk $(APKDIR)/androidTest/standard/debug/mobile-standard-debug-androidTest.apk
-	mkdir -p dist
-	cp -r $(APKDIR) dist
-
 # Test targets
 test: test-unit
 
 test-unit:
-	./gradlew testStandardDebugUnitTest
-
-# The upgrade test seeds a large legacy database before the datastore opens, so it
-# needs its own instrumentation process: run it after the rest, in a separate
-# gradle invocation (see UpgradeWithHistoryTest).
-test-e2e: test-e2e-main test-e2e-upgrade
-
-test-e2e-main:
-	./gradlew connectedStandardDebugAndroidTest --stacktrace \
-		-Pandroid.testInstrumentationRunnerArguments.notClass=com.vanipy.pantau.UpgradeWithHistoryTest
-
-test-e2e-upgrade:
-	./gradlew connectedStandardDebugAndroidTest --stacktrace \
-		-Pandroid.testInstrumentationRunnerArguments.class=com.vanipy.pantau.UpgradeWithHistoryTest
-
-test-e2e-screenshot-only:
-	@# To only run screenshot test:
-	./gradlew connectedStandardDebugAndroidTest \
-		-Pandroid.testInstrumentationRunnerArguments.class=com.vanipy.pantau.ScreenshotTest
-
-test-e2e-adb:
-	@# Requires that you have a device connected with the necessary APKs installed
-	@# Alternative to using gradle, if you don't want to rebuild.
-	@#
-	@# To list instrumentation tests, run:
-	@# adb shell pm list instrumentation
-	@#
-	@# Run only screenshot test, for now
-	adb shell am instrument -w \
-		-e class com.vanipy.pantau.ScreenshotTest
-		com.vanipy.pantau.debug.test/androidx.test.runner.AndroidJUnitRunner
-
-install-apk-debug: $(APKDIR)/standard/debug/mobile-standard-debug.apk
-	adb install $(APKDIR)/standard/debug/mobile-standard-debug.apk
-	adb install $(APKDIR)/androidTest/standard/debug/mobile-standard-debug-androidTest.apk
+	./gradlew testStandardReleaseUnitTest
 
 # APK targets
 # NOTE: the single product flavor (standard, see mobile/build.gradle)
@@ -100,10 +61,6 @@ install-apk-debug: $(APKDIR)/standard/debug/mobile-standard-debug.apk
 # Distribution workflows below pin the *standard* flavor explicitly.
 $(APKDIR)/standard/$(RELEASE_TYPE)/mobile-standard-$(RELEASE_TYPE_UNSIGNED).apk:
 	TERM=xterm ./gradlew assembleStandard$(RELEASE_TYPE_CAPS)
-	tree $(APKDIR)
-
-$(APKDIR)/androidTest/standard/$(RELEASE_TYPE)/mobile-standard-$(RELEASE_TYPE)-androidTest.apk:
-	TERM=xterm ./gradlew assembleStandard$(RELEASE_TYPE_CAPS)AndroidTest
 	tree $(APKDIR)
 
 # App bundle targets
@@ -140,9 +97,7 @@ endif
 # The universal APK carries native libs for every ABI, which puts it well over
 # 200MB. Each per-ABI APK is the same APK with the other ABIs' lib/ dirs (and
 # any stale v1 signature files listing them) removed, then signed the same way
-# as dist/pantau.apk. With no release secrets a *debug* build is re-signed
-# with the debug keystore instead: Gradle signed it before we rewrote the
-# archive, and a signature that no longer verifies cannot be installed.
+# as dist/pantau.apk..
 # ABIs are read from the APK itself, so debug builds (abiFilters) only yield
 # the ABIs they actually contain.
 build-apk-per-abi: $(APKDIR)/standard/$(RELEASE_TYPE)/mobile-standard-$(RELEASE_TYPE_UNSIGNED).apk
@@ -167,8 +122,6 @@ build-apk-per-abi: $(APKDIR)/standard/$(RELEASE_TYPE)/mobile-standard-$(RELEASE_
 		elif [ -z "$$others" ]; then \
 			echo "No key secrets set, not signing $$out"; \
 			mv $$tmp $$out; \
-		elif [ "$(RELEASE_TYPE)" = debug ]; then \
-			./scripts/sign_apk_debug.sh $$tmp $$out $<; \
 		else \
 			echo "No key secrets set, not signing $$out"; \
 			mv $$tmp $$out; \
@@ -180,7 +133,6 @@ build-apk-per-abi: $(APKDIR)/standard/$(RELEASE_TYPE)/mobile-standard-$(RELEASE_
 		fi; \
 	done
 
-# for mobile-standard-debug.apk and mobile-standard-debug-androidTest.apk
 dist/$(RELEASE_TYPE)/%: $(APKDIR)/standard/$(RELEASE_TYPE)/%
 	mkdir -p dist
 	cp $< $@
