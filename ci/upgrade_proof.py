@@ -115,13 +115,23 @@ def seed():
         sys.exit(1)
     tap(opt)
     time.sleep(5)
-    time.sleep(15)
-    dump("seed-typed")
-    log = adb("logcat", "-d").stdout.splitlines()
-    idx = [i for i, l in enumerate(log) if "POST /api/0/settings/startOfWeek" in l]
-    print("DIAG", [l[-170:] for l in (log[idx[-1]:idx[-1] + 8] if idx else ["no POST seen"])], flush=True)
-    srv = [l[-170:] for l in log if "pantau-server" in l and ("settings" in l.lower() or "Response" in l or "Outcome" in l or "rror" in l or "panic" in l.lower())]
-    print("DIAGSRV", srv[-14:], flush=True)
+    # The datastore batches settings writes and commits on the next request after 15 s.
+    # Wait that out, then load another dashboard view so the commit really happens before the stop.
+    time.sleep(20)
+    nodes = dump("seed-typed")
+    burger = [n for n in nodes if n["id"] == "" and n["b"][2] > 900 and n["b"][3] < 300 and n["b"][1] > 100]
+    if burger:
+        tap(burger[0])
+        time.sleep(2)
+    nodes = dump("seed-menu")
+    print("MENU", [n["text"] for n in nodes if n["text"]][:20], flush=True)
+    for label in ("Activity", "Buckets", "Timeline", "Raw Data"):
+        n = find(nodes, text=label)
+        if n:
+            tap(n)
+            break
+    time.sleep(10)
+    dump("seed-view")
     adb("shell", "input", "keyevent", "KEYCODE_HOME")  # background the app so the WebView flushes its storage
     time.sleep(10)
     adb("shell", "am", "force-stop", PKG)
