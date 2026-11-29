@@ -32,4 +32,4 @@ export PKG MODE
 python3 ci/upgrade_proof.py seed
 adb install -r "$NEW_APK"
 python3 ci/upgrade_proof.py check
-{ echo "### $MODE passed: $PKG $OLD_VN to $NEW_VN"; [ "$MODE" = REHEARSAL ] && echo "Same version reinstalled: this only rehearses the script. It is NOT an upgrade proof."; } >> "$SUMMARY"
+{ echo "### $MODE passed: $PKG $OLD_VN to $NEW_VN"; if [ "$MODE" = REHEARSAL ]; then echo "Same version reinstalled: this only rehearses the script. It is NOT an upgrade proof."; fi; } >> "$SUMMARY"
