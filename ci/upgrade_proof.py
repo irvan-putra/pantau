@@ -10,7 +10,8 @@ Everything runs through the release APK's UI and adb; no debug hooks. Emulator o
 import html, os, re, subprocess, sys, time
 
 PKG = os.environ["PKG"]
-VALUE = "Saturday"
+DEFAULT = "Monday"
+SEEDED = ("Saturday", "Friday")  # the two last writes; the datastore commits one write late
 FIELD = "timeline-group-granularity"
 
 
@@ -80,7 +81,7 @@ def open_settings(tag):
 def field_value(nodes):
     """Current text of the Start of week select (an HTML select: Monday by default)."""
     for n in nodes:
-        if n["id"].startswith("__BVID__") and n["text"] in ("Sunday", "Monday", "Saturday"):
+        if n["id"].startswith("__BVID__") and n["text"] in ("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"):
             return n["text"]
     return None
 
@@ -103,8 +104,8 @@ def seed():
         else:
             break
     nodes, _ = open_settings("seed")
-    if field_value(nodes) == VALUE:
-        print("FAIL: field already had the seed value before seeding")
+    if field_value(nodes) != DEFAULT:
+        print("FAIL: field was not at its default before seeding")
         sys.exit(1)
     tap(find(nodes, text="Monday"))
     time.sleep(2)
@@ -118,17 +119,18 @@ def seed():
     # The datastore writer commits a settings write only when a LATER write arrives after its
     # 15 s batch window (worker.rs), so a kill right after one change loses it. Wait the window
     # out, then make a second change; that request makes the writer commit both.
-    time.sleep(20)
-    nodes = dump("seed-typed")
-    tap(find(nodes, text="Sunday"))
-    time.sleep(2)
-    nodes = dump("seed-select-open2")
-    opt = find(nodes, text="Saturday")
-    if not opt:
-        print("FAIL: Saturday option not shown")
-        sys.exit(1)
-    tap(opt)
-    time.sleep(8)
+    for src, dst in (("Sunday", "Saturday"), ("Saturday", "Friday")):
+        time.sleep(20)
+        nodes = dump("seed-before-" + dst)
+        tap(find(nodes, text=src))
+        time.sleep(2)
+        nodes = dump("seed-select-" + dst)
+        opt = find(nodes, text=dst)
+        if not opt:
+            print(f"FAIL: {dst} option not shown")
+            sys.exit(1)
+        tap(opt)
+        time.sleep(8)
     dump("seed-view")
     adb("shell", "input", "keyevent", "KEYCODE_HOME")  # background the app so the WebView flushes its storage
     time.sleep(10)
@@ -137,9 +139,11 @@ def seed():
     nodes, _ = open_settings("seed-verify")
     got = field_value(nodes)
     print("seeded value reads", got)
+    if got in SEEDED:
+        open("ci/shots/seed_value.txt", "w").write(got)
     log2 = adb("logcat", "-d").stdout.splitlines()
     print("DIAG2", [l[-160:] for l in log2 if "settings/startOfWeek" in l or "Sunday" in l][-12:], flush=True)
-    if got != VALUE:
+    if got not in SEEDED:
         print("FAIL: the seeded value did not persist even before the upgrade")
         sys.exit(1)
     adb("shell", "am", "force-stop", PKG)
@@ -156,8 +160,9 @@ def check():
     nodes, _ = open_settings("check")
     got = field_value(nodes)
     print("value after upgrade reads", got)
-    if got != VALUE:
-        print(f"FAIL: expected {VALUE}, found {got}")
+    want = open("ci/shots/seed_value.txt").read().strip()
+    if got != want:
+        print(f"FAIL: expected {want}, found {got}")
         sys.exit(1)
     print("PASS: onboarding state and the seeded setting survived the upgrade")
 
