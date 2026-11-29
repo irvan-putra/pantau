@@ -105,11 +105,13 @@ def seed():
         adb("shell", "input", "keyevent", "KEYCODE_DEL")
     adb("shell", "input", "text", VALUE)
     time.sleep(1)
+    adb("shell", "input", "keyevent", "KEYCODE_ENTER")  # commits the change event
+    time.sleep(2)
     adb("shell", "input", "keyevent", "KEYCODE_BACK")  # close the keyboard
     time.sleep(1)
-    nodes = dump("seed-typed")
-    tap(find(nodes, text="Developer") or find(nodes, text="General"))  # blur so it saves
+    adb("shell", "input", "tap", "540", "1100")  # tap plain page text to blur the field
     time.sleep(5)
+    dump("seed-typed")
     adb("shell", "am", "force-stop", PKG)
     time.sleep(3)
     nodes, _ = open_settings("seed-verify")
