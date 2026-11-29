@@ -1,35 +1,141 @@
 #!/usr/bin/env python3
-"""Discovery walk (temporary): tap through screens and record every one."""
-import os, re, subprocess, sys, time, html
+"""Pantau upgrade proof, steps `seed` (old APK) and `check` (new APK, installed over it).
+
+Seed: finish onboarding, grant usage access (appops), open Settings in the dashboard, set
+"Group short events (seconds)" to 37, force-stop, relaunch and confirm it stuck.
+Check: relaunch the upgraded app. Onboarding must NOT come back, the dashboard server must be
+up, and the setting must still read 37.
+Everything runs through the release APK's UI and adb; no debug hooks. Emulator only.
+"""
+import html, os, re, subprocess, sys, time
+
 PKG = os.environ["PKG"]
-def adb(*a): return subprocess.run(["adb", *a], capture_output=True, text=True)
+VALUE = "37"
+FIELD = "timeline-group-granularity"
+
+
+def adb(*a):
+    return subprocess.run(["adb", *a], capture_output=True, text=True)
+
+
 def dump(name):
-    adb("shell", "uiautomator", "dump", "/sdcard/u.xml"); adb("pull", "/sdcard/u.xml", f"ci/shots/{name}.xml")
-    adb("shell", "screencap", "-p", "/sdcard/u.png"); adb("pull", "/sdcard/u.png", f"ci/shots/{name}.png")
+    adb("shell", "uiautomator", "dump", "/sdcard/u.xml")
+    adb("pull", "/sdcard/u.xml", f"ci/shots/{name}.xml")
+    adb("shell", "screencap", "-p", "/sdcard/u.png")
+    adb("pull", "/sdcard/u.png", f"ci/shots/{name}.png")
     x = open(f"ci/shots/{name}.xml").read()
-    nodes = re.findall(r'<node [^>]*?text="([^"]*)"[^>]*?resource-id="([^"]*)"[^>]*?clickable="(\w+)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
-    return [(html.unescape(t), i, c, tuple(map(int, b))) for t, i, c, *b in nodes]
-def tap_text(nodes, labels):
-    for t, i, c, b in nodes:
-        if t.strip().upper() in labels:
-            adb("shell", "input", "tap", str((b[0]+b[2])//2), str((b[1]+b[3])//2)); return t
-    return None
-adb("shell", "appops", "set", PKG, "GET_USAGE_STATS", "allow")
-adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1"); time.sleep(25)
-for n in range(6):
-    nodes = dump(f"walk-{n}")
-    print(n, [(t[:40], i.split('/')[-1], c) for t, i, c, b in nodes if t or c == "true"][:30], flush=True)
-    hit = tap_text(nodes, {"CONTINUE","NEXT","ALLOW","SKIP","GOT IT","OK","DONE","DENY","NOT NOW","DISMISS","CLOSE","FINISH"})
-    print("tapped", hit, flush=True)
-    if not hit: break
-    time.sleep(40)
+    out = []
+    for m in re.finditer(r"<node [^>]*>", x):
+        s = m.group(0)
+        g = lambda k: html.unescape((re.search(k + r'="([^"]*)"', s) or [0, ""])[1])
+        b = list(map(int, re.findall(r"\d+", g("bounds"))))
+        if len(b) == 4:
+            out.append({"text": g("text"), "id": g("resource-id").split("/")[-1], "b": b})
+    return out
 
 
-def show(tag, nodes):
-    print(tag, [(t[:50], i.split('/')[-1], c) for t, i, c, b in nodes if t or c == "true"][:60], flush=True)
-nodes = dump("s0-home")
-t = [n for n in nodes if n[0] == "Settings"]
-b = t[0][3]; adb("shell", "input", "tap", str((b[0]+b[2])//2), str((b[1]+b[3])//2)); time.sleep(8)
-nodes = dump("s1-settings"); show("SETTINGS", nodes)
-adb("shell", "input", "swipe", "540", "1800", "540", "700", "400"); time.sleep(2)
-nodes = dump("s2-settings-scrolled"); show("SCROLLED", nodes)
+def tap(n):
+    b = n["b"]
+    adb("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2))
+
+
+def find(nodes, text=None, rid=None):
+    for n in nodes:
+        if (text is not None and n["text"].strip().lower() == text.lower()) or (rid and n["id"] == rid):
+            return n
+
+
+def wait_for(name, pred, tries=12, pause=5):
+    nodes = []
+    for _ in range(tries):
+        nodes = dump(name)
+        r = pred(nodes)
+        if r:
+            return nodes, r
+        time.sleep(pause)
+    print(f"FAIL: timed out waiting for {name}")
+    sys.exit(1)
+
+
+def launch():
+    adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+
+
+def onboarding_shown(nodes):
+    return find(nodes, text="Welcome to pantau!")
+
+
+def open_settings(tag):
+    launch()
+    nodes, link = wait_for(f"{tag}-home", lambda ns: find(ns, text="Settings") or find(ns, rid="__none__"), tries=14)
+    tap(link)
+    return wait_for(f"{tag}-settings", lambda ns: find(ns, rid=FIELD))
+
+
+def field_value(nodes):
+    n = find(nodes, rid=FIELD)
+    m = re.match(r"\s*(\d+),", n["text"]) if n else None
+    return m.group(1) if m else None
+
+
+def seed():
+    adb("shell", "appops", "set", PKG, "GET_USAGE_STATS", "allow")
+    launch()
+    nodes, _ = wait_for("seed-first-launch", lambda ns: onboarding_shown(ns), tries=10)
+    tap(find(nodes, text="CONTINUE"))
+    nodes, _ = wait_for("seed-permissions", lambda ns: find(ns, text="FINISH"))
+    tap(find(nodes, text="FINISH"))
+    time.sleep(8)
+    for _ in range(3):  # optional system dialog (notifications) if it appears
+        nodes = dump("seed-after-finish")
+        a = find(nodes, text="Allow")
+        if a:
+            tap(a)
+            time.sleep(5)
+        else:
+            break
+    nodes, _ = open_settings("seed")
+    if field_value(nodes) == VALUE:
+        print("FAIL: field already had the seed value before seeding")
+        sys.exit(1)
+    tap(find(nodes, rid=FIELD))
+    time.sleep(1)
+    adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
+    for _ in range(6):
+        adb("shell", "input", "keyevent", "KEYCODE_DEL")
+    adb("shell", "input", "text", VALUE)
+    time.sleep(1)
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")  # close the keyboard
+    time.sleep(1)
+    nodes = dump("seed-typed")
+    tap(find(nodes, text="Developer") or find(nodes, text="General"))  # blur so it saves
+    time.sleep(5)
+    adb("shell", "am", "force-stop", PKG)
+    time.sleep(3)
+    nodes, _ = open_settings("seed-verify")
+    got = field_value(nodes)
+    print("seeded value reads", got)
+    if got != VALUE:
+        print("FAIL: the seeded value did not persist even before the upgrade")
+        sys.exit(1)
+    adb("shell", "am", "force-stop", PKG)
+
+
+def check():
+    time.sleep(2)
+    launch()
+    time.sleep(15)
+    nodes = dump("check-first-launch")
+    if onboarding_shown(nodes):
+        print("FAIL: onboarding came back after the upgrade (app lost its first-run state)")
+        sys.exit(1)
+    nodes, _ = open_settings("check")
+    got = field_value(nodes)
+    print("value after upgrade reads", got)
+    if got != VALUE:
+        print(f"FAIL: expected {VALUE}, found {got}")
+        sys.exit(1)
+    print("PASS: onboarding state and the seeded setting survived the upgrade")
+
+
+{"seed": seed, "check": check}[sys.argv[1]]()
