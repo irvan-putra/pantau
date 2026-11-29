@@ -118,7 +118,7 @@ def seed():
     time.sleep(15)
     dump("seed-typed")
     log = adb("logcat", "-d").stdout.splitlines()
-    print("DIAG", [l[-200:] for l in log if ("chromium" in l.lower() or "settings" in l.lower() or " 401" in l or "pantau" in l.lower() and " E " in l)][-25:], flush=True)
+    print("DIAG", [l[-160:] for l in log if "settings/startOfWeek" in l or "Sunday" in l][-12:], flush=True)
     adb("shell", "input", "keyevent", "KEYCODE_HOME")  # background the app so the WebView flushes its storage
     time.sleep(10)
     adb("shell", "am", "force-stop", PKG)
@@ -126,6 +126,8 @@ def seed():
     nodes, _ = open_settings("seed-verify")
     got = field_value(nodes)
     print("seeded value reads", got)
+    log2 = adb("logcat", "-d").stdout.splitlines()
+    print("DIAG2", [l[-160:] for l in log2 if "settings/startOfWeek" in l or "Sunday" in l][-12:], flush=True)
     if got != VALUE:
         print("FAIL: the seeded value did not persist even before the upgrade")
         sys.exit(1)
