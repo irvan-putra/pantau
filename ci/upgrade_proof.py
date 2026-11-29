@@ -118,7 +118,7 @@ def seed():
     time.sleep(15)
     dump("seed-typed")
     log = adb("logcat", "-d").stdout.splitlines()
-    print("DIAG", [l[-160:] for l in log if "settings/startOfWeek" in l or "Sunday" in l][-12:], flush=True)
+    print("DIAG", [l[-160:] for l in log if "settings/startOfWeek" in l or "Sunday" in l or ("chromium" in l and ("rror" in l or "401" in l or "ailed" in l)) or "pantau-server" in l and ("WARN" in l or " E " in l or "401" in l or "Status" in l)][-25:], flush=True)
     adb("shell", "input", "keyevent", "KEYCODE_HOME")  # background the app so the WebView flushes its storage
     time.sleep(10)
     adb("shell", "am", "force-stop", PKG)
