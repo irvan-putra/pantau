@@ -2,15 +2,15 @@
 """Pantau upgrade proof, steps `seed` (old APK) and `check` (new APK, installed over it).
 
 Seed: finish onboarding, grant usage access (appops), open Settings in the dashboard, set
-"Group short events (seconds)" to 37, force-stop, relaunch and confirm it stuck.
+"Start of week" to Sunday, force-stop, relaunch and confirm it stuck.
 Check: relaunch the upgraded app. Onboarding must NOT come back, the dashboard server must be
-up, and the setting must still read 37.
+up, and the setting must still read Sunday.
 Everything runs through the release APK's UI and adb; no debug hooks. Emulator only.
 """
 import html, os, re, subprocess, sys, time
 
 PKG = os.environ["PKG"]
-VALUE = "37"
+VALUE = "Sunday"
 FIELD = "timeline-group-granularity"
 
 
@@ -69,13 +69,15 @@ def open_settings(tag):
     launch()
     nodes, link = wait_for(f"{tag}-home", lambda ns: find(ns, text="Settings") or find(ns, rid="__none__"), tries=14)
     tap(link)
-    return wait_for(f"{tag}-settings", lambda ns: find(ns, rid=FIELD))
+    return wait_for(f"{tag}-settings", lambda ns: field_value(ns))
 
 
 def field_value(nodes):
-    n = find(nodes, rid=FIELD)
-    m = re.match(r"\s*(\d+),", n["text"]) if n else None
-    return m.group(1) if m else None
+    """Current text of the Start of week select (an HTML select: Monday by default)."""
+    for n in nodes:
+        if n["id"].startswith("__BVID__") and n["text"] in ("Sunday", "Monday", "Saturday"):
+            return n["text"]
+    return None
 
 
 def seed():
@@ -99,18 +101,14 @@ def seed():
     if field_value(nodes) == VALUE:
         print("FAIL: field already had the seed value before seeding")
         sys.exit(1)
-    tap(find(nodes, rid=FIELD))
-    time.sleep(1)
-    adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
-    for _ in range(6):
-        adb("shell", "input", "keyevent", "KEYCODE_DEL")
-    adb("shell", "input", "text", VALUE)
-    time.sleep(1)
-    adb("shell", "input", "keyevent", "KEYCODE_ENTER")  # commits the change event
+    tap(find(nodes, text="Monday"))
     time.sleep(2)
-    adb("shell", "input", "keyevent", "KEYCODE_BACK")  # close the keyboard
-    time.sleep(1)
-    adb("shell", "input", "tap", "540", "1100")  # tap plain page text to blur the field
+    nodes = dump("seed-select-open")
+    opt = find(nodes, text="Sunday")
+    if not opt:
+        print("FAIL: Sunday option not shown")
+        sys.exit(1)
+    tap(opt)
     time.sleep(5)
     dump("seed-typed")
     adb("shell", "am", "force-stop", PKG)
