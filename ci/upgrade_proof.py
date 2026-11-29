@@ -115,7 +115,10 @@ def seed():
         sys.exit(1)
     tap(opt)
     time.sleep(5)
+    time.sleep(15)
     dump("seed-typed")
+    log = adb("logcat", "-d").stdout.splitlines()
+    print("DIAG", [l[-200:] for l in log if ("chromium" in l.lower() or "settings" in l.lower() or " 401" in l or "pantau" in l.lower() and " E " in l)][-25:], flush=True)
     adb("shell", "input", "keyevent", "KEYCODE_HOME")  # background the app so the WebView flushes its storage
     time.sleep(10)
     adb("shell", "am", "force-stop", PKG)
