@@ -24,7 +24,12 @@ for n in range(6):
     if not hit: break
     time.sleep(40)
 
-# after the walk: open the overflow/nav to find settings and the dashboard token
-nodes = dump("after-walk")
-print("AFTER", [(t[:40], i.split('/')[-1], c) for t, i, c, b in nodes if t or c == "true"][:40], flush=True)
-print(adb("shell","ss","-ltn").stdout[-800:])
+
+def show(tag, nodes):
+    print(tag, [(t[:50], i.split('/')[-1], c) for t, i, c, b in nodes if t or c == "true"][:60], flush=True)
+nodes = dump("s0-home")
+t = [n for n in nodes if n[0] == "Settings"]
+b = t[0][3]; adb("shell", "input", "tap", str((b[0]+b[2])//2), str((b[1]+b[3])//2)); time.sleep(8)
+nodes = dump("s1-settings"); show("SETTINGS", nodes)
+adb("shell", "input", "swipe", "540", "1800", "540", "700", "400"); time.sleep(2)
+nodes = dump("s2-settings-scrolled"); show("SCROLLED", nodes)
