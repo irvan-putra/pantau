@@ -49,6 +49,11 @@ def wait_for(name, pred, tries=12, pause=5):
     nodes = []
     for _ in range(tries):
         nodes = dump(name)
+        if find(nodes, text="Close app") and find(nodes, text="Wait"):  # emulator "not responding" box
+            tap(find(nodes, text="Wait"))
+            time.sleep(5)
+            launch()
+            continue
         r = pred(nodes)
         if r:
             return nodes, r
