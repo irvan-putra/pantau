@@ -22,7 +22,7 @@ jobs:
   consistency:
     # patuh pre-publish source gate: package, version format, label, permission/license drift,
     # launcher icon rules and the badge reading the source version. A stale badge stops here.
-    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@ac0d78d16832abb36a174177c1ed619da4953748
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@19ae63e57422f7abde533696d816605950c38ff6
     with:
       app: pantau
       published: false
@@ -119,7 +119,7 @@ jobs:
     # patuh opens the built APK and checks the packaged launcher badge reads this version
     # before anything is published (the check that would have stopped v0.1.2).
     needs: [apk]
-    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@ac0d78d16832abb36a174177c1ed619da4953748
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@19ae63e57422f7abde533696d816605950c38ff6
     with:
       app: pantau
       published: false
