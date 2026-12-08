@@ -49,3 +49,9 @@ Once both pantau-server and pantau-webui are built, you can build the Android ap
 ## More info
 
 For more info, check out the main [ActivityWatch repo](https://github.com/ActivityWatch/activitywatch).
+
+## Pantau roadmap ideas (fork changes only)
+
+Ideas in this section are this fork's own notes, not upstream's. Nothing here is built.
+
+- **Tracking pill (idea).** While usage tracking is enabled, pantau is continuously recording, like a screen recorder. On Android 16, show a Live Update (promoted ongoing notification): today's tracked time as the status-bar chip, with one action that opens the dashboard and one that pauses tracking. It shows only while tracking is actually on and clears when tracking stops; it is a state indicator for a session you started, never a reminder to come back. Below Android 16 it degrades to the existing ongoing notification. Background: [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/). Nothing built.
