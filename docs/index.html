@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pantau — personal time tracking for Android</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 42em; margin: 0 auto; padding: 1.2em; line-height: 1.55; }
+  h1 { margin-bottom: 0.1em; }
+  h2 { margin-top: 1.8em; }
+  .sub { opacity: 0.75; margin-top: 0; }
+  code { background: rgba(127,127,127,0.15); padding: 0.1em 0.35em; border-radius: 4px; }
+  .note { border-left: 3px solid #d97706; padding: 0.4em 0.9em; background: rgba(217,119,6,0.08); }
+  footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid rgba(127,127,127,0.3); font-size: 0.85em; opacity: 0.8; }
+  li { margin: 0.35em 0; }
+</style>
+</head>
+<body>
+
+<h1>pantau</h1>
+<p class="sub">A fork of <a href="https://github.com/ActivityWatch/aw-android">ActivityWatch/aw-android</a> — the open-source, automated time tracker for Android. It logs which apps you use and for how long, and keeps the data on your device.</p>
+
+<p><a href="https://github.com/irvan-putra/pantau/releases">Download the APK (GitHub Releases)</a> · <a href="https://github.com/irvan-putra/pantau">Source code</a></p>
+
+<h2>No server needed</h2>
+<p>The backend is a Rust server (<code>pantau-server</code>, vendored from upstream <code>aw-server-rust</code>), but it is compiled into the APK as a native library and runs <strong>on the phone itself</strong>, bound to localhost only. Your activity log lives in the app's private storage on the device — no external server, no account, nothing to host. Syncing with desktop ActivityWatch is optional and off unless you set it up.</p>
+<p>In this fork, <code>aw-server-rust</code> is vendored into the repo as <code>pantau-server/</code> — plain files, not a git submodule — with its upstream commits recorded in <code>pantau-server/VENDORED.md</code>.</p>
+
+<h2>Install</h2>
+<ol>
+  <li>On your phone, open the <a href="https://github.com/irvan-putra/pantau/releases">latest release</a> and download the <code>.apk</code> file.</li>
+  <li>Open the file. Android asks you to allow installs from your browser or file manager ("install unknown apps") — allow it for that app and install.</li>
+</ol>
+<div class="note">
+  <strong>Side by side is fine:</strong> pantau has its own application ID (<code>com.vanipy.pantau</code>) and is signed with the Pantau test key, so it installs next to the official ActivityWatch app without conflict. The two apps keep separate logs: pantau starts with an empty history, and data from the official app does not migrate.
+</div>
+
+<h2>First run</h2>
+<ol>
+  <li>The app appears in your launcher as <strong>pantau</strong>.</li>
+  <li>On first launch it asks for <strong>Usage access</strong>. This is the permission that lets it see which apps are in use. Tap through to the system settings screen ("Apps with usage access") and allow it for pantau.</li>
+  <li>Once granted, tracking starts automatically and continues in the background, including after reboot.</li>
+</ol>
+
+<h2>Permissions, and why</h2>
+<ul>
+  <li><strong>Usage access</strong> (required): the core of the app — records which app is in the foreground and for how long.</li>
+  <li><strong>Notifications</strong>: shows the ongoing tracking notification.</li>
+  <li><strong>Run at startup / exact alarms / foreground service</strong>: keeps logging reliable across reboots.</li>
+  <li><strong>Accessibility</strong> (optional, off unless you grant it): lets the app record which URLs you visit in supported browsers. Upstream describes this in its own listing.</li>
+</ul>
+<p>For uninterrupted tracking, exclude the app from battery optimization (Settings → Apps → pantau → Battery → Unrestricted). Aggressive battery savers can otherwise pause background logging.</p>
+
+<h2>Reading your data</h2>
+<ul>
+  <li><strong>Activity view</strong>: the app's main screen shows your day as a timeline — which apps you used, when, and how long.</li>
+  <li><strong>Web UI</strong>: pantau runs the same web interface as desktop ActivityWatch (the upstream README: it "shows it in the same web UI as the desktop version"), with activity, categories and timeline views.</li>
+  <li><strong>Your data stays local</strong>: ActivityWatch's model is that your log lives on your device, not in someone else's cloud. Nothing in this fork changes that.</li>
+</ul>
+<p>General ActivityWatch documentation (concepts, categories, syncing with desktop): <a href="https://docs.activitywatch.net/">docs.activitywatch.net</a>.</p>
+
+<h2>Status</h2>
+<p>Built in CI and signed, not yet verified on a real device. The fork is upstream's code with two changes: the app name (pantau) and the application ID (<code>com.vanipy.pantau</code>). Some screens inside the app still say ActivityWatch — that is upstream's text, kept as attribution.</p>
+
+<footer>
+  <p>Pantau is a fork of <a href="https://github.com/ActivityWatch/aw-android">ActivityWatch/aw-android</a> by the ActivityWatch contributors, under the Mozilla Public License 2.0 (see the repo's LICENSE). Upstream project: <a href="https://activitywatch.net/">activitywatch.net</a>.</p>
+  <p>Fork and this page built with AI assistance (Instinct); not everything has been reviewed by Irvan.</p>
+</footer>
+
+</body>
+</html>
