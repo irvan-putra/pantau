@@ -7,6 +7,8 @@ pantau
 
 Personal time tracking for Android, fully on your device: pantau tracks app usage and shows it in the same web UI as the desktop version, served locally on the phone by the bundled pantau-server (Rust).
 
+The roadmap is the [Pantau roadmap ideas (fork changes only)](#pantau-roadmap-ideas-fork-changes-only): one line per item, each pointing at its issue.
+
 pantau is an unofficial fork of [ActivityWatch/aw-android](https://github.com/ActivityWatch/aw-android), not affiliated with or endorsed by the ActivityWatch project; all credit for the original app goes to the ActivityWatch authors. Forked at upstream version 0.14.4b1; pantau's own version line starts at 0.1.0. Signed test APKs are published on the [releases page](https://github.com/irvan-putra/pantau/releases), with install notes at [vanipy.com/pantau](https://vanipy.com/pantau/).
 
 For other platforms, see [activitywatch.net/downloads](https://activitywatch.net/downloads/).
