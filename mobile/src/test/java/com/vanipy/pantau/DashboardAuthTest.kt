@@ -61,11 +61,11 @@ class DashboardAuthTest {
             api_key = "old-token"
 
             [custom_static]
-            test = "/tmp/static"
+            test = "static"
         """.trimIndent()
 
         assertEquals(
-            "[auth]\napi_key = \"new-token\"\n\n[custom_static]\ntest = \"/tmp/static\"\n",
+            "[auth]\napi_key = \"new-token\"\n\n[custom_static]\ntest = \"static\"\n",
             upsertApiKey(config, "new-token"),
         )
     }
