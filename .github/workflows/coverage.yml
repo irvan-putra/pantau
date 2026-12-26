@@ -23,7 +23,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -82,6 +82,13 @@ jobs:
             cat coverage-kotlin.txt 2>/dev/null || echo 'the gate did not run'
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep the report the appender reads
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pantau-kotlin-coverage
+          path: mobile/build/reports/jacoco/coverageReport/coverageReport.xml
+          if-no-files-found: warn
 
   rust:
     name: Rust at 100
@@ -132,6 +139,13 @@ jobs:
             cat coverage-rust.txt 2>/dev/null || echo 'the gate did not run'
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep the report the appender reads
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pantau-rust-coverage
+          path: rust-coverage.json
+          if-no-files-found: warn
 
   webui:
     name: Web UI at 100
@@ -207,3 +221,61 @@ jobs:
             cat coverage-webui.txt 2>/dev/null || echo 'the gate did not run'
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep the report the appender reads
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pantau-webui-coverage
+          path: pantau-server/pantau-webui/coverage/coverage-merged.json
+          if-no-files-found: warn
+
+  record:
+    name: Record this run's coverage
+    needs: [kotlin, rust, webui]
+    # A repository with more than one language is one repository on the page: the three slices
+    # are summed into one point for this run, and each slice's own figures are kept inside it.
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+      - name: Download the kotlin report
+        uses: actions/download-artifact@v4
+        with:
+          name: pantau-kotlin-coverage
+          path: reports/kotlin
+      - name: Download the rust report
+        uses: actions/download-artifact@v4
+        with:
+          name: pantau-rust-coverage
+          path: reports/rust
+      - name: Download the webui report
+        uses: actions/download-artifact@v4
+        with:
+          name: pantau-webui-coverage
+          path: reports/webui
+      - name: Record this run's coverage in the repository
+        run: |
+          slice() { test -f "$2" || { echo "no report for $1, so this run is not recorded"; exit 1; }; }
+          slice kotlin reports/kotlin/coverageReport.xml
+          slice rust reports/rust/rust-coverage.json
+          slice webui reports/webui/coverage-merged.json
+          python3 ci/coverage_point.py \
+            --slice jacoco=reports/kotlin/coverageReport.xml \
+            --slice llvm-cov=reports/rust/rust-coverage.json \
+            --slice istanbul-final=reports/webui/coverage-merged.json
+          git config user.name irvan-putra
+          git config user.email irvan.putra@gmail.com
+          git add coverage-history.json
+          if git diff --cached --quiet; then echo "this run is already recorded"; exit 0; fi
+          git commit -q -m "chore: record this run's coverage"
+          if git push -q; then echo pushed; exit 0; fi
+          git fetch -q origin main
+          git checkout -q origin/main -- coverage-history.json
+          python3 ci/coverage_point.py \
+            --slice jacoco=reports/kotlin/coverageReport.xml \
+            --slice llvm-cov=reports/rust/rust-coverage.json \
+            --slice istanbul-final=reports/webui/coverage-merged.json
+          git add coverage-history.json
+          git commit -q -m "chore: record this run's coverage" || true
+          git push
