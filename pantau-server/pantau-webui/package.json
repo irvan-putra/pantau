@@ -128,6 +128,7 @@
     "tslint": "^5.20.1",
     "typescript": "^5.2",
     "url-loader": "^4.1",
+    "v8-to-istanbul": "^9.3.0",
     "vite-plugin-pwa": "^1.0.0",
     "vue": "^2.7",
     "vue-cli-plugin-pug": "^2.0.0",
