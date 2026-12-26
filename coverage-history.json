@@ -1,0 +1,56 @@
+{
+ "started": "2026-12-26",
+ "points": [
+  {
+   "run_id": "51968399068",
+   "run_at": "2026-12-26T15:39:39Z",
+   "statements": 62.09,
+   "statements_covered": 29100,
+   "statements_total": 46868,
+   "branches": 53.42,
+   "branches_covered": 2391,
+   "branches_total": 4476,
+   "functions": 72.29,
+   "functions_covered": 2100,
+   "functions_total": 2905,
+   "lines": 78.51,
+   "lines_covered": 18626,
+   "lines_total": 23725,
+   "slices": [
+    {
+     "slice": "jacoco",
+     "statements": 44.59,
+     "statements_covered": 12360,
+     "statements_total": 27717,
+     "branches": 38.64,
+     "branches_covered": 974,
+     "branches_total": 2521,
+     "functions": 44.77,
+     "functions_covered": 445,
+     "functions_total": 994,
+     "lines": 41.23,
+     "lines_covered": 1886,
+     "lines_total": 4574
+    },
+    {
+     "slice": "llvm-cov",
+     "statements": 87.41,
+     "statements_covered": 16740,
+     "statements_total": 19151,
+     "branches": 72.48,
+     "branches_covered": 1417,
+     "branches_total": 1955,
+     "functions": 86.6,
+     "functions_covered": 1655,
+     "functions_total": 1911,
+     "lines": 87.41,
+     "lines_covered": 16740,
+     "lines_total": 19151
+    },
+    {
+     "slice": "istanbul-final"
+    }
+   ]
+  }
+ ]
+}
