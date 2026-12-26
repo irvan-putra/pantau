@@ -7,7 +7,11 @@ module.exports = {
   // Keep a bounded default; developers can still override it with --maxWorkers.
   maxWorkers: 2,
   collectCoverage: true,
-  collectCoverageFrom: ['src/**/*.{js,ts}'],
+  // .vue is measured too: the dashboard is half SFCs, and leaving them out would
+  // mean the gate covers the scripts around the components rather than the
+  // components. @vue/vue2-jest instruments the script block; a component no test
+  // renders is in the report at 0 and fails the gate.
+  collectCoverageFrom: ['src/**/*.{js,ts,vue}'],
   projects: [
     {
       displayName: 'jsdom',
