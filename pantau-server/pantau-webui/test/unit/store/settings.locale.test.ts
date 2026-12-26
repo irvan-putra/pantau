@@ -41,15 +41,18 @@ describe('settings store locale loading', () => {
     }
   });
 
-  test('load applies valid locale from server', async () => {
+  test('load ignores a locale the interface no longer ships', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(jest.fn());
     mockGetSettings.mockResolvedValue({ locale: 'de' });
 
     await settingsStore.load();
 
-    expect(settingsStore.locale).toBe('de');
-    expect(i18n.locale).toBe('de');
-    expect(document.documentElement.lang).toBe('de');
+    expect(warn).toHaveBeenCalledWith('Ignoring invalid locale from server:', 'de');
+    expect(settingsStore.locale).toBe('en');
+    expect(i18n.locale).toBe('en');
+    expect(document.documentElement.lang).toBe('en');
     expect(settingsStore.loaded).toBe(true);
+    warn.mockRestore();
   });
 
   test('load ignores invalid locale from server', async () => {
@@ -63,14 +66,17 @@ describe('settings store locale loading', () => {
     warn.mockRestore();
   });
 
-  test('load applies valid locale from localStorage', async () => {
+  test('load ignores a saved locale the interface no longer ships', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(jest.fn());
     localStorage.setItem('locale', 'zh-CN');
     mockGetSettings.mockResolvedValue({});
 
     await settingsStore.load();
 
-    expect(settingsStore.locale).toBe('zh-CN');
-    expect(i18n.locale).toBe('zh-CN');
+    expect(warn).toHaveBeenCalledWith('Ignoring invalid locale from storage:', 'zh-CN');
+    expect(settingsStore.locale).toBe('en');
+    expect(i18n.locale).toBe('en');
+    warn.mockRestore();
   });
 
   test('load ignores invalid locale from localStorage', async () => {
