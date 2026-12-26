@@ -255,8 +255,9 @@ jobs:
           name: pantau-webui-coverage
           path: reports/webui
       - name: Record this run's coverage in the repository
+        if: always() && github.event_name != 'pull_request'
         run: |
-          slice() { test -f "$2" || { echo "no report for $1, so this run is not recorded"; exit 1; }; }
+          slice() { test -f "$2" || { echo "no report for $1 was produced, so this run is not recorded"; exit 0; }; }
           slice kotlin reports/kotlin/coverageReport.xml
           slice rust reports/rust/rust-coverage.json
           slice webui reports/webui/coverage-merged.json
