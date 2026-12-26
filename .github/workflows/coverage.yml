@@ -88,7 +88,7 @@ jobs:
         with:
           name: pantau-kotlin-coverage
           path: mobile/build/reports/jacoco/coverageReport/coverageReport.xml
-          if-no-files-found: warn
+          if-no-files-found: error
 
   rust:
     name: Rust at 100
@@ -145,7 +145,7 @@ jobs:
         with:
           name: pantau-rust-coverage
           path: rust-coverage.json
-          if-no-files-found: warn
+          if-no-files-found: error
 
   webui:
     name: Web UI at 100
@@ -227,7 +227,7 @@ jobs:
         with:
           name: pantau-webui-coverage
           path: pantau-server/pantau-webui/coverage/coverage-merged.json
-          if-no-files-found: warn
+          if-no-files-found: error
 
   record:
     name: Record this run's coverage
