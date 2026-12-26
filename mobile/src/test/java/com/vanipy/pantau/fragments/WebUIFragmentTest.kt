@@ -83,7 +83,7 @@ class WebUIFragmentTest {
     @Test
     fun `blob recovery js quotes hostile filenames`() {
         val js = blobExportRecoveryJs("blob:http://127.0.0.1/abc", "pantau-export\".js")
-        assertTrue(js.startsWith("window.__awAndroidSendBlob && window.__awAndroidSendBlob("))
+        assertTrue(js.startsWith("window.__pantauAndroidSendBlob && window.__pantauAndroidSendBlob("))
         assertTrue(js.contains("blob:http://127.0.0.1/abc"))
         assertTrue(js.contains("\\u0022") || js.contains("\\\""))
         assertFalse(js.contains("pantau-export\".js"))
