@@ -1,5 +1,6 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
+apply plugin: 'jacoco'
 
 android {
     compileSdk 36
@@ -151,4 +152,36 @@ tasks.whenTaskAdded { task ->
     //        // add your logic here
     //    })
     //}
+}
+
+// Coverage is measured in CI and gated at 100 by ci/check-coverage.py on every
+// counter JaCoCo reports. The measured set leaves out the classes Android
+// generates (R, BuildConfig, the manifest class), because they are not code
+// anybody wrote; the debug variant is measured because the release build type
+// asks for an NDK symbol level the unit tests do not need.
+jacoco {
+    toolVersion = '0.8.12'
+}
+
+tasks.withType(Test).configureEach {
+    jacoco {
+        includeNoLocationClasses = true
+        excludes = ['jdk.internal.*']
+    }
+}
+
+tasks.register('coverageReport', org.gradle.testing.jacoco.tasks.JacocoReport) {
+    dependsOn 'testStandardDebugUnitTest'
+    reports {
+        xml.required = true
+        html.required = true
+    }
+    classDirectories.setFrom(fileTree(dir: "$buildDir/tmp/kotlin-classes/standardDebug", excludes: [
+        '**/R.class',
+        '**/R$*.class',
+        '**/BuildConfig.*',
+        '**/Manifest*.*',
+    ]))
+    sourceDirectories.setFrom(files('src/main/java', 'src/main/kotlin'))
+    executionData.setFrom(fileTree(dir: buildDir, includes: ['jacoco/testStandardDebugUnitTest.exec']))
 }

@@ -1,0 +1,176 @@
+name: Coverage
+
+# The whole fork gated at 100, by the runner each part of it already has:
+#
+#   kotlin   the app, through jacoco on the unit tests
+#   rust     pantau-server, through cargo-llvm-cov
+#   webui    the dashboard, through jest's istanbul coverage
+#
+# Each job gates every measure its own runner reports, on every file and on the
+# total, through ci/check-coverage.py, which names the measure and the file that
+# is short. This is the test job the fork was missing: upstream's build workflow
+# ran the Kotlin unit tests and this fork deleted it, so those tests have not run
+# in CI since.
+#
+# Red from the first run on purpose. cancel-in-progress is off: a cancelled gate
+# run is a silent pass.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  kotlin:
+    name: Kotlin at 100
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the coverage gate
+        run: python3 ci/test_check_coverage.py
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-36 build-tools;36.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # The debug variant: the release build type asks for an NDK symbol level,
+      # which is a build of the app and not something the unit tests need.
+      - name: Unit tests under coverage
+        run: ./gradlew :mobile:coverageReport --no-daemon
+
+      - name: Gate coverage at 100
+        if: always()
+        run: |
+          set -o pipefail
+          python3 ci/check-coverage.py --format jacoco \
+            --report mobile/build/reports/jacoco/coverageReport/coverageReport.xml \
+            2>&1 | tee coverage-kotlin.txt
+
+      - name: Kotlin summary
+        if: always()
+        run: |
+          {
+            echo '### Kotlin coverage'
+            echo
+            echo '```'
+            cat coverage-kotlin.txt 2>/dev/null || echo 'the gate did not run'
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  rust:
+    name: Rust at 100
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      # Branch coverage is still unstable in rustc; the same escape hatch the
+      # other repositories in this family use.
+      RUSTC_BOOTSTRAP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: llvm-tools-preview
+
+      - uses: taiki-e/install-action@1e29709c0ec63babbe8f266397a465f29a825f91
+        with:
+          tool: cargo-llvm-cov
+
+      - uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+        with:
+          workspaces: pantau-server
+
+      - name: Tests under coverage
+        run: |
+          cargo llvm-cov --manifest-path pantau-server/Cargo.toml --workspace \
+            --branch --json --summary-only --output-path rust-coverage.json
+
+      - name: Gate coverage at 100
+        if: always()
+        run: |
+          set -o pipefail
+          python3 ci/check-coverage.py --format llvm-cov --report rust-coverage.json \
+            2>&1 | tee coverage-rust.txt
+
+      - name: Rust summary
+        if: always()
+        run: |
+          {
+            echo '### Rust coverage'
+            echo
+            echo '```'
+            cat coverage-rust.txt 2>/dev/null || echo 'the gate did not run'
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  webui:
+    name: Web UI at 100
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: pantau-server/pantau-webui/package-lock.json
+
+      - name: Install
+        working-directory: pantau-server/pantau-webui
+        run: npm ci
+
+      - name: Tests under coverage
+        working-directory: pantau-server/pantau-webui
+        run: |
+          npx jest --coverage --coverageReporters=json-summary \
+            --coverageReporters=text-summary
+
+      - name: Gate coverage at 100
+        if: always()
+        run: |
+          set -o pipefail
+          python3 ci/check-coverage.py --format istanbul \
+            --report pantau-server/pantau-webui/coverage/coverage-summary.json \
+            2>&1 | tee coverage-webui.txt
+
+      - name: Web UI summary
+        if: always()
+        run: |
+          {
+            echo '### Web UI coverage'
+            echo
+            echo '```'
+            cat coverage-webui.txt 2>/dev/null || echo 'the gate did not run'
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
