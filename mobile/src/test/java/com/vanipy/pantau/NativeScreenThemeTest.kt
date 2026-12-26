@@ -16,7 +16,7 @@ class NativeScreenThemeTest {
         // applySafeWindowInsets(followNightMode = true) paints chrome_dark in night
         // mode; a light-only theme would then draw dark text on it.
         for (activity in listOf("AuthSettingsActivity", "SyncSettingsActivity")) {
-            val source = File("src/main/java/net/activitywatch/android/$activity.kt").readText()
+            val source = File("src/main/java/com/vanipy/pantau/$activity.kt").readText()
             assert(source.contains("applySafeWindowInsets(followNightMode = true)")) { activity }
             assert(source.contains("applyPersistedWebUiNightMode()")) { activity }
             assert(
