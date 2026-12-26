@@ -51,7 +51,11 @@ jobs:
 
       - uses: android-actions/setup-android@v3
         with:
-          packages: "platforms;android-36 build-tools;36.0.0"
+          # ndkVersion comes from mobile/build.gradle.kts: the :mobile project
+          # configures the NDK even for the debug variant, so the job cannot start
+          # without it (run 51872895790 died with "NDK is not installed" and the
+          # gate then failed closed on a missing jacoco report).
+          packages: "platforms;android-36 build-tools;36.0.0 ndk;28.2.13676358"
 
       - uses: gradle/actions/setup-gradle@v4
 
