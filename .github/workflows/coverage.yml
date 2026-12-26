@@ -144,9 +144,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Node 22: the browser collector's CDP client is the global WebSocket.
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: pantau-server/pantau-webui/package-lock.json
 
@@ -154,19 +155,47 @@ jobs:
         working-directory: pantau-server/pantau-webui
         run: npm ci
 
-      - name: Tests under coverage
+      - name: Tests under coverage (jsdom)
         working-directory: pantau-server/pantau-webui
         run: |
           npx jest --coverage --coverageReporters=json-summary \
-            --coverageReporters=text-summary
+            --coverageReporters=json --coverageReporters=text-summary
+
+      # The browser half: what jsdom cannot measure, canvas and chart drawing,
+      # layout and the extension paths, measured in a real Chrome.
+      - name: Build for the browser run
+        working-directory: pantau-server/pantau-webui
+        run: npm run build
+
+      - name: Coverage in a real browser
+        if: always()
+        working-directory: pantau-server/pantau-webui
+        run: |
+          node test/browser/coverage.cjs --out coverage/coverage-browser.json \
+            2>&1 | tee coverage-browser.txt
+
+      - name: Merge the two runs
+        if: always()
+        working-directory: pantau-server/pantau-webui
+        run: |
+          node test/browser/merge-coverage.cjs \
+            coverage/coverage-final.json \
+            coverage/coverage-browser.json \
+            coverage/coverage-merged.json 2>&1 | tee coverage-merged.txt
 
       - name: Gate coverage at 100
         if: always()
         run: |
           set -o pipefail
+          # The merged report when the browser half produced one, so a browser
+          # run that dies cannot quietly leave the gate reading jsdom alone.
+          report=pantau-server/pantau-webui/coverage/coverage-merged.json
+          if [ ! -s "$report" ]; then
+            echo "coverage gate: the merged report is missing; the browser run did not produce figures" | tee coverage-webui.txt
+            exit 1
+          fi
           python3 ci/check-coverage.py --format istanbul \
-            --report pantau-server/pantau-webui/coverage/coverage-summary.json \
-            2>&1 | tee coverage-webui.txt
+            --report "$report" 2>&1 | tee coverage-webui.txt
 
       - name: Web UI summary
         if: always()
