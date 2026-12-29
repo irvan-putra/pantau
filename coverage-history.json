@@ -204,6 +204,57 @@
           "slice": "istanbul-final"
         }
       ]
+    },
+    {
+      "run_id": "52500814293",
+      "run_at": "2026-12-29T10:29:48Z",
+      "statements": 62.09,
+      "statements_covered": 29101,
+      "statements_total": 46868,
+      "branches": 53.49,
+      "branches_covered": 2394,
+      "branches_total": 4476,
+      "functions": 72.29,
+      "functions_covered": 2100,
+      "functions_total": 2905,
+      "lines": 78.51,
+      "lines_covered": 18627,
+      "lines_total": 23725,
+      "slices": [
+        {
+          "slice": "jacoco",
+          "statements": 44.59,
+          "statements_covered": 12360,
+          "statements_total": 27717,
+          "branches": 38.68,
+          "branches_covered": 975,
+          "branches_total": 2521,
+          "functions": 44.77,
+          "functions_covered": 445,
+          "functions_total": 994,
+          "lines": 41.23,
+          "lines_covered": 1886,
+          "lines_total": 4574
+        },
+        {
+          "slice": "llvm-cov",
+          "statements": 87.42,
+          "statements_covered": 16741,
+          "statements_total": 19151,
+          "branches": 72.58,
+          "branches_covered": 1419,
+          "branches_total": 1955,
+          "functions": 86.6,
+          "functions_covered": 1655,
+          "functions_total": 1911,
+          "lines": 87.42,
+          "lines_covered": 16741,
+          "lines_total": 19151
+        },
+        {
+          "slice": "istanbul-final"
+        }
+      ]
     }
   ]
 }
