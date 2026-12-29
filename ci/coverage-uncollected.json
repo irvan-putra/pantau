@@ -1,0 +1,24 @@
+{
+  "uncollected": [
+    {
+      "file": "components/SelectCategories.vue",
+      "reason": "istanbul cannot parse the SFC, so its coverage is unknown rather than zero",
+      "proof": "Failed to collect coverage from .../src/components/SelectCategories.vue: SyntaxError: Unexpected token (1:403)"
+    },
+    {
+      "file": "views/Buckets.vue",
+      "reason": "istanbul cannot parse the SFC, so its coverage is unknown rather than zero",
+      "proof": "Failed to collect coverage from .../src/views/Buckets.vue: SyntaxError: Unexpected token, expected \",\" (1:1956)"
+    },
+    {
+      "file": "views/Report.vue",
+      "reason": "istanbul cannot parse the SFC, so its coverage is unknown rather than zero",
+      "proof": "Failed to collect coverage from .../src/views/Report.vue: SyntaxError: Unexpected token, expected \",\" (1:409)"
+    },
+    {
+      "file": "visualizations/TopBucketData.vue",
+      "reason": "istanbul cannot parse the SFC, so its coverage is unknown rather than zero",
+      "proof": "Failed to collect coverage from .../src/visualizations/TopBucketData.vue: SyntaxError: Unexpected token (1:526)"
+    }
+  ]
+}

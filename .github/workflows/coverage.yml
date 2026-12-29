@@ -208,8 +208,14 @@ jobs:
             echo "coverage gate: the merged report is missing; the browser run did not produce figures" | tee coverage-webui.txt
             exit 1
           fi
+          # ci/coverage-uncollected.json names the files istanbul cannot carry at
+          # all (pantau #10): their coverage is unknown, not zero, and counting them
+          # as short figures says a test is missing when the measurement failed. An
+          # entry whose file starts being measured fails as stale, so this cannot
+          # excuse a file that got fixed.
           python3 ci/check-coverage.py --format istanbul \
-            --report "$report" 2>&1 | tee coverage-webui.txt
+            --report "$report" \
+            --uncollected ci/coverage-uncollected.json 2>&1 | tee coverage-webui.txt
 
       - name: Web UI summary
         if: always()

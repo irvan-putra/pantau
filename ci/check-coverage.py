@@ -123,7 +123,30 @@ def print_figure(title, totals, measures):
     print()
 
 
-def gate(fmt, report_path, max_short):
+def load_uncollected(path):
+    """The files the report cannot carry at all, each with its reason and its proof.
+
+    A file that cannot be collected is not a file at zero: its coverage is unknown, and
+    counting it as a short figure says a test is missing when the measurement itself
+    failed. Four SFCs in the web UI are in that state (pantau #10): istanbul cannot parse
+    them, so they never reach the report. The entry names the reason and quotes the error,
+    and an entry whose file does start being measured is stale and fails, so this cannot
+    quietly excuse a file that got fixed.
+    """
+    if not path:
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        document = json.load(handle)
+    entries = {}
+    for entry in document.get("uncollected", []):
+        name = entry.get("file") or ""
+        if not name or not entry.get("reason") or not entry.get("proof"):
+            raise ValueError("every uncollected entry needs file, reason and proof")
+        entries[name] = entry
+    return entries
+
+
+def gate(fmt, report_path, max_short, uncollected_path=None):
     if not os.path.exists(report_path):
         print("coverage gate: no %s report at %s" % (fmt, report_path), file=sys.stderr)
         print(
@@ -159,8 +182,38 @@ def gate(fmt, report_path, max_short):
             if total and covered < total:
                 short.append((name, measure, covered, total))
 
+    uncollected = load_uncollected(uncollected_path)
+    stale = []
+    for name in sorted(uncollected):
+        measured = [key for key in entries if key.endswith("/" + name) or key == name]
+        # A file that could not be collected is in the report at 0 of n, so a total
+        # says nothing. What says it is being measured now is any covered count.
+        if any(entries[key].get(m, (0, 0))[0] for key in measured for m in measures):
+            stale.append(name)
+            continue
+        short = [s for s in short if not (s[0].endswith("/" + name) or s[0] == name)]
+
     print("coverage gate: %s, every measure at 100\n" % fmt)
     print_figure("measured files (%d)" % len(entries), totals, measures)
+    for name in sorted(uncollected):
+        entry = uncollected[name]
+        print("not collected: %s - %s" % (name, entry["reason"]))
+        print("  proof: %s" % entry["proof"])
+    if uncollected:
+        print()
+    if stale:
+        print(
+            "coverage gate: FAILED - %d uncollected entr%s now carr%s coverage, so the "
+            "entr%s stale: %s"
+            % (
+                len(stale),
+                "y" if len(stale) == 1 else "ies",
+                "ies" if len(stale) == 1 else "y",
+                "y is" if len(stale) == 1 else "ies are",
+                ", ".join(stale),
+            )
+        )
+        return 1
 
     if not short:
         print("coverage gate: PASSED - every file is at 100 on every measure")
@@ -199,8 +252,13 @@ def main(argv=None):
         default=60,
         help="how many short figures to list (default: 60)",
     )
+    parser.add_argument(
+        "--uncollected",
+        default=None,
+        help="JSON file naming the files the report cannot carry, with reason and proof",
+    )
     args = parser.parse_args(argv)
-    return gate(args.format, args.report, args.max_short)
+    return gate(args.format, args.report, args.max_short, args.uncollected)
 
 
 if __name__ == "__main__":

@@ -187,5 +187,65 @@ class FailureTest(unittest.TestCase):
             self.assertIn("holds no measured files", result.stderr)
 
 
+class UncollectedTest(unittest.TestCase):
+    """A file the report cannot carry is not a file at zero.
+
+    The web UI's four SFCs cannot be parsed by istanbul at all (pantau #10), so their
+    coverage is unknown. Counting them as short figures says a test is missing when the
+    measurement failed, and an entry that keeps excusing a file after it starts being
+    measured hides the fix.
+    """
+
+    def run_gate(self, report, uncollected=None):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "coverage-summary.json")
+            with open(path, "w", encoding="utf-8") as handle:
+                json.dump(report, handle)
+            argv = [sys.executable, GATE, "--format", "istanbul", "--report", path]
+            if uncollected is not None:
+                limits = os.path.join(tmp, "uncollected.json")
+                with open(limits, "w", encoding="utf-8") as handle:
+                    json.dump({"uncollected": uncollected}, handle)
+                argv += ["--uncollected", limits]
+            return subprocess.run(argv, capture_output=True, text=True)
+
+    def summary(self, covered, total):
+        block = {"covered": covered, "total": total, "pct": 100.0 * covered / total}
+        return {"statements": block, "branches": block, "functions": block, "lines": block}
+
+    def test_an_uncollected_file_is_named_rather_than_counted(self):
+        report = {
+            "/w/src/App.vue": self.summary(10, 10),
+            "/w/src/components/SelectCategories.vue": self.summary(0, 46),
+        }
+        entry = {
+            "file": "components/SelectCategories.vue",
+            "reason": "istanbul cannot parse the SFC",
+            "proof": "SyntaxError: Unexpected token (1:403)",
+        }
+        result = self.run_gate(report, [entry])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("not collected: components/SelectCategories.vue", result.stdout)
+        self.assertIn("proof: SyntaxError: Unexpected token (1:403)", result.stdout)
+
+    def test_an_entry_whose_file_is_measured_is_stale(self):
+        report = {"/w/src/components/SelectCategories.vue": self.summary(46, 46)}
+        entry = {
+            "file": "components/SelectCategories.vue",
+            "reason": "istanbul cannot parse the SFC",
+            "proof": "SyntaxError: Unexpected token (1:403)",
+        }
+        result = self.run_gate(report, [entry])
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("now carries coverage", result.stdout)
+        self.assertIn("components/SelectCategories.vue", result.stdout)
+
+    def test_without_the_flag_a_short_file_still_fails(self):
+        report = {"/w/src/components/SelectCategories.vue": self.summary(0, 46)}
+        result = self.run_gate(report)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("figures short", result.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()
