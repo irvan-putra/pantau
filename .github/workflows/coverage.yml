@@ -262,7 +262,8 @@ jobs:
           slice rust reports/rust/rust-coverage.json
           slice webui reports/webui/coverage-merged.json
           mkdir -p coverage-point
-          python3 ci/coverage_point.py \ --history coverage-point/point.json
+          python3 ci/coverage_point.py \
+            --history coverage-point/point.json \
             --slice jacoco=reports/kotlin/coverageReport.xml \
             --slice llvm-cov=reports/rust/rust-coverage.json \
             --slice istanbul-final=reports/webui/coverage-merged.json
@@ -272,5 +273,5 @@ jobs:
         with:
           name: coverage-point
           path: coverage-point/point.json
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
