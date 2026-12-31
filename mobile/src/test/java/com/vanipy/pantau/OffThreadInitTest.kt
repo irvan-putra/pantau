@@ -194,6 +194,41 @@ class OffThreadInitTest {
         assertEquals("ok", init.await())
     }
 
+    /**
+     * The bounded wait that finishes in time.
+     *
+     * Line 71 is `if (!ready.await(awaitTimeoutSeconds, TimeUnit.SECONDS))`: its two sides are a
+     * wait that completed inside the bound and a wait that timed out. `awaitTimesOutWhenConstructHangs`
+     * pins the timeout side; this pins the other one, and the assertion is what proves which side
+     * it took - a timeout returns the value as it stood, which is null, so getting "ok" back means
+     * the wait completed rather than expired.
+     */
+    @Test
+    fun awaitWithATimeoutReturnsWhenConstructionFinishesInTime() {
+        val started = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        val constructed = AtomicBoolean(false)
+        val init = OffThreadInit<String>(
+            threadName = "off-thread-init-test",
+            logTag = "OffThreadInitTest",
+            awaitTimeoutSeconds = 5,
+        ) {
+            started.countDown()
+            release.await()
+            constructed.set(true)
+            "ok"
+        }
+        assertTrue("the worker never started", started.await(2, TimeUnit.SECONDS))
+        assertFalse("construction finished before await() was called", constructed.get())
+        val releaser = thread(name = "off-thread-init-releaser") {
+            Thread.sleep(100)
+            release.countDown()
+        }
+        assertEquals("the bounded wait did not return the constructed value", "ok", init.await())
+        releaser.join(2000)
+        assertTrue("construction never completed", constructed.get())
+    }
+
     @Test
     fun awaitTimesOutWhenConstructHangs() {
         val release = CountDownLatch(1)
