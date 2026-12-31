@@ -52,6 +52,16 @@ Once both pantau-server and pantau-webui are built, you can build the Android ap
 
 For more info, check out the main [ActivityWatch repo](https://github.com/ActivityWatch/activitywatch).
 
+## Roadmap
+
+- [#1 Tracking pill](https://github.com/irvan-putra/pantau/issues/1)
+- [#2 Gate the app, the server and the dashboard at 100; English-only interface](https://github.com/irvan-putra/pantau/issues/2)
+- [#4 Mutation testing: cargo-mutants, the gate and the first measurement](https://github.com/irvan-putra/pantau/issues/4)
+- [#5 Browser coverage: the web UI in a real browser, with a gate on the figure](https://github.com/irvan-putra/pantau/issues/5)
+- [#7 the record step escapes its own argument list, so no point is written](https://github.com/irvan-putra/pantau/issues/7)
+- [#8 four SFCs are counted at zero because no test ever imports them](https://github.com/irvan-putra/pantau/issues/8)
+- [#10 four SFCs cannot be transformed by the web UI's own toolchain](https://github.com/irvan-putra/pantau/issues/10)
+
 ## Pantau roadmap ideas (fork changes only)
 
 Ideas in this section are this fork's own notes, not upstream's. Nothing here is built.
