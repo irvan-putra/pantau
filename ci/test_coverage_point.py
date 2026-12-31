@@ -177,7 +177,9 @@ class TraceFormat(unittest.TestCase):
         self.write("a.cover", "      3: x = 1\n>>>>>> y = 2\n\n      1: z = 3\n")
         c = cpt.parse_trace(self.dir)
         self.assertEqual((c["lines_covered"], c["lines_total"]), (2, 3))
-        self.assertEqual(c["lines"], 66.67)
+        # Floored, not rounded: two of three lines is 66.666... and the recorder reports
+        # 66.66, so a short count can never read as a higher number than it is (#11).
+        self.assertEqual(c["lines"], 66.66)
 
     def test_ignores_files_that_are_not_cover(self):
         self.write("a.cover", "      1: a\n")
@@ -260,7 +262,8 @@ class GoProfile(unittest.TestCase):
         c = cpt.parse_go_profile(GO_PROFILE)
         # lines 1,2,3,4,5 and 10; 1,2,3 and 10 covered, 4 and 5 missed
         self.assertEqual((c["lines_covered"], c["lines_total"]), (4, 6))
-        self.assertEqual(c["lines"], 66.67)
+        # Floored for the same reason as the trace test: four of six lines is 66.666... (#11).
+        self.assertEqual(c["lines"], 66.66)
 
     def test_statements_come_from_the_blocks(self):
         c = cpt.parse_go_profile(GO_PROFILE)
