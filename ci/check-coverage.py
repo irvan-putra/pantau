@@ -146,7 +146,7 @@ def load_uncollected(path):
     return entries
 
 
-def gate(fmt, report_path, max_short, uncollected_path=None):
+def gate(fmt, report_path, max_short, uncollected_path=None, report_only=False):
     if not os.path.exists(report_path):
         print("coverage gate: no %s report at %s" % (fmt, report_path), file=sys.stderr)
         print(
@@ -233,6 +233,17 @@ def gate(fmt, report_path, max_short, uncollected_path=None):
     if len(short) > max_short:
         print("  ... and %d more" % (len(short) - max_short))
     print()
+    if report_only:
+        # The 100 goal, printed and not failed. The gate itself is the ratchet in
+        # ci/coverage_ratchet.py; this step exists so the number stays visible and so a
+        # missing report and a stale uncollected entry still fail, which the ratchet does
+        # not check. A step that always passes would be decoration, so this one keeps the
+        # two failures it can still raise above.
+        print(
+            "coverage goal: %d figure%s short of 100, printed and not failed"
+            % (len(short), "" if len(short) == 1 else "s")
+        )
+        return 0
     print(
         "coverage gate: FAILED - %d figure%s short; every one of them has to reach "
         "100 before this gate is green" % (len(short), "" if len(short) == 1 else "s")
@@ -257,8 +268,14 @@ def main(argv=None):
         default=None,
         help="JSON file naming the files the report cannot carry, with reason and proof",
     )
+    parser.add_argument(
+        "--report-only",
+        action="store_true",
+        help="print the 100 goal without failing on it; a missing report and a stale "
+             "uncollected entry still fail",
+    )
     args = parser.parse_args(argv)
-    return gate(args.format, args.report, args.max_short, args.uncollected)
+    return gate(args.format, args.report, args.max_short, args.uncollected, args.report_only)
 
 
 if __name__ == "__main__":
