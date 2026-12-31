@@ -1,6 +1,7 @@
 package com.vanipy.pantau
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -9,6 +10,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
+import kotlin.concurrent.thread
 
 class OffThreadInitTest {
     @Test
@@ -130,6 +132,66 @@ class OffThreadInitTest {
             assertTrue(e.cause is UnsatisfiedLinkError)
             assertTrue(e.cause?.message?.contains("missing libaw_server") == true)
         }
+    }
+
+    /**
+     * The unbounded wait, taken while construction is provably still in flight.
+     *
+     * This is the case that made the branch figure move between runs: await() returns early at
+     * `value?.let { return it }` when the worker has already finished, so whether the
+     * `awaitTimeoutSeconds > 0` branch is evaluated at all depended on which thread won the race.
+     * Holding the worker on a latch makes the path deterministic, and the assertions say which
+     * path this is: the worker has not finished when await() is called, and await() does not
+     * return until it has.
+     */
+    @Test
+    fun awaitWaitsWhileConstructionIsStillInFlight() {
+        val started = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        val constructed = AtomicBoolean(false)
+        val init = OffThreadInit<String>(
+            threadName = "off-thread-init-test",
+            logTag = "OffThreadInitTest",
+        ) {
+            started.countDown()
+            release.await()
+            constructed.set(true)
+            "ok"
+        }
+        assertTrue("the worker never started", started.await(2, TimeUnit.SECONDS))
+        assertFalse("construction finished before await() was called", constructed.get())
+        val waited = AtomicBoolean(false)
+        val waiter = thread(name = "off-thread-init-waiter") {
+            init.await()
+            waited.set(true)
+        }
+        Thread.sleep(100)
+        assertFalse("await() returned before construction finished", waited.get())
+        release.countDown()
+        waiter.join(2000)
+        assertFalse("await() never returned after construction finished", waiter.isAlive)
+        assertTrue("construction never completed", constructed.get())
+        assertEquals("ok", init.get())
+    }
+
+    /**
+     * The early return, taken only once construction has provably finished.
+     *
+     * get() is the snapshot that says the worker is done, so waiting for it is what makes the
+     * `value?.let { return it }` path certain rather than likely.
+     */
+    @Test
+    fun awaitReturnsImmediatelyWhenConstructionAlreadyFinished() {
+        val init = OffThreadInit<String>(
+            threadName = "off-thread-init-test",
+            logTag = "OffThreadInitTest",
+        ) { "ok" }
+        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
+        while (init.get() == null && System.nanoTime() < deadline) {
+            Thread.sleep(5)
+        }
+        assertEquals("construction did not finish before await() was called", "ok", init.get())
+        assertEquals("ok", init.await())
     }
 
     @Test
