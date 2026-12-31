@@ -134,10 +134,17 @@ def main(argv=None):
         if floor is None:
             print("  %-11s %6.2f%%   no floor recorded yet" % (measure, current[measure]))
             continue
-        state = "at or above" if current[measure] + 1e-9 >= floor else "BELOW"
-        print("  %-11s %6.2f%%   floor %6.2f%%   %s" % (measure, current[measure], floor, state))
+        # Compared at the precision the page records and prints: two decimals. The report's
+        # percentage is a full-precision float, so a difference in the third decimal prints as a
+        # tie - and a line that says BELOW while printing the same figure as its floor is
+        # unreadable whichever way the comparison is technically right. A drop the page can show
+        # still fails; that is the whole point of the ratchet (main, 1 January 2027).
+        shown = round(current[measure], 2)
+        floor_shown = round(floor, 2)
+        state = "at or above" if shown >= floor_shown else "BELOW"
+        print("  %-11s %6.2f%%   floor %6.2f%%   %s" % (measure, shown, floor_shown, state))
         if state == "BELOW":
-            short.append((measure, current[measure], floor))
+            short.append((measure, shown, floor_shown))
     if short:
         print()
         print("coverage ratchet: FAILED - %d of %d measures fell below the best this repository has recorded"

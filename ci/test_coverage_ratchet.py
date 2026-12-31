@@ -55,6 +55,30 @@ class Ratchet(unittest.TestCase):
         self.assertEqual(ratchet.main(["--format", "jacoco", "--report", self.report(5200, 4800),
                                        "--history", self.history, "--slice", "jacoco"]), 0)
 
+    def test_a_difference_too_small_to_print_is_not_a_loss(self):
+        """The report's percentage is a full-precision float; the page records and prints two
+        decimals. 44.7685 against a floor of 44.77 prints as a tie on both sides, so it is not a
+        loss - a line saying BELOW while printing the same figure twice is unreadable (main,
+        1 January 2027)."""
+        history = os.path.join(self.dir, "near.json")
+        with open(history, "w", encoding="utf-8") as handle:
+            json.dump({"points": [{"run_id": "1", "slices": [
+                {"slice": "jacoco", "statements": 44.77, "branches": 38.0,
+                 "functions": 44.0, "lines": 41.0}]}]}, handle)
+        # 447685 of 1000000 instructions is 44.7685%: below 44.77, but prints as 44.77.
+        self.assertEqual(ratchet.main(["--format", "jacoco", "--report", self.report(447685, 552315),
+                                       "--history", history, "--slice", "jacoco"]), 0)
+
+    def test_a_drop_the_page_can_show_still_fails(self):
+        """44.76 against a floor of 44.77 differs in the printed digits, so it is a loss."""
+        history = os.path.join(self.dir, "near.json")
+        with open(history, "w", encoding="utf-8") as handle:
+            json.dump({"points": [{"run_id": "1", "slices": [
+                {"slice": "jacoco", "statements": 44.77, "branches": 38.0,
+                 "functions": 44.0, "lines": 41.0}]}]}, handle)
+        self.assertEqual(ratchet.main(["--format", "jacoco", "--report", self.report(447600, 552400),
+                                       "--history", history, "--slice", "jacoco"]), 1)
+
     def test_a_missing_report_is_not_a_pass(self):
         self.assertEqual(ratchet.main(["--format", "jacoco", "--report", os.path.join(self.dir, "no.xml"),
                                        "--history", self.history]), 2)
