@@ -19,6 +19,11 @@ has ever recorded in coverage-history.json, so no run is held to a bar the
 repository has not already reached. A slice with no history records nothing
 here and passes: there is nothing to fall below yet.
 
+The floor is the best each measure has ever recorded, and a run may sit inside the noise the
+same tree has already shown: two points at one tree measured the same code, so the widest gap
+between them is the measurement's own movement, not a regression. A measure with no same-tree
+pair gets no tolerance. The floor never comes down.
+
 Exit codes: 0 every measure at or above its floor, 1 a measure fell below it,
 2 no usable report.
 """
@@ -81,11 +86,8 @@ def totals_istanbul(path):
 LOADERS = {"jacoco": totals_jacoco, "llvm-cov": totals_llvm_cov, "istanbul": totals_istanbul}
 
 
-def floors(history, slice_name):
-    """The best each measure has ever recorded for this slice, across every point."""
-    with open(history, encoding="utf-8") as handle:
-        document = json.load(handle)
-    best = {}
+def slice_entries(document, slice_name):
+    """The entries of one slice that a floor or a noise figure may be read from."""
     for point in document.get("points", []):
         # A point that carries slices keeps its own figures for the whole repository, not for
         # any one slice: holding the jacoco slice to the combined total would fail every run.
@@ -93,12 +95,89 @@ def floors(history, slice_name):
         matching = [entry for entry in slices if entry.get("slice") == slice_name]
         candidates = matching if matching else ([point] if not slices else [])
         for entry in candidates:
-            for measure in MEASURES:
-                value = entry.get(measure)
-                if isinstance(value, (int, float)):
-                    if measure not in best or value > best[measure]:
-                        best[measure] = float(value)
+            yield point, entry
+
+
+def floors(history, slice_name):
+    """The best each measure has ever recorded for this slice."""
+    with open(history, encoding="utf-8") as handle:
+        document = json.load(handle)
+    best = {}
+    for _point, entry in slice_entries(document, slice_name):
+        for measure in MEASURES:
+            value = entry.get(measure)
+            if isinstance(value, (int, float)) and (measure not in best or value > best[measure]):
+                best[measure] = float(value)
     return best
+
+
+def tolerance_sources(history, slice_name):
+    """Where each tolerance came from: the widest same-tree gap, and the two figures that made it.
+
+    The number is not picked. Two points recorded at the same tree measured the same code, so
+    whatever separates them is the measurement's own noise, and the widest such gap is how far a
+    run may sit below its floor with nothing having regressed. A measure with no same-tree pair
+    in the history gets no entry at all, so nothing is excused on a guess.
+
+    The pair travels with the figure so the run can print it: a tolerance nobody can audit is the
+    same disease in a quieter form.
+    """
+    with open(history, encoding="utf-8") as handle:
+        document = json.load(handle)
+    at_tree = {}
+    for point, entry in slice_entries(document, slice_name):
+        tree = point.get("tree")
+        if not tree:
+            continue
+        for measure in MEASURES:
+            value = entry.get(measure)
+            if isinstance(value, (int, float)):
+                at_tree.setdefault(tree, {}).setdefault(measure, []).append(float(value))
+    widest = {}
+    for tree, measures in at_tree.items():
+        for measure, values in measures.items():
+            if len(values) < 2:
+                continue
+            low, high = min(values), max(values)
+            gap = high - low
+            if measure not in widest or gap > widest[measure][0]:
+                widest[measure] = (gap, tree, low, high)
+    return widest
+
+
+def tolerances(history, slice_name):
+    """How far each measure may sit below its floor: the widest gap between two points at one tree."""
+    return {measure: found[0] for measure, found in tolerance_sources(history, slice_name).items()}
+
+
+def judge(current, best, noise):
+    """One line per measure: the figure, its floor, and what the measurement's own noise allows.
+
+    The floor only rises. A run above it raises it through the history, and a run below it that
+    is inside the noise passes without lowering anything. A run further below than the noise can
+    explain fails, and the line says by how much.
+    """
+    rows = []
+    short = []
+    for measure in MEASURES:
+        if measure not in current:
+            continue
+        shown = round(current[measure], 2)
+        floor = best.get(measure)
+        if floor is None:
+            rows.append((measure, shown, None, "no floor recorded yet"))
+            continue
+        floor_shown = round(floor, 2)
+        allowed = round(noise.get(measure, 0.0), 2)
+        if shown >= floor_shown:
+            state = "at or above"
+        elif shown >= floor_shown - allowed:
+            state = "within the noise of it (%.2f allowed)" % allowed
+        else:
+            state = "BELOW by %.2f (noise %.2f)" % (floor_shown - shown, allowed)
+            short.append((measure, shown, floor_shown))
+        rows.append((measure, shown, floor_shown, state))
+    return rows, short
 
 
 def main(argv=None):
@@ -121,37 +200,35 @@ def main(argv=None):
     slice_name = args.slice or args.format
     try:
         best = floors(args.history, slice_name)
+        sources = tolerance_sources(args.history, slice_name)
     except (OSError, ValueError) as exc:
         print("coverage ratchet: no readable history (%s), so nothing can be held" % exc, file=sys.stderr)
         return 2
 
     print("coverage ratchet: %s, held to the best this slice has recorded" % slice_name)
-    short = []
+    noise = {measure: found[0] for measure, found in sources.items()}
+    print("coverage ratchet: noise, read from two points recorded at one tree:")
     for measure in MEASURES:
-        if measure not in current:
-            continue
-        floor = best.get(measure)
-        if floor is None:
-            print("  %-11s %6.2f%%   no floor recorded yet" % (measure, current[measure]))
-            continue
-        # Compared at the precision the page records and prints: two decimals. The report's
-        # percentage is a full-precision float, so a difference in the third decimal prints as a
-        # tie - and a line that says BELOW while printing the same figure as its floor is
-        # unreadable whichever way the comparison is technically right. A drop the page can show
-        # still fails; that is the whole point of the ratchet (main, 1 January 2027).
-        shown = round(current[measure], 2)
-        floor_shown = round(floor, 2)
-        state = "at or above" if shown >= floor_shown else "BELOW"
-        print("  %-11s %6.2f%%   floor %6.2f%%   %s" % (measure, shown, floor_shown, state))
-        if state == "BELOW":
-            short.append((measure, shown, floor_shown))
+        if measure in sources:
+            gap, tree, low, high = sources[measure]
+            print("  %-11s %5.2f  tree %s  %.2f and %.2f" % (measure, round(gap, 2), tree, low, high))
+        else:
+            print("  %-11s  0.00  no same-tree pair, so nothing is allowed" % measure)
+    print()
+    rows, short = judge(current, best, noise)
+    for measure, shown, floor_shown, state in rows:
+        if floor_shown is None:
+            print("  %-11s %6.2f%%   %s" % (measure, shown, state))
+        else:
+            print("  %-11s %6.2f%%   floor %6.2f%%   %s" % (measure, shown, floor_shown, state))
+    print()
     if short:
-        print()
-        print("coverage ratchet: FAILED - %d of %d measures fell below the best this repository has recorded"
+        print("coverage ratchet: FAILED - %d of %d measures fell below the best this repository "
+              "has recorded by more than the measurement's own noise"
               % (len(short), len(current)))
         return 1
-    print()
-    print("coverage ratchet: every measure is at or above its floor")
+    print("coverage ratchet: no measure fell below its floor by more than the measurement's own "
+          "noise")
     return 0
 
 
