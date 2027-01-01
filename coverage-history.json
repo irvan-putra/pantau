@@ -1621,6 +1621,66 @@
       ],
       "commit": "bef9e5dc2fd1f320981fd93778927c6af5dd96a3",
       "tree": "d4ca4b8659022da489e63cac883bf51474765624"
+    },
+    {
+      "run_id": "53111445681",
+      "run_at": "2027-01-01T08:15:48Z",
+      "statements": 62.14,
+      "statements_covered": 29124,
+      "statements_total": 46868,
+      "branches": 53.64,
+      "branches_covered": 2401,
+      "branches_total": 4476,
+      "functions": 72.46,
+      "functions_covered": 2105,
+      "functions_total": 2905,
+      "lines": 78.6,
+      "lines_covered": 18650,
+      "lines_total": 23725,
+      "slices": [
+        {
+          "slice": "jacoco",
+          "scope": "coverage-gate",
+          "statements": 44.59,
+          "statements_covered": 12360,
+          "statements_total": 27717,
+          "branches": 38.67,
+          "branches_covered": 975,
+          "branches_total": 2521,
+          "functions": 44.76,
+          "functions_covered": 445,
+          "functions_total": 994,
+          "lines": 41.23,
+          "lines_covered": 1886,
+          "lines_total": 4574,
+          "source": "561d7cac011352dc800668f68e24a820f4b9b9d2"
+        },
+        {
+          "slice": "llvm-cov",
+          "scope": "coverage-gate",
+          "statements": 87.53,
+          "statements_covered": 16764,
+          "statements_total": 19151,
+          "branches": 72.94,
+          "branches_covered": 1426,
+          "branches_total": 1955,
+          "functions": 86.86,
+          "functions_covered": 1660,
+          "functions_total": 1911,
+          "lines": 87.53,
+          "lines_covered": 16764,
+          "lines_total": 19151,
+          "source": "2805a945990765c2c095bd34b58bead0eca1cb44"
+        },
+        {
+          "slice": "istanbul-final",
+          "scope": "coverage-gate",
+          "source": "bfd00c4dfa8c708114822937fa5dd38476820bd3"
+        }
+      ],
+      "scope": "coverage-gate",
+      "commit": "2d5e9f2f7526f8f60d52348ecb60844f25a26fd5",
+      "tree": "44d7f5127e39c850a28eb0a4d0b71c1821094857"
     }
   ]
 }
