@@ -88,10 +88,10 @@ class Ratchet(unittest.TestCase):
         measurement of the same code, so it is not comparable and sets no floor."""
         path = os.path.join(self.dir, "old.json")
         with open(path, "w", encoding="utf-8") as handle:
-            json.dump({"points": [{"run_id": "1", "scope": "coverage-gate",
-                                   "source": "s1", "slices": [
-                {"slice": "jacoco", "statements": 44.77, "branches": 38.0,
-                 "functions": 44.0, "lines": 41.0}]}]}, handle)
+            json.dump({"points": [{"run_id": "1", "slices": [
+                {"slice": "jacoco", "statements": 95.0, "branches": 100.0, "functions": 100.0,
+                 "lines": 100.0}]}]}, handle)
+        code = ratchet.main(["--format", "jacoco", "--slice", "jacoco",
                              "--report", self.report(90, 10), "--history", path])
         self.assertEqual(0, code)
 
@@ -99,10 +99,11 @@ class Ratchet(unittest.TestCase):
         """A floor recorded in one scope and a verdict computed in another is not a comparison."""
         path = os.path.join(self.dir, "other.json")
         with open(path, "w", encoding="utf-8") as handle:
-            json.dump({"points": [{"run_id": "1", "scope": "coverage-gate",
-                                   "source": "s1", "slices": [
-                {"slice": "jacoco", "statements": 44.77, "branches": 38.0,
-                 "functions": 44.0, "lines": 41.0}]}]}, handle)
+            json.dump({"points": [{"run_id": "1", "scope": "other-gate", "source": "s1",
+                                   "slices": [
+                {"slice": "jacoco", "statements": 90.0, "branches": 90.0, "functions": 90.0,
+                 "lines": 90.0}]}]}, handle)
+        captured = io.StringIO()
         with contextlib.redirect_stderr(captured):
             code = ratchet.main(["--format", "jacoco", "--slice", "jacoco",
                                  "--report", self.report(90, 10), "--history", path])
