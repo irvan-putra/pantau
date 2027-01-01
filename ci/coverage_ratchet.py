@@ -31,6 +31,8 @@ Exit codes: 0 every measure at or above its floor, 1 a measure fell below it,
 import argparse
 import json
 import sys
+
+import coverage_reports as reports
 import xml.etree.ElementTree as ET
 
 # Each format's own counter names, mapped onto the four measures a floor is kept for.
@@ -42,45 +44,16 @@ ISTANBUL = {name: name for name in MEASURES}
 
 
 def totals_jacoco(path):
-    root = ET.parse(path).getroot()
-    out = {}
-    for counter in root.findall("counter"):
-        name = JACOCO.get(counter.get("type"))
-        if name:
-            covered = int(counter.get("covered"))
-            total = int(counter.get("missed")) + covered
-            if total:
-                out[name] = 100.0 * covered / total
-    return out
+    """The figures this run is judged on, read by the one jacoco reader in ci/coverage_reports.py."""
+    return reports.percentages(reports.jacoco(path))
 
 
 def totals_llvm_cov(path):
-    with open(path, encoding="utf-8") as handle:
-        document = json.load(handle)
-    data = document.get("data") or []
-    if not data:
-        return {}
-    totals = data[0].get("totals", {})
-    out = {}
-    for source, name in LLVM.items():
-        covered = int(totals.get(source, {}).get("covered", 0))
-        count = int(totals.get(source, {}).get("count", 0))
-        if count:
-            out[name] = 100.0 * covered / count
-    return out
+    return reports.percentages(reports.llvm_cov(reports.load(path)))
 
 
 def totals_istanbul(path):
-    with open(path, encoding="utf-8") as handle:
-        document = json.load(handle)
-    total = document.get("total", {})
-    out = {}
-    for name in ISTANBUL:
-        covered = int(total.get(name, {}).get("covered", 0))
-        count = int(total.get(name, {}).get("total", 0))
-        if count:
-            out[name] = 100.0 * covered / count
-    return out
+    return reports.percentages(reports.istanbul(reports.load(path)))
 
 
 LOADERS = {"jacoco": totals_jacoco, "llvm-cov": totals_llvm_cov, "istanbul": totals_istanbul}

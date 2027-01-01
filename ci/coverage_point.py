@@ -32,6 +32,8 @@ import re
 import subprocess
 import sys
 
+import coverage_reports as reports
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DEFAULT = os.path.join(ROOT, "coverage-history.json")
@@ -44,17 +46,7 @@ def parse_jacoco(xml):
     large repository above a small one, and that cannot be done from percentages
     (Irvan, app chat 2026-12-26 19:16).
     """
-    out = {}
-    for kind, name in (("INSTRUCTION", "statements"), ("BRANCH", "branches"),
-                       ("METHOD", "functions"), ("LINE", "lines")):
-        found = re.findall(r'<counter type="%s" missed="(\d+)" covered="(\d+)"/>' % kind, xml)
-        if not found:
-            continue
-        missed, covered = int(found[-1][0]), int(found[-1][1])
-        total = missed + covered
-        out[name] = covered
-        out[name + "_total"] = total
-    return _with_percentages(out)
+    return _with_percentages(_flatten(reports.jacoco_text(xml)))
 
 
 def parse_lcov(text):
@@ -163,73 +155,30 @@ def parse_go_profile(text):
 
 
 def parse_llvm_cov_json(doc):
-    """cargo llvm-cov --json --summary-only."""
-    data = (doc or {}).get("data") or []
-    totals = (data[0] or {}).get("totals") if data else None
-    if not totals:
-        return {}
-    out = {}
-    for key, name in (("lines", "lines"), ("branches", "branches"), ("functions", "functions")):
-        block = totals.get(key) or {}
-        if isinstance(block.get("covered"), int) and isinstance(block.get("count"), int):
-            out[name] = block["covered"]
-            out[name + "_total"] = block["count"]
+    """cargo llvm-cov --json --summary-only, read by the shared reader."""
+    out = _flatten(reports.llvm_cov(doc))
     if "lines" in out:
+        # cargo llvm-cov has no statement counter. The page and the history have a statements
+        # column, so the figure is written here as lines under another name; it is not a second
+        # measurement, the ratchet never reads it for this format, and dropping it would make every
+        # llvm-cov point already in the history look like it is missing a measure.
         out["statements"] = out["lines"]
         out["statements_total"] = out["lines_total"]
     return _with_percentages(out)
 
 
 def parse_istanbul_final(doc):
-    """istanbul's coverage, in either of the two forms this repository hands it.
+    """istanbul in either form - the summary's total block, or the per-file maps."""
+    return _with_percentages(_flatten(reports.istanbul(doc)))
 
-    coverage-merged.json is the summary form: one entry per file, each carrying statements,
-    branches, functions and lines blocks of covered, total and pct, plus a "total" block for the
-    whole run. coverage-final.json is the map form: one entry per file carrying statementMap, s, b
-    and f. The summary form is read first and exactly, because its total block is the same block the
-    ratchet judges - reading it any other way is how the webui slice came to be recorded as nothing
-    while the ratchet read 74.63 from the same file (pantau, 1 January 2027).
-    """
-    total = (doc or {}).get("total")
-    if isinstance(total, dict):
-        out = {}
-        for name in ("statements", "branches", "functions", "lines"):
-            block = total.get(name) or {}
-            covered, count = block.get("covered"), block.get("total")
-            if isinstance(covered, int) and isinstance(count, int) and count:
-                out[name] = covered
-                out[name + "_total"] = count
-        if out:
-            return _with_percentages(out)
-    out = {"statements": 0, "statements_total": 0, "branches": 0,
-           "branches_total": 0, "functions": 0, "functions_total": 0,
-           "lines": 0, "lines_total": 0}
-    seen_line = {}
-    for path, entry in (doc or {}).items():
-        if not isinstance(entry, dict):
-            continue
-        for hit in (entry.get("s") or {}).values():
-            out["statements_total"] += 1
-            out["statements"] += 1 if hit else 0
-        for hits in (entry.get("b") or {}).values():
-            for hit in hits or []:
-                out["branches_total"] += 1
-                out["branches"] += 1 if hit else 0
-        for hit in (entry.get("f") or {}).values():
-            out["functions_total"] += 1
-            out["functions"] += 1 if hit else 0
-        for statement_id, hit in (entry.get("s") or {}).items():
-            loc = ((entry.get("statementMap") or {}).get(statement_id) or {}).get("start") or {}
-            number = loc.get("line")
-            if isinstance(number, int):
-                key = (path, number)
-                seen_line[key] = seen_line.get(key, False) or bool(hit)
-    if seen_line:
-        out["lines"] = sum(1 for v in seen_line.values() if v)
-        out["lines_total"] = len(seen_line)
-    if not out["statements_total"]:
-        return {}
-    return _with_percentages(out)
+
+def _flatten(counts):
+    """{measure: (covered, total)} as the flat counts the recorder writes."""
+    out = {}
+    for name, (covered, total) in counts.items():
+        out[name] = covered
+        out[name + "_total"] = total
+    return out
 
 
 def _read_slice(name, path):
