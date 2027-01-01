@@ -52,10 +52,13 @@ jobs:
           python-version: "3.12"
 
       - name: Test the coverage gate
-        # Both halves: the 100 goal's printer and guards, and the ratchet that decides.
+        # Every half: the 100 goal's printer and guards, the ratchet that decides, the recorder that
+        # writes the history, and the one reader per report format they both call.
         run: |
           python3 ci/test_check_coverage.py
           python3 ci/test_coverage_ratchet.py
+          python3 ci/test_coverage_point.py
+          python3 ci/test_coverage_reports.py
 
       - uses: actions/setup-java@v4
         with:
