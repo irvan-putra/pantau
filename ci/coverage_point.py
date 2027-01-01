@@ -249,7 +249,9 @@ def merge_slices(slices):
     totals = {}
     kept = []
     for name, counts in slices:
-        entry = {"slice": name}
+        # The scope these figures were measured in. A floor recorded in one scope is not a verdict
+        # computed in another, and the ratchet refuses to compare them.
+        entry = {"slice": name, "scope": "coverage-gate"}
         counts = counts or {}
         for key, value in counts.items():
             entry[key] = value

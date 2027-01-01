@@ -87,7 +87,8 @@ LOADERS = {"jacoco": totals_jacoco, "llvm-cov": totals_llvm_cov, "istanbul": tot
 
 
 def slice_entries(document, slice_name):
-    """The entries of one slice that a floor or a noise figure may be read from."""
+    """Every entry of one slice, with the scope it was recorded in (None if it predates scopes)."""
+    entries = []
     for point in document.get("points", []):
         # A point that carries slices keeps its own figures for the whole repository, not for
         # any one slice: holding the jacoco slice to the combined total would fail every run.
@@ -95,27 +96,34 @@ def slice_entries(document, slice_name):
         matching = [entry for entry in slices if entry.get("slice") == slice_name]
         candidates = matching if matching else ([point] if not slices else [])
         for entry in candidates:
-            yield point, entry
+            entries.append((point, entry))
+    return entries
 
 
-def slice_entries(document, slice_name):
-    """The entries of one slice that a floor or a noise figure may be read from."""
-    for point in document.get("points", []):
-        # A point that carries slices keeps its own figures for the whole repository, not for
-        # any one slice: holding the jacoco slice to the combined total would fail every run.
-        slices = point.get("slices") or []
-        matching = [entry for entry in slices if entry.get("slice") == slice_name]
-        candidates = matching if matching else ([point] if not slices else [])
-        for entry in candidates:
-            yield point, entry
+def comparable(entries, scope):
+    """(usable, other_scopes): the entries this run may be judged against, and the named scopes of
+    those it may not.
+
+    A point with no scope is not a refusal. A single-slice repository has one scope, so a point
+    recorded before scopes existed belongs to it - refusing it would wipe a floor that was honestly
+    recorded and hand the repository a red for having a history. The refusal is for the case the
+    guard exists for: a floor recorded in one scope read against a verdict computed in another,
+    which is a comparison of two measurements.
+    """
+    usable = [(point, entry) for point, entry in entries
+              if not entry.get("scope") or entry.get("scope") == scope]
+    others = {entry.get("scope") for _point, entry in entries
+              if entry.get("scope") and entry.get("scope") != scope}
+    return usable, others
 
 
-def floors(history, slice_name):
-    """The best each measure has ever recorded for this slice."""
+def floors(history, slice_name, scope=None):
+    """The best each measure has ever recorded for this slice, in this run's scope."""
     with open(history, encoding="utf-8") as handle:
         document = json.load(handle)
+    entries, _others = comparable(slice_entries(document, slice_name), scope or "coverage-gate")
     best = {}
-    for _point, entry in slice_entries(document, slice_name):
+    for _point, entry in entries:
         for measure in MEASURES:
             value = entry.get(measure)
             if isinstance(value, (int, float)) and (measure not in best or value > best[measure]):
@@ -123,7 +131,7 @@ def floors(history, slice_name):
     return best
 
 
-def tolerance_sources(history, slice_name):
+def tolerance_sources(history, slice_name, scope=None):
     """Where each tolerance came from: the widest same-tree gap, and the two figures that made it.
 
     The number is not picked. Two points recorded at the same tree measured the same code, so
@@ -136,8 +144,9 @@ def tolerance_sources(history, slice_name):
     """
     with open(history, encoding="utf-8") as handle:
         document = json.load(handle)
+    entries, _others = comparable(slice_entries(document, slice_name), scope or "coverage-gate")
     at_source = {}
-    for point, entry in slice_entries(document, slice_name):
+    for point, entry in entries:
         source = entry.get("source") or point.get("source")
         if not source:
             continue
@@ -211,9 +220,26 @@ def main(argv=None):
         return 2
 
     slice_name = args.slice or args.format
+    # The scope of a figure here is the measurement the gate judges: the report a job parsed, held
+    # to the floor that slice has recorded. The slice name already separates the languages, so the
+    # scope name is the one the points are recorded under, which is what the repository's own tests
+    # and history use.
+    scope = "coverage-gate"
     try:
-        best = floors(args.history, slice_name)
-        sources = tolerance_sources(args.history, slice_name)
+        with open(args.history, encoding="utf-8") as handle:
+            document = json.load(handle)
+    except (OSError, ValueError) as exc:
+        print("coverage ratchet: no readable history (%s), so nothing can be held" % exc, file=sys.stderr)
+        return 2
+    entries, other_scopes = comparable(slice_entries(document, slice_name), scope)
+    if other_scopes:
+        print("coverage ratchet: this history records %s in scope %s and this run was judged in "
+              "scope %s - a floor and a verdict from two scopes is not a comparison"
+              % (slice_name, ", ".join(sorted(other_scopes)), scope), file=sys.stderr)
+        return 2
+    try:
+        best = floors(args.history, slice_name, scope)
+        sources = tolerance_sources(args.history, slice_name, scope)
     except (OSError, ValueError) as exc:
         print("coverage ratchet: no readable history (%s), so nothing can be held" % exc, file=sys.stderr)
         return 2

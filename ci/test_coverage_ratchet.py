@@ -1,5 +1,7 @@
 """The ratchet's own tests: it holds a slice to its recorded best, and to nothing else."""
 
+import contextlib
+import io
 import json
 import os
 import sys
@@ -78,6 +80,32 @@ class Ratchet(unittest.TestCase):
                  "functions": 44.0, "lines": 41.0}]}]}, handle)
         self.assertEqual(ratchet.main(["--format", "jacoco", "--report", self.report(447600, 552400),
                                        "--history", history, "--slice", "jacoco"]), 1)
+
+    def test_a_point_with_no_scope_still_sets_a_floor(self):
+        """A single-slice repository has one scope, so a point recorded before scopes existed
+        belongs to it. Refusing it would wipe a floor that was honestly recorded."""
+        path = os.path.join(self.dir, "old.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump({"points": [{"run_id": "1", "slices": [
+                {"slice": "jacoco", "statements": 95.0, "branches": 100.0, "functions": 100.0,
+                 "lines": 100.0}]}]}, handle)
+        code = ratchet.main(["--format", "jacoco", "--slice", "jacoco",
+                             "--report", self.report(90, 10), "--history", path])
+        self.assertEqual(1, code)
+
+    def test_two_named_scopes_are_refused_rather_than_compared(self):
+        """A floor recorded in one scope and a verdict computed in another is not a comparison."""
+        path = os.path.join(self.dir, "other.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump({"points": [{"run_id": "1", "slices": [
+                {"slice": "jacoco", "scope": "other-gate", "statements": 90.0, "branches": 100.0,
+                 "functions": 100.0, "lines": 100.0}]}]}, handle)
+        captured = io.StringIO()
+        with contextlib.redirect_stderr(captured):
+            code = ratchet.main(["--format", "jacoco", "--slice", "jacoco",
+                                 "--report", self.report(90, 10), "--history", path])
+        self.assertEqual(2, code)
+        self.assertIn("two scopes is not a comparison", captured.getvalue())
 
     def test_a_missing_report_is_not_a_pass(self):
         self.assertEqual(ratchet.main(["--format", "jacoco", "--report", os.path.join(self.dir, "no.xml"),
