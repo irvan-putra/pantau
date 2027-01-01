@@ -1352,6 +1352,59 @@
       ],
       "commit": "118b7a6ff9837bfbe92af22b8ac57abba9a4e278",
       "tree": "788ba8a86e5e049f97e0f02d9e5154cd8155f425"
+    },
+    {
+      "run_id": "53094709922",
+      "run_at": "2027-01-01T05:45:59Z",
+      "statements": 62.13,
+      "statements_covered": 29123,
+      "statements_total": 46868,
+      "branches": 53.64,
+      "branches_covered": 2401,
+      "branches_total": 4476,
+      "functions": 72.46,
+      "functions_covered": 2105,
+      "functions_total": 2905,
+      "lines": 78.6,
+      "lines_covered": 18649,
+      "lines_total": 23725,
+      "slices": [
+        {
+          "slice": "jacoco",
+          "statements": 44.59,
+          "statements_covered": 12360,
+          "statements_total": 27717,
+          "branches": 38.67,
+          "branches_covered": 975,
+          "branches_total": 2521,
+          "functions": 44.76,
+          "functions_covered": 445,
+          "functions_total": 994,
+          "lines": 41.23,
+          "lines_covered": 1886,
+          "lines_total": 4574
+        },
+        {
+          "slice": "llvm-cov",
+          "statements": 87.53,
+          "statements_covered": 16763,
+          "statements_total": 19151,
+          "branches": 72.94,
+          "branches_covered": 1426,
+          "branches_total": 1955,
+          "functions": 86.86,
+          "functions_covered": 1660,
+          "functions_total": 1911,
+          "lines": 87.53,
+          "lines_covered": 16763,
+          "lines_total": 19151
+        },
+        {
+          "slice": "istanbul-final"
+        }
+      ],
+      "commit": "aad6b466cdd37d6c956b0d99c5ca982c9fb77c93",
+      "tree": "b2a4d21322589ab8a3e43d7ae6ce51ed1f4ada59"
     }
   ]
 }
