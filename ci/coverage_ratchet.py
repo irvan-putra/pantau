@@ -21,7 +21,7 @@ here and passes: there is nothing to fall below yet.
 
 The floor is the best each measure has ever recorded, and a run may sit inside the noise the
 same tree has already shown: two points at one tree measured the same code, so the widest gap
-between them is the measurement's own movement, not a regression. A measure with no same-tree
+between them is the measurement's own movement, not a regression. A measure with no same-source
 pair gets no tolerance. The floor never comes down.
 
 Exit codes: 0 every measure at or above its floor, 1 a measure fell below it,
@@ -137,11 +137,11 @@ def floors(history, slice_name, scope=None):
 
 
 def tolerance_sources(history, slice_name, scope=None):
-    """Where each tolerance came from: the widest same-tree gap, and the two figures that made it.
+    """Where each tolerance came from: the widest same-source gap, and the two figures that made it.
 
     The number is not picked. Two points recorded at the same tree measured the same code, so
     whatever separates them is the measurement's own noise, and the widest such gap is how far a
-    run may sit below its floor with nothing having regressed. A measure with no same-tree pair
+    run may sit below its floor with nothing having regressed. A measure with no same-source pair
     in the history gets no entry at all, so nothing is excused on a guess.
 
     The pair travels with the figure so the run can print it: a tolerance nobody can audit is the
@@ -260,7 +260,7 @@ def main(argv=None):
             gap, tree, low, high = sources[measure]
             print("  %-11s %5.2f  tree %s  %.2f and %.2f" % (measure, round(gap, 2), tree, low, high))
         else:
-            print("  %-11s  0.00  no same-tree pair, so nothing is allowed" % measure)
+            print("  %-11s  0.00  no same-source pair, so nothing is allowed" % measure)
     print()
     rows, short = judge(current, best, noise)
     for measure, shown, floor_shown, state in rows:
