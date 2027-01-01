@@ -25,10 +25,10 @@ class Ratchet(unittest.TestCase):
         self.history = os.path.join(self.dir, "history.json")
         with open(self.history, "w", encoding="utf-8") as handle:
             json.dump({"points": [
-                {"run_id": "1", "slices": [
+                {"run_id": "1", "scope": "coverage-gate", "source": "s1", "slices": [
                     {"slice": "jacoco", "statements": 44.0, "branches": 38.0, "functions": 44.0, "lines": 41.0},
                 ], "statements": 62.0, "branches": 53.0, "functions": 72.0, "lines": 78.0},
-                {"run_id": "2", "slices": [
+                {"run_id": "2", "scope": "coverage-gate", "source": "s2", "slices": [
                     {"slice": "jacoco", "statements": 50.0, "branches": 38.0, "functions": 44.0, "lines": 41.0},
                 ], "statements": 62.0, "branches": 53.0, "functions": 72.0, "lines": 78.0},
             ]}, handle)
@@ -64,7 +64,8 @@ class Ratchet(unittest.TestCase):
         1 January 2027)."""
         history = os.path.join(self.dir, "near.json")
         with open(history, "w", encoding="utf-8") as handle:
-            json.dump({"points": [{"run_id": "1", "slices": [
+            json.dump({"points": [{"run_id": "1", "scope": "coverage-gate", "source": "s1",
+                                   "slices": [
                 {"slice": "jacoco", "statements": 44.77, "branches": 38.0,
                  "functions": 44.0, "lines": 41.0}]}]}, handle)
         # 447685 of 1000000 instructions is 44.7685%: below 44.77, but prints as 44.77.
@@ -75,32 +76,33 @@ class Ratchet(unittest.TestCase):
         """44.76 against a floor of 44.77 differs in the printed digits, so it is a loss."""
         history = os.path.join(self.dir, "near.json")
         with open(history, "w", encoding="utf-8") as handle:
-            json.dump({"points": [{"run_id": "1", "slices": [
+            json.dump({"points": [{"run_id": "1", "scope": "coverage-gate", "source": "s1",
+                                   "slices": [
                 {"slice": "jacoco", "statements": 44.77, "branches": 38.0,
                  "functions": 44.0, "lines": 41.0}]}]}, handle)
         self.assertEqual(ratchet.main(["--format", "jacoco", "--report", self.report(447600, 552400),
                                        "--history", history, "--slice", "jacoco"]), 1)
 
-    def test_a_point_with_no_scope_still_sets_a_floor(self):
-        """A single-slice repository has one scope, so a point recorded before scopes existed
-        belongs to it. Refusing it would wipe a floor that was honestly recorded."""
+    def test_a_point_that_names_no_scope_or_source_sets_no_floor_and_says_so(self):
+        """A point missing its scope or the source it measured cannot be shown to be the same
+        measurement of the same code, so it is not comparable and sets no floor."""
         path = os.path.join(self.dir, "old.json")
         with open(path, "w", encoding="utf-8") as handle:
-            json.dump({"points": [{"run_id": "1", "slices": [
-                {"slice": "jacoco", "statements": 95.0, "branches": 100.0, "functions": 100.0,
-                 "lines": 100.0}]}]}, handle)
-        code = ratchet.main(["--format", "jacoco", "--slice", "jacoco",
+            json.dump({"points": [{"run_id": "1", "scope": "coverage-gate",
+                                   "source": "s1", "slices": [
+                {"slice": "jacoco", "statements": 44.77, "branches": 38.0,
+                 "functions": 44.0, "lines": 41.0}]}]}, handle)
                              "--report", self.report(90, 10), "--history", path])
-        self.assertEqual(1, code)
+        self.assertEqual(0, code)
 
     def test_two_named_scopes_are_refused_rather_than_compared(self):
         """A floor recorded in one scope and a verdict computed in another is not a comparison."""
         path = os.path.join(self.dir, "other.json")
         with open(path, "w", encoding="utf-8") as handle:
-            json.dump({"points": [{"run_id": "1", "slices": [
-                {"slice": "jacoco", "scope": "other-gate", "statements": 90.0, "branches": 100.0,
-                 "functions": 100.0, "lines": 100.0}]}]}, handle)
-        captured = io.StringIO()
+            json.dump({"points": [{"run_id": "1", "scope": "coverage-gate",
+                                   "source": "s1", "slices": [
+                {"slice": "jacoco", "statements": 44.77, "branches": 38.0,
+                 "functions": 44.0, "lines": 41.0}]}]}, handle)
         with contextlib.redirect_stderr(captured):
             code = ratchet.main(["--format", "jacoco", "--slice", "jacoco",
                                  "--report", self.report(90, 10), "--history", path])

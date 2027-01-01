@@ -110,18 +110,43 @@ def comparable(entries, scope):
     guard exists for: a floor recorded in one scope read against a verdict computed in another,
     which is a comparison of two measurements.
     """
-    usable = [(point, entry) for point, entry in entries
-              if not entry.get("scope") or entry.get("scope") == scope]
-    others = {entry.get("scope") for _point, entry in entries
-              if entry.get("scope") and entry.get("scope") != scope}
-    return usable, others
+    usable, skipped, others = [], [], set()
+    for point, entry in entries:
+        named = entry.get("scope") or point.get("scope")
+        source = entry.get("source") or point.get("source")
+        if named and named != scope:
+            others.add(named)
+        elif not named or not source:
+            skipped.append((point, entry))
+        else:
+            usable.append((point, entry))
+    return usable, skipped, others
+
+
+def skipped_note(skipped, slice_name):
+    """The lines that say which points were left out, and why. A skip that says nothing is the same
+    fault as a comparison that says nothing."""
+    if not skipped:
+        return []
+    lines = ["coverage ratchet: %d point(s) of %s name no scope or no source, so they are not "
+             "comparable and set no floor:" % (len(skipped), slice_name)]
+    for point, entry in skipped[-5:]:
+        why = []
+        if not (entry.get("scope") or point.get("scope")):
+            why.append("no scope")
+        if not (entry.get("source") or point.get("source")):
+            why.append("no source")
+        lines.append("  run %s %s: %s"
+                     % (point.get("run_id"), (point.get("run_at") or "")[:10], " and ".join(why)))
+    return lines
 
 
 def floors(history, slice_name, scope=None):
     """The best each measure has ever recorded for this slice, in this run's scope."""
     with open(history, encoding="utf-8") as handle:
         document = json.load(handle)
-    entries, _others = comparable(slice_entries(document, slice_name), scope or "coverage-gate")
+    entries, _skipped, _others = comparable(slice_entries(document, slice_name),
+                                           scope or "coverage-gate")
     best = {}
     for _point, entry in entries:
         for measure in MEASURES:
@@ -144,7 +169,8 @@ def tolerance_sources(history, slice_name, scope=None):
     """
     with open(history, encoding="utf-8") as handle:
         document = json.load(handle)
-    entries, _others = comparable(slice_entries(document, slice_name), scope or "coverage-gate")
+    entries, _skipped, _others = comparable(slice_entries(document, slice_name),
+                                           scope or "coverage-gate")
     at_source = {}
     for point, entry in entries:
         source = entry.get("source") or point.get("source")
@@ -231,12 +257,14 @@ def main(argv=None):
     except (OSError, ValueError) as exc:
         print("coverage ratchet: no readable history (%s), so nothing can be held" % exc, file=sys.stderr)
         return 2
-    entries, other_scopes = comparable(slice_entries(document, slice_name), scope)
+    entries, skipped, other_scopes = comparable(slice_entries(document, slice_name), scope)
     if other_scopes:
         print("coverage ratchet: this history records %s in scope %s and this run was judged in "
               "scope %s - a floor and a verdict from two scopes is not a comparison"
               % (slice_name, ", ".join(sorted(other_scopes)), scope), file=sys.stderr)
         return 2
+    for line in skipped_note(skipped, slice_name):
+        print(line)
     try:
         best = floors(args.history, slice_name, scope)
         sources = tolerance_sources(args.history, slice_name, scope)
