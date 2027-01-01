@@ -91,6 +91,9 @@ jobs:
 
       - name: Fetch the ratchet
         # The file this job is judged by, from patuh at RATCHET_REF. It prints the sha it fetched.
+        # always(), like the gate below it: a gate that fails on a missing file is a worse red than
+        # the coverage verdict it was meant to raise.
+        if: always()
         run: sh ci/fetch-ratchet.sh
 
       - name: Gate coverage at the recorded best
@@ -156,6 +159,9 @@ jobs:
 
       - name: Fetch the ratchet
         # The file this job is judged by, from patuh at RATCHET_REF. It prints the sha it fetched.
+        # always(), like the gate below it: a gate that fails on a missing file is a worse red than
+        # the coverage verdict it was meant to raise.
+        if: always()
         run: sh ci/fetch-ratchet.sh
 
       - name: Gate coverage at the recorded best
@@ -268,6 +274,9 @@ jobs:
 
       - name: Fetch the ratchet
         # The file this job is judged by, from patuh at RATCHET_REF. It prints the sha it fetched.
+        # always(), like the gate below it: a gate that fails on a missing file is a worse red than
+        # the coverage verdict it was meant to raise.
+        if: always()
         run: sh ci/fetch-ratchet.sh
 
       - name: Gate coverage at the recorded best
