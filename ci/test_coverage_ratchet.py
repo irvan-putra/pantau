@@ -95,6 +95,52 @@ class Ratchet(unittest.TestCase):
                              "--report", self.report(90, 10), "--history", path])
         self.assertEqual(0, code)
 
+    def test_a_best_figure_that_stops_counting_is_named_with_the_run_that_recorded_it(self):
+        """A floor that comes down because a rule changed which points count is still a floor
+        coming down: the run names the figure it dropped, the run that recorded it, the day and
+        why, so nobody has to read the script to learn that the bar moved."""
+        path = os.path.join(self.dir, "dropped.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump({"points": [
+                {"run_id": "52501710052", "run_at": "2026-11-30T09:12:00Z", "slices": [
+                    {"slice": "jacoco", "statements": 95.0, "branches": 100.0, "functions": 100.0,
+                     "lines": 100.0}]},
+                {"run_id": "2", "scope": "coverage-gate", "source": "s1", "slices": [
+                    {"slice": "jacoco", "statements": 90.0, "branches": 100.0, "functions": 100.0,
+                     "lines": 100.0}]},
+            ]}, handle)
+        captured = io.StringIO()
+        with contextlib.redirect_stdout(captured):
+            code = ratchet.main(["--format", "jacoco", "--slice", "jacoco",
+                                 "--report", self.report(90, 10), "--history", path])
+        self.assertEqual(0, code)
+        said = captured.getvalue()
+        self.assertIn("statements is not held to 95.00, the best it has ever recorded", said)
+        self.assertIn("run 52501710052", said)
+        self.assertIn("2026-11-30", said)
+        self.assertIn("no source", said)
+        self.assertIn("the floor is 90.00 without it", said)
+
+    def test_a_dropped_figure_below_the_floor_is_not_announced(self):
+        """Only a figure that was actually the best is a floor coming down: an incomparable point
+        that recorded less than the floor changed nothing, and the run does not cry wolf."""
+        path = os.path.join(self.dir, "low.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump({"points": [
+                {"run_id": "1", "slices": [
+                    {"slice": "jacoco", "statements": 80.0, "branches": 100.0, "functions": 100.0,
+                     "lines": 100.0}]},
+                {"run_id": "2", "scope": "coverage-gate", "source": "s1", "slices": [
+                    {"slice": "jacoco", "statements": 90.0, "branches": 100.0, "functions": 100.0,
+                     "lines": 100.0}]},
+            ]}, handle)
+        captured = io.StringIO()
+        with contextlib.redirect_stdout(captured):
+            code = ratchet.main(["--format", "jacoco", "--slice", "jacoco",
+                                 "--report", self.report(90, 10), "--history", path])
+        self.assertEqual(0, code)
+        self.assertNotIn("is not held to", captured.getvalue())
+
     def test_two_named_scopes_are_refused_rather_than_compared(self):
         """A floor recorded in one scope and a verdict computed in another is not a comparison."""
         path = os.path.join(self.dir, "other.json")

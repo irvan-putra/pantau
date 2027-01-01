@@ -22,7 +22,12 @@ here and passes: there is nothing to fall below yet.
 The floor is the best each measure has ever recorded, and a run may sit inside the noise the
 same tree has already shown: two points at one tree measured the same code, so the widest gap
 between them is the measurement's own movement, not a regression. A measure with no same-source
-pair gets no tolerance. The floor never comes down.
+pair gets no tolerance.
+
+The floor never comes down quietly. A point that names no scope or no source is not comparable and
+sets no floor, and when the figure it recorded was the best a measure had, the run prints that
+figure, the run that recorded it and the day, so nobody has to read this file to learn that the bar
+moved. Irvan, 1 January 2027: "treat the silent drop as the defect rather than the numbers".
 
 Exit codes: 0 every measure at or above its floor, 1 a measure fell below it,
 2 no usable report.
@@ -119,6 +124,44 @@ def skipped_note(skipped, slice_name):
         lines.append("  run %s %s: %s"
                      % (point.get("run_id"), (point.get("run_at") or "")[:10], " and ".join(why)))
     return lines
+
+
+def why_skipped(point, entry):
+    """Why a point is not comparable, in the words the run prints."""
+    why = []
+    if not (entry.get("scope") or point.get("scope")):
+        why.append("no scope")
+    if not (entry.get("source") or point.get("source")):
+        why.append("no source")
+    if not any(isinstance(entry.get(m), (int, float)) for m in MEASURES):
+        why.append("no figures")
+    return " and ".join(why)
+
+
+def dropped_bests(skipped, best):
+    """The best figure each measure lost because the point that recorded it is not comparable.
+
+    A floor that comes down because a rule changed which points count is still a floor coming down,
+    and the design says it cannot happen quietly. So the run names the figure it no longer holds
+    itself to, the run that recorded it, the day, and why it was dropped. Returns one
+    (measure, value, point) per measure whose dropped best is above the floor that is left.
+    """
+    dropped = []
+    for measure in MEASURES:
+        found = None
+        for point, entry in skipped:
+            value = entry.get(measure)
+            if not isinstance(value, (int, float)):
+                continue
+            if found is None or value > found[0]:
+                found = (float(value), point, entry)
+        if found is None:
+            continue
+        floor = best.get(measure)
+        if floor is not None and floor >= found[0]:
+            continue
+        dropped.append((measure, found[0], found[1], found[2]))
+    return dropped
 
 
 def floors(history, slice_name, scope=None):
@@ -243,14 +286,23 @@ def main(argv=None):
               "scope %s - a floor and a verdict from two scopes is not a comparison"
               % (slice_name, ", ".join(sorted(other_scopes)), scope), file=sys.stderr)
         return 2
-    for line in skipped_note(skipped, slice_name):
-        print(line)
     try:
         best = floors(args.history, slice_name, scope)
         sources = tolerance_sources(args.history, slice_name, scope)
     except (OSError, ValueError) as exc:
         print("coverage ratchet: no readable history (%s), so nothing can be held" % exc, file=sys.stderr)
         return 2
+    for line in skipped_note(skipped, slice_name):
+        print(line)
+    for measure, value, point, entry in dropped_bests(skipped, best):
+        floor = best.get(measure)
+        left = ("the floor is %.2f without it" % floor if floor is not None
+                else "no floor is left for it")
+        print("coverage ratchet: %s is not held to %.2f, the best it has ever recorded - run %s on "
+              "%s names %s, so it sets no floor; %s"
+              % (measure, value, point.get("run_id"),
+                 (point.get("run_at") or "a day it did not record")[:10],
+                 why_skipped(point, entry), left))
 
     print("coverage ratchet: %s, held to the best this slice has recorded" % slice_name)
     noise = {measure: found[0] for measure, found in sources.items()}
