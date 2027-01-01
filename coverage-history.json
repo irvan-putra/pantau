@@ -1753,6 +1753,78 @@
       "scope": "coverage-gate",
       "commit": "6f4eb6e71ea8dba74c2e1644ec9193ba987e7a79",
       "tree": "02bf70304c85e990b86ea7130ceecb49fe384be1"
+    },
+    {
+      "run_id": "53113491494",
+      "run_at": "2027-01-01T08:35:00Z",
+      "statements": 65.34,
+      "statements_covered": 41375,
+      "statements_total": 63315,
+      "branches": 55.85,
+      "branches_covered": 5291,
+      "branches_total": 9472,
+      "functions": 61.8,
+      "functions_covered": 3474,
+      "functions_total": 5621,
+      "lines": 78.25,
+      "lines_covered": 27935,
+      "lines_total": 35696,
+      "slices": [
+        {
+          "slice": "jacoco",
+          "scope": "coverage-gate",
+          "statements": 44.59,
+          "statements_covered": 12360,
+          "statements_total": 27717,
+          "branches": 38.67,
+          "branches_covered": 975,
+          "branches_total": 2521,
+          "functions": 44.76,
+          "functions_covered": 445,
+          "functions_total": 994,
+          "lines": 41.23,
+          "lines_covered": 1886,
+          "lines_total": 4574,
+          "source": "561d7cac011352dc800668f68e24a820f4b9b9d2"
+        },
+        {
+          "slice": "llvm-cov",
+          "scope": "coverage-gate",
+          "statements": 87.41,
+          "statements_covered": 16740,
+          "statements_total": 19151,
+          "branches": 72.68,
+          "branches_covered": 1421,
+          "branches_total": 1955,
+          "functions": 86.6,
+          "functions_covered": 1655,
+          "functions_total": 1911,
+          "lines": 87.41,
+          "lines_covered": 16740,
+          "lines_total": 19151,
+          "source": "2805a945990765c2c095bd34b58bead0eca1cb44"
+        },
+        {
+          "slice": "istanbul-final",
+          "scope": "coverage-gate",
+          "statements": 74.63,
+          "statements_covered": 12275,
+          "statements_total": 16447,
+          "branches": 57.94,
+          "branches_covered": 2895,
+          "branches_total": 4996,
+          "functions": 50.58,
+          "functions_covered": 1374,
+          "functions_total": 2716,
+          "lines": 77.76,
+          "lines_covered": 9309,
+          "lines_total": 11971,
+          "source": "bfd00c4dfa8c708114822937fa5dd38476820bd3"
+        }
+      ],
+      "scope": "coverage-gate",
+      "commit": "1d259b34cc7b70a9d384be2be30d1d047f780530",
+      "tree": "c51bdfecddeba49359897c4db4da9b93d5cad19a"
     }
   ]
 }
