@@ -1,4 +1,5 @@
 import json, os, sys, tempfile, unittest
+from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coverage_point as cpt
 
@@ -114,7 +115,12 @@ class History(unittest.TestCase):
         # does, so the recorder refuses to write a point without it.
         argv = ["--coverage-json", report, "--history", self.history, "--source-path", "mobile",
                 "--commit", "HEAD", "--run-id", "51940000000", "--now", "2026-12-26T12:00:00Z"]
-        self.assertEqual(cpt.main(argv), 0)
+        # The recorder appends the attempt to the run id, so a re-run records its own point. A test
+        # that reads GITHUB_RUN_ATTEMPT out of the runner passes on the first attempt and fails on
+        # every re-run of the job, which is a test of the runner rather than of the recorder
+        # (pantau, 1 January 2027: green at attempt 1, red at attempt 2).
+        with mock.patch.dict(os.environ, {"GITHUB_RUN_ATTEMPT": "1"}):
+            self.assertEqual(cpt.main(argv), 0)
         self.assertEqual(cpt.main(argv), 0)
         doc = json.load(open(self.history))
         self.assertEqual(len(doc["points"]), 1)
