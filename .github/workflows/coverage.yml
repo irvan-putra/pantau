@@ -7,7 +7,10 @@ name: Coverage
 #   webui    the dashboard, through jest's istanbul coverage
 #
 # Each job holds every measure its own runner reports to the best that measure has
-# already recorded here, through ci/coverage_ratchet.py: a ratchet, not a 100 gate.
+# already recorded here, through the ratchet: a ratchet, not a 100 gate. The ratchet
+# is one file in patuh, fetched at RATCHET_REF by ci/fetch-ratchet.sh rather than
+# carried here, and the step prints the sha it fetched so a run's log says which file
+# judged it.
 # 100 stays the goal on the coverage page and in the roadmap, and a gate that is
 # permanently red is a gate everybody learns to ignore (Irvan, 31 December 2026).
 # ci/check-coverage.py still prints the 100 shortfall, per measure and per file, and
@@ -39,6 +42,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  # The one ratchet, fetched from patuh at this commit instead of carried in the tree. Moving it is a
+  # bump of this line, in the same run of patuh's tools/bump_pins.py that moves the guard pins, and
+  # patuh's tools/ratchet_dry_run.py replays the new file against every repository's history first.
+  RATCHET_REF: 02c2d5a0521e7996aae63665cefedbc600a4af7f
+
 jobs:
   kotlin:
     name: Kotlin at 100
@@ -52,11 +61,11 @@ jobs:
           python-version: "3.12"
 
       - name: Test the coverage gate
-        # Every half: the 100 goal's printer and guards, the ratchet that decides, the recorder that
-        # writes the history, and the one reader per report format they both call.
+        # Every half this repository carries: the 100 goal's printer and guards, the recorder that
+        # writes the history, and the one reader per report format they both call. The ratchet's own
+        # tests run with the ratchet, in patuh, because that is where the file is.
         run: |
           python3 ci/test_check_coverage.py
-          python3 ci/test_coverage_ratchet.py
           python3 ci/test_coverage_point.py
           python3 ci/test_coverage_reports.py
 
@@ -80,6 +89,10 @@ jobs:
       - name: Unit tests under coverage
         run: ./gradlew :mobile:coverageReport --no-daemon
 
+      - name: Fetch the ratchet
+        # The file this job is judged by, from patuh at RATCHET_REF. It prints the sha it fetched.
+        run: sh ci/fetch-ratchet.sh
+
       - name: Gate coverage at the recorded best
         # The ratchet, not 100: a measure fails only when it falls below the best this slice
         # has already recorded here. 100 stays the goal on the coverage page and in the
@@ -87,7 +100,7 @@ jobs:
         if: always()
         run: |
           set -o pipefail
-          python3 ci/coverage_ratchet.py --format jacoco --slice jacoco \
+          python3 "$RUNNER_TEMP/coverage_ratchet.py" --format jacoco --slice jacoco \
             --report mobile/build/reports/jacoco/coverageReport/coverageReport.xml \
             2>&1 | tee coverage-kotlin.txt
 
@@ -141,12 +154,16 @@ jobs:
           cargo llvm-cov --manifest-path pantau-server/Cargo.toml --workspace \
             --branch --json --summary-only --output-path rust-coverage.json
 
+      - name: Fetch the ratchet
+        # The file this job is judged by, from patuh at RATCHET_REF. It prints the sha it fetched.
+        run: sh ci/fetch-ratchet.sh
+
       - name: Gate coverage at the recorded best
         # The ratchet, not 100: see the kotlin job's step for why.
         if: always()
         run: |
           set -o pipefail
-          python3 ci/coverage_ratchet.py --format llvm-cov --slice llvm-cov \
+          python3 "$RUNNER_TEMP/coverage_ratchet.py" --format llvm-cov --slice llvm-cov \
             --report rust-coverage.json \
             2>&1 | tee coverage-rust.txt
 
@@ -249,11 +266,15 @@ jobs:
             --report "$report" --report-only \
             --uncollected ci/coverage-uncollected.json 2>&1 | tee coverage-webui.txt
 
+      - name: Fetch the ratchet
+        # The file this job is judged by, from patuh at RATCHET_REF. It prints the sha it fetched.
+        run: sh ci/fetch-ratchet.sh
+
       - name: Gate coverage at the recorded best
         if: always()
         run: |
           set -o pipefail
-          python3 ci/coverage_ratchet.py --format istanbul --slice istanbul-final \
+          python3 "$RUNNER_TEMP/coverage_ratchet.py" --format istanbul --slice istanbul-final \
             --report pantau-server/pantau-webui/coverage/coverage-merged.json \
             2>&1 | tee -a coverage-webui.txt
 

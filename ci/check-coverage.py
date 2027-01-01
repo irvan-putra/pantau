@@ -235,7 +235,7 @@ def gate(fmt, report_path, max_short, uncollected_path=None, report_only=False):
     print()
     if report_only:
         # The 100 goal, printed and not failed. The gate itself is the ratchet in
-        # ci/coverage_ratchet.py; this step exists so the number stays visible and so a
+        # the ratchet (fetched from patuh at RATCHET_REF); this step exists so the number stays visible and so a
         # missing report and a stale uncollected entry still fail, which the ratchet does
         # not check. A step that always passes would be decoration, so this one keeps the
         # two failures it can still raise above.
