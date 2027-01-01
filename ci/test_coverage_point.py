@@ -110,8 +110,10 @@ class History(unittest.TestCase):
     def test_main_records_and_is_idempotent(self):
         report = os.path.join(self.dir, "coverage.json")
         json.dump(COVERAGE_JSON, open(report, "w"))
-        argv = ["--coverage-json", report, "--history", self.history,
-                "--run-id", "51940000000", "--now", "2026-12-26T12:00:00Z"]
+        # A point must name the source it measured: the ratchet reads a floor only from one that
+        # does, so the recorder refuses to write a point without it.
+        argv = ["--coverage-json", report, "--history", self.history, "--source-path", "mobile",
+                "--commit", "HEAD", "--run-id", "51940000000", "--now", "2026-12-26T12:00:00Z"]
         self.assertEqual(cpt.main(argv), 0)
         self.assertEqual(cpt.main(argv), 0)
         doc = json.load(open(self.history))

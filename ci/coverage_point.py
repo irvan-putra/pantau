@@ -268,6 +268,9 @@ def merge_slices(slices):
             merged[name] = merged[name + "_covered"]
     merged = _with_percentages(merged)
     merged["slices"] = kept
+    # The point names its scope as well as its slices: a point that names neither a scope nor a
+    # source cannot set a floor, and the recorder refuses to write one.
+    merged["scope"] = "coverage-gate"
     return merged
 
 
@@ -450,7 +453,18 @@ def main(argv=None):
         scoped = source_hash(commit, by_slice.get(entry.get("slice"), []))
         if scoped:
             entry["source"] = scoped
+    # The scope these figures were measured in, on the point as well as on its slices: a point that
+    # names neither a scope nor a source cannot set a floor.
+    point.setdefault("scope", "coverage-gate")
 
+    # A point that names no scope or no source cannot set a floor: the ratchet skips it and says so.
+    # Writing one anyway adds a line to the history that can never be compared, so the recorder
+    # refuses instead of recording something the gate will have to explain away.
+    missing = [name for name in ("scope", "source") if not point.get(name)]
+    if missing:
+        print("coverage_point: this point names no %s, so the ratchet could never compare it - "
+              "nothing was recorded" % " and no ".join(missing), file=sys.stderr)
+        return 2
     added, why = append(doc, point)
     with open(args.history, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1)
