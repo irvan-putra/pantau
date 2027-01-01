@@ -1825,6 +1825,78 @@
       "scope": "coverage-gate",
       "commit": "1d259b34cc7b70a9d384be2be30d1d047f780530",
       "tree": "c51bdfecddeba49359897c4db4da9b93d5cad19a"
+    },
+    {
+      "run_id": "53114005881",
+      "run_at": "2027-01-01T08:39:16Z",
+      "statements": 62.08,
+      "statements_covered": 34585,
+      "statements_total": 55707,
+      "branches": 54.72,
+      "branches_covered": 5103,
+      "branches_total": 9325,
+      "functions": 62.94,
+      "functions_covered": 3260,
+      "functions_total": 5179,
+      "lines": 74.47,
+      "lines_covered": 23706,
+      "lines_total": 31832,
+      "slices": [
+        {
+          "slice": "jacoco",
+          "scope": "coverage-gate",
+          "statements": 44.59,
+          "statements_covered": 12360,
+          "statements_total": 27717,
+          "branches": 38.67,
+          "branches_covered": 975,
+          "branches_total": 2521,
+          "functions": 44.76,
+          "functions_covered": 445,
+          "functions_total": 994,
+          "lines": 41.23,
+          "lines_covered": 1886,
+          "lines_total": 4574,
+          "source": "561d7cac011352dc800668f68e24a820f4b9b9d2"
+        },
+        {
+          "slice": "llvm-cov",
+          "scope": "coverage-gate",
+          "statements": 87.45,
+          "statements_covered": 16748,
+          "statements_total": 19151,
+          "branches": 72.63,
+          "branches_covered": 1420,
+          "branches_total": 1955,
+          "functions": 86.6,
+          "functions_covered": 1655,
+          "functions_total": 1911,
+          "lines": 87.45,
+          "lines_covered": 16748,
+          "lines_total": 19151,
+          "source": "2805a945990765c2c095bd34b58bead0eca1cb44"
+        },
+        {
+          "slice": "istanbul-final",
+          "scope": "coverage-gate",
+          "statements": 61.96,
+          "statements_covered": 5477,
+          "statements_total": 8839,
+          "branches": 55.84,
+          "branches_covered": 2708,
+          "branches_total": 4849,
+          "functions": 51.01,
+          "functions_covered": 1160,
+          "functions_total": 2274,
+          "lines": 62.56,
+          "lines_covered": 5072,
+          "lines_total": 8107,
+          "source": "bfd00c4dfa8c708114822937fa5dd38476820bd3"
+        }
+      ],
+      "scope": "coverage-gate",
+      "commit": "2ccbf7c31170fd5c6dee637a43db498859ab20de",
+      "tree": "b5181b6140c9ebd498813e1607f070bd37286ff7"
     }
   ]
 }
