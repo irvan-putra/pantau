@@ -181,7 +181,26 @@ def parse_llvm_cov_json(doc):
 
 
 def parse_istanbul_final(doc):
-    """istanbul's coverage-final.json, the merged per-file form."""
+    """istanbul's coverage, in either of the two forms this repository hands it.
+
+    coverage-merged.json is the summary form: one entry per file, each carrying statements,
+    branches, functions and lines blocks of covered, total and pct, plus a "total" block for the
+    whole run. coverage-final.json is the map form: one entry per file carrying statementMap, s, b
+    and f. The summary form is read first and exactly, because its total block is the same block the
+    ratchet judges - reading it any other way is how the webui slice came to be recorded as nothing
+    while the ratchet read 74.63 from the same file (pantau, 1 January 2027).
+    """
+    total = (doc or {}).get("total")
+    if isinstance(total, dict):
+        out = {}
+        for name in ("statements", "branches", "functions", "lines"):
+            block = total.get(name) or {}
+            covered, count = block.get("covered"), block.get("total")
+            if isinstance(covered, int) and isinstance(count, int) and count:
+                out[name] = covered
+                out[name + "_total"] = count
+        if out:
+            return _with_percentages(out)
     out = {"statements": 0, "statements_total": 0, "branches": 0,
            "branches_total": 0, "functions": 0, "functions_total": 0,
            "lines": 0, "lines_total": 0}

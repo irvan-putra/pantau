@@ -118,6 +118,11 @@ def comparable(entries, scope):
             others.add(named)
         elif not named or not source:
             skipped.append((point, entry))
+        elif not any(isinstance(entry.get(m), (int, float)) for m in MEASURES):
+            # A slice that recorded no figures is a record of nothing: it cannot set a floor, and a
+            # reader has to be told, or the first real point looks like a sudden rise (pantau, 1
+            # January 2027 - the webui slice was written as four Nones for weeks).
+            skipped.append((point, entry))
         else:
             usable.append((point, entry))
     return usable, skipped, others
@@ -136,6 +141,8 @@ def skipped_note(skipped, slice_name):
             why.append("no scope")
         if not (entry.get("source") or point.get("source")):
             why.append("no source")
+        if not any(isinstance(entry.get(m), (int, float)) for m in MEASURES):
+            why.append("no figures")
         lines.append("  run %s %s: %s"
                      % (point.get("run_id"), (point.get("run_at") or "")[:10], " and ".join(why)))
     return lines

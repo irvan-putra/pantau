@@ -110,6 +110,23 @@ class Ratchet(unittest.TestCase):
         self.assertEqual(2, code)
         self.assertIn("two scopes is not a comparison", captured.getvalue())
 
+    def test_a_slice_that_recorded_no_figures_sets_no_floor_and_says_so(self):
+        """A slice written as four Nones is a record of nothing: it cannot set a floor, and the run
+        has to name it or the first real point looks like a sudden rise."""
+        path = os.path.join(self.dir, "none.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump({"points": [{"run_id": "1", "scope": "coverage-gate", "source": "s1",
+                                   "slices": [
+                {"slice": "jacoco", "scope": "coverage-gate", "source": "s1",
+                 "statements": None, "branches": None, "functions": None, "lines": None}]}]}, handle)
+        captured = io.StringIO()
+        with contextlib.redirect_stdout(captured):
+            code = ratchet.main(["--format", "jacoco", "--slice", "jacoco",
+                                 "--report", self.report(90, 10), "--history", path])
+        self.assertEqual(0, code)
+        self.assertIn("not comparable and set no floor", captured.getvalue())
+        self.assertIn("no figures", captured.getvalue())
+
     def test_a_missing_report_is_not_a_pass(self):
         self.assertEqual(ratchet.main(["--format", "jacoco", "--report", os.path.join(self.dir, "no.xml"),
                                        "--history", self.history]), 2)
