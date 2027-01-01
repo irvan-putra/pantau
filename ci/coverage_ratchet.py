@@ -98,6 +98,18 @@ def slice_entries(document, slice_name):
             yield point, entry
 
 
+def slice_entries(document, slice_name):
+    """The entries of one slice that a floor or a noise figure may be read from."""
+    for point in document.get("points", []):
+        # A point that carries slices keeps its own figures for the whole repository, not for
+        # any one slice: holding the jacoco slice to the combined total would fail every run.
+        slices = point.get("slices") or []
+        matching = [entry for entry in slices if entry.get("slice") == slice_name]
+        candidates = matching if matching else ([point] if not slices else [])
+        for entry in candidates:
+            yield point, entry
+
+
 def floors(history, slice_name):
     """The best each measure has ever recorded for this slice."""
     with open(history, encoding="utf-8") as handle:
@@ -124,24 +136,24 @@ def tolerance_sources(history, slice_name):
     """
     with open(history, encoding="utf-8") as handle:
         document = json.load(handle)
-    at_tree = {}
+    at_source = {}
     for point, entry in slice_entries(document, slice_name):
-        tree = point.get("tree")
-        if not tree:
+        source = entry.get("source") or point.get("source")
+        if not source:
             continue
         for measure in MEASURES:
             value = entry.get(measure)
             if isinstance(value, (int, float)):
-                at_tree.setdefault(tree, {}).setdefault(measure, []).append(float(value))
+                at_source.setdefault(source, {}).setdefault(measure, []).append(float(value))
     widest = {}
-    for tree, measures in at_tree.items():
+    for source, measures in at_source.items():
         for measure, values in measures.items():
             if len(values) < 2:
                 continue
             low, high = min(values), max(values)
             gap = high - low
             if measure not in widest or gap > widest[measure][0]:
-                widest[measure] = (gap, tree, low, high)
+                widest[measure] = (gap, source, low, high)
     return widest
 
 
@@ -169,12 +181,13 @@ def judge(current, best, noise):
             continue
         floor_shown = round(floor, 2)
         allowed = round(noise.get(measure, 0.0), 2)
-        if shown >= floor_shown:
+        shortfall = round(floor_shown - shown, 2)
+        if shortfall <= 0:
             state = "at or above"
-        elif shown >= floor_shown - allowed:
+        elif shortfall <= allowed:
             state = "within the noise of it (%.2f allowed)" % allowed
         else:
-            state = "BELOW by %.2f (noise %.2f)" % (floor_shown - shown, allowed)
+            state = "BELOW by %.2f (noise %.2f)" % (shortfall, allowed)
             short.append((measure, shown, floor_shown))
         rows.append((measure, shown, floor_shown, state))
     return rows, short
