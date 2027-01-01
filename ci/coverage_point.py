@@ -460,7 +460,13 @@ def main(argv=None):
     # A point that names no scope or no source cannot set a floor: the ratchet skips it and says so.
     # Writing one anyway adds a line to the history that can never be compared, so the recorder
     # refuses instead of recording something the gate will have to explain away.
-    missing = [name for name in ("scope", "source") if not point.get(name)]
+    # A point names its source when it has one, or when every slice it carries does: this recorder
+    # takes its paths per slice, so the point-level hash can be absent while each slice is named.
+    slices = point.get("slices") or []
+    named_source = bool(point.get("source")) or (bool(slices) and all(e.get("source") for e in slices))
+    missing = [name for name in ("scope",) if not point.get(name)]
+    if not named_source:
+        missing.append("source")
     if missing:
         print("coverage_point: this point names no %s, so the ratchet could never compare it - "
               "nothing was recorded" % " and no ".join(missing), file=sys.stderr)
