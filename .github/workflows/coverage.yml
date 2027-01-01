@@ -205,14 +205,21 @@ jobs:
       - name: Coverage in a real browser
         if: always()
         working-directory: pantau-server/pantau-webui
+        shell: bash
         run: |
+          # pipefail, because a step behind a pipe reports tee's status: Chrome failing to start
+          # printed its error, the script exited 1, and this step still went green
+          # (pantau, 1 January 2027 - run 53114005881).
+          set -o pipefail
           node test/browser/coverage.cjs --out coverage/coverage-browser.json \
             2>&1 | tee coverage-browser.txt
 
       - name: Merge the two runs
         if: always()
         working-directory: pantau-server/pantau-webui
+        shell: bash
         run: |
+          set -o pipefail
           node test/browser/merge-coverage.cjs \
             coverage/coverage-final.json \
             coverage/coverage-browser.json \

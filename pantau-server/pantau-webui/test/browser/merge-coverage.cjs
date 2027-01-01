@@ -79,6 +79,25 @@ for (const [file, data] of Object.entries(browserData)) {
   mergeFile(merged[file], data);
 }
 
+// A half that contributed no files is not half a measurement: it is no measurement of the code it
+// was there to cover, and merging it writes a report whose figures look like a real drop
+// (pantau, 1 January 2027 - "jest 121 files, browser 0 files" was written and the gate then failed
+// the run by 13 points against a browser that had never started). So the merge refuses, and it names
+// the half that is missing.
+const halves = [
+  ['jest', Object.keys(jestData).length - (jestData.total ? 1 : 0)],
+  ['browser', Object.keys(browserData).length],
+];
+const missing = halves.filter(([, files]) => files === 0).map(([name]) => name);
+if (missing.length > 0) {
+  console.error(
+    `merged coverage: refusing to write ${outFile} - the ${missing.join(' and ')} half contributed no files, ` +
+      `so this is not a measurement of the code that half covers`
+  );
+  for (const [name, files] of halves) console.error(`  ${name}: ${files} files`);
+  process.exit(1);
+}
+
 const document = {};
 const totals = {
   statements: { covered: 0, total: 0 },
